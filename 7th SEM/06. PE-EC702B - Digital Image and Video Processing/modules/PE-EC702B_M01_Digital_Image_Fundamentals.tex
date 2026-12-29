@@ -1,0 +1,669 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module1/}{../assets/common/}{assets/module1/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 1: Image Fundamentals}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 1: Digital Image Fundamentals | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+% ── Standalone Header & TOC (Omitted automatically when stitched into Full Book) ──
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+% ── Module Opener Banner ──────────────────────────────────────────────────────
+\ModuleOpener{Module 1}{Digital Image Fundamentals}
+  {4-Year PYQ Weightage: 28.3 Marks/Paper Avg. (42M / 10M / 27M / 34M)}
+  {CRITICAL PRIORITY}{5}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Elements of visual perception, image sensing and acquisition, image sampling and quantization, basic relationships between pixels---neighborhood, adjacency, connectivity, distance measures.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} Pixel adjacency \& distance matrix problems, sensor arrangements (single/strip/array), 10 fundamental DIP steps, retinal image size ($17\text{ mm}$), Nyquist sampling \& DSL packet transmission numericals, and Rod vs.\ Cone comparison.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(II)}
+  {Representation and description almost always follow the output of which block of the image processing system?}
+  {\textbf{Image Segmentation.}}
+  {Segmentation partitions the image into objects/regions first; only then can those regions be represented (boundaries) and described (features).}
+
+\VSAItem{A2}{2022--23 Q1(VII), 2025--26 Q1(X)}
+  {What is the number of intensity levels in an 8-bit image?}
+  {\textbf{256 intensity levels} ($L = 2^8 = 256$), ranging from $0$ (black) to $255$ (white).}
+  {For any $k$-bit grayscale image, total gray levels $L = 2^k$ spanning $[0, 2^k - 1]$.}
+
+\VSAItem{A3}{2023--24 Q1(I)}
+  {How many bits represent a pixel in a full-color RGB image?}
+  {\textbf{24 bits per pixel} ($8\text{ bits/channel} \times 3\text{ channels: Red, Green, Blue}$).}
+  {A 24-bit RGB pixel can represent $(2^8)^3 = 16{,}777{,}216$ distinct colors.}
+
+\VSAItem{A4}{2023--24 Q1(VI)}
+  {Zooming (enlargement) of a digital image can be done using \rule{1.8cm}{0.4pt}.}
+  {\textbf{Pixel replication (Nearest-Neighbor interpolation)}, \textbf{Bilinear interpolation}, or \textbf{Bicubic interpolation}.}
+  {Zooming requires creating new pixel locations and assigning intensity values via spatial interpolation.}
+
+\VSAItem{A5}{2023--24 Q1(IX)}
+  {What do you mean by the term pixel depth?}
+  {\textbf{Pixel depth} (or bit depth $k$) is the number of bits used to store the intensity of each pixel.}
+  {Higher pixel depth increases intensity resolution ($L = 2^k$ levels) and reduces false contouring.}
+
+\VSAItem{A6}{2023--24 Q1(X)}
+  {The transition between continuous values of the image function and its digital equivalent is called \rule{1.8cm}{0.4pt}.}
+  {\textbf{Quantization} (for intensity amplitude) together with \textbf{Sampling} (for spatial coordinates).}
+  {Specifically, digitizing continuous amplitude values $f(x,y)$ into discrete gray levels is \textit{quantization}.}
+
+\VSAItem{A7}{2023--24 Q1(XI)}
+  {An image consists of $1024 \times 1024$ pixels, in which the gray scale is $[0, 255]$. How much storage space is required if the image is not compressed?}
+  {\textbf{1 Megabyte (1 MB)} $= 1{,}048{,}576\text{ bytes} = 8{,}388{,}608\text{ bits}$.}
+  {Grayscale $[0,255] \implies L = 256 \implies k = 8\text{ bits} = 1\text{ byte/pixel}$; total $= 1024 \times 1024 \times 1\text{ B} = 1\text{ MB}$.}
+
+\VSAItem{A8}{2024--25 Q1(IV)}
+  {In which part of eyeball no optical nerve (photoreceptor) is present?}
+  {\textbf{Blind spot (Optic disc).}}
+  {The blind spot is the exit point of the optic nerve where zero rods or cones exist; hence light falling there cannot be sensed. \textit{(Note: MAKAUT's printed phrasing ``no optical nerve'' refers to the photoreceptor-free blind spot at the optic disc.)}}
+
+\VSAItem{A9}{2024--25 Q1(XI)}
+  {Which part of the human eye acts as a photosensitive detector?}
+  {\textbf{Retina} (containing photoreceptor cells: \textbf{Rods} and \textbf{Cones}).}
+  {The retina lines the inner back wall of the eye and converts incident light into neural electrical signals.}
+
+\VSAItem{A10}{2025--26 Q1(II)}
+  {The smallest discernible change in intensity level is called \rule{1.8cm}{0.4pt}.}
+  {\textbf{Intensity resolution} (or \textbf{gray-level resolution}).}
+  {Controlled by pixel bit depth $k$: $8$-bit resolution resolves $256$ steps, whereas $4$-bit resolves only $16$.}
+
+\VSAItem{A11}{2025--26 Q1(IV)}
+  {A digital image is composed of a finite number of elements, each of which has a particular location and value. These elements are called \rule{1.8cm}{0.4pt}.}
+  {\textbf{Pixels} (picture elements, pels, or image elements).}
+  {Each pixel sits at discrete integer coordinate $(x,y)$ and holds quantized intensity $f(x,y)$.}
+
+\VSAItem{A12}{2025--26 Q1(XII)}
+  {The type of interpolation that uses the intensity of the FOUR neighbouring pixels is called \rule{1.8cm}{0.4pt}.}
+  {\textbf{Bilinear interpolation}.}
+  {Nearest-neighbor uses $1$ neighbor; bilinear uses $4$ ($2 \times 2$); bicubic uses $16$ ($4 \times 4$).}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2022--23 Q4}
+  {Compare Rod cell and Cone cell.}
+
+\QuickIntro{Rods and cones are the two classes of light-sensitive photoreceptor cells on the human retina: \textbf{cones} govern sharp daylight color vision, whereas \textbf{rods} govern dim-light (night) monochromatic vision.}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.24\tblavail}%
+\setlength{\wB}{0.38\tblavail}%
+\setlength{\wC}{0.38\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Feature} &
+\multicolumn{1}{M{\wB}|}{Cone Cells (Photopic Vision)} &
+\multicolumn{1}{M{\wC}|}{Rod Cells (Scotopic Vision)} \\
+\hline
+Count per Eye & $6$ to $7$ million & $75$ to $150$ million \\
+\hline
+Retinal Location & Concentrated densely in the central \textbf{fovea} ($\sim 150{,}000/\text{mm}^2$) & Distributed widely across the \textbf{peripheral retina}; absent at fovea \\
+\hline
+Neural Wiring & Each cone connects to its \textbf{own dedicated nerve end} & Several rods \textbf{share a single nerve end} (spatial summation) \\
+\hline
+Spatial Detail & \textbf{High resolution} --- resolves fine edges and textures & \textbf{Low resolution} --- gives only a coarse overall view \\
+\hline
+Color Sensitivity & Sensitive to \textbf{color} (Red, Green, Blue spectral peaks) & \textbf{Color-blind} (monochromatic brightness only) \\
+\hline
+Operating Light & \textbf{Bright / daylight} illumination (\textit{photopic}) & \textbf{Dim / low} illumination (\textit{scotopic}) \\
+\hline
+\end{tabular}
+\endgroup
+
+\PackedFigure[0.54\linewidth]{fig_m1_photoreceptor_dist.png}{Fig. 1.1}
+  {Retinal density of cones (sharp peak at fovea $0^\circ$) versus rods (broad peripheral distribution), with zero receptors at the blind spot ($\sim 17^\circ$). \textit{(Source: Wikimedia Commons, CC BY-SA 3.0)}\VisualRef}
+
+\ExaminerTip{%
+  \textbf{Memory Hook:} \textbf{C}ones = \textbf{C}olor + \textbf{C}enter (fovea) + \textbf{C}lear detail; \textbf{R}ods = \textbf{R}im (periphery) + low-light \textbf{R}ecognition. Always include the count ($6$--$7\text{M}$ vs.\ $75$--$150\text{M}$) and dedicated vs.\ shared nerve wiring for full $5/5$ marks.
+}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2022--23 Q6(a,b)}
+  {(a) Explain the operation of any single image sensor.\\
+   (b) A medical image has a size of $8 \times 8\text{ inches}$. The sampling resolution is $5\text{ cycles/mm}$. How many pixels are required? Will an image of size $256 \times 256$ be enough?}
+
+\SubPart{(a)}{Operation of a Single Image Sensor}{2.5 Marks}
+\QuickIntro{A single image sensor acquires a 2D image using \textbf{one sensing element} (such as a silicon photodiode) combined with \textbf{two-axis mechanical scanning motion} relative to the object.}
+
+\par\noindent The key operational elements of a single image sensor are:
+\begin{itemize}
+  \item \textbf{Sensing Principle:} Incoming light energy passes through an optical bandpass filter and strikes the photosensitive element, generating an output voltage proportional to the incident intensity.
+  \item \textbf{2D Scanning Mechanism:} To build a 2D grid $f(x,y)$, relative motion is required along both $x$ and $y$ axes. For example, in a high-precision \textbf{microdensitometer}, a film negative is mounted on a \textbf{rotating drum} (providing $x$-axis scan) while a \textbf{lead screw} translates the sensor linearly along the drum's axis ($y$-axis scan).
+  \item \textbf{Key Trade-off:} Mechanical scanning makes acquisition slow, but the setup is inexpensive and achieves ultra-high spatial resolution.
+\end{itemize}
+
+\SubPart{(b)}{Medical Image Sampling Resolution Numerical}{2.5 Marks}
+\QuickIntro{By the 2D Nyquist Sampling Theorem, resolving a spatial frequency of $f_{\max}$ cycles/mm requires at least $2 f_{\max}$ samples (pixels) per millimeter.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Convert physical dimensions to millimeters} ($1\text{ inch} = 25.4\text{ mm}$):
+    \begin{align*}
+      W = H &= 8\text{ in} \times 25.4\text{ mm/in} \\
+            &= 203.2\text{ mm}
+    \end{align*}
+  \item \textbf{Apply Nyquist criterion} for $f_{\max} = 5\text{ cycles/mm}$:
+    \begin{align*}
+      f_s &\ge 2 f_{\max} \\
+          &= 2 \times 5 = 10\text{ pixels/mm}
+    \end{align*}
+  \item \textbf{Compute required pixel grid:}
+    \begin{align*}
+      N_{\text{side}} &= 203.2\text{ mm} \times 10\text{ pixels/mm} = 2032\text{ pixels} \\
+      \text{Required pixels} &= 2032 \times 2032 = 4{,}129{,}024\text{ pixels}
+    \end{align*}
+  \item \textbf{Compare with $256 \times 256$:} A $256 \times 256$ image offers only $256 / 203.2 \approx 1.26\text{ pixels/mm}$, which is far below the required $10\text{ pixels/mm}$ and will suffer severe aliasing.
+\end{enumerate}
+
+\FinalAnswer{Required pixel count $= \mathbf{2032 \times 2032}$ ($\approx 4.13\text{ million pixels}$). Therefore, a $256 \times 256$ image is \textbf{NOT enough}.}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2023--24 Q2}
+  {What is resolution of an image? Discuss various types of resolution.}
+
+\QuickIntro{\textbf{Image resolution} is the degree of discernible detail an image holds, measured by how finely space, intensity, time, and wavelength are sampled.}
+
+\par\noindent The principal components of image resolution are:
+\begin{itemize}
+  \item \textbf{Spatial Resolution:} The smallest discernible physical detail in the spatial plane, determined by sampling grid density ($M \times N$) and measured in \textbf{dots per inch (dpi)} or \textbf{line pairs per millimeter (lp/mm)}. Too few samples cause a blocky \textit{checkerboard effect}.
+  \item \textbf{Intensity (Gray-Level) Resolution:} The smallest discernible change in brightness, governed by bit depth $k$ ($L = 2^k$ levels). Too few bits ($k \le 4$) produce artificial banding called \textit{false contouring}.
+  \item \textbf{Temporal Resolution:} The frame capture rate in video, measured in \textbf{frames per second (fps)} (standard: $24$--$30\text{ fps}$). Low temporal resolution causes choppy motion or motion blur.
+  \item \textbf{Spectral Resolution:} The number and narrowness of electromagnetic wavelength bands recorded per pixel (e.g., $1$ band for grayscale, $3$ bands for RGB, hundreds of narrow bands in hyperspectral satellite imagery).
+\end{itemize}
+
+\PackedFigure[0.92\linewidth]{fig_m1_sampling_quantization_demo.png}{Fig. 1.2}
+  {Visual impact of resolution limits: reducing spatial sampling ($M \times N$) introduces the \textbf{checkerboard effect} (top row), while reducing bit depth $k$ causes \textbf{false contouring} (bottom row).\VisualRef}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5 Marks}{MAKAUT 2024--25 Q3}
+  {Define 4-adjacency, 8-adjacency with proper example.}
+
+\QuickIntro{Let $V$ be the set of allowed intensity values defining a foreground object. Two pixels $p$ and $q$ are adjacent if \textbf{both} $p, q \in V$ and $q$ lies inside the specified neighborhood of $p$.}
+
+\par\noindent The pixel adjacency criteria defined for intensity set $V$ are:
+\begin{itemize}
+  \item \textbf{4-Adjacency:} Pixels $p$ and $q$ with values from $V$ are \textbf{4-adjacent} if $q \in N_4(p)$, where $N_4(p) = \{(x+1,y), (x-1,y), (x,y+1), (x,y-1)\}$ are the four horizontal and vertical neighbors at unit distance $1$.
+  \item \textbf{8-Adjacency:} Pixels $p$ and $q$ with values from $V$ are \textbf{8-adjacent} if $q \in N_8(p) = N_4(p) \cup N_D(p)$, meaning $q$ may be any horizontal, vertical, or diagonal neighbor $N_D(p) = \{(x\pm 1, y\pm 1)\}$.
+  \item \textbf{Worked $3 \times 3$ Matrix Example (Let $V = \{1\}$):}
+    Consider the $3 \times 3$ binary segment with center pixel $p = (1,1)$ and top-right pixel $r = (0,2)$:
+    \[
+      \begin{bmatrix}
+        0 & 1_{(0,1)} & 1_r \\
+        0 & 1_p & 0 \\
+        0 & 0 & 1_{(2,2)}
+      \end{bmatrix}
+    \]
+    \begin{itemize}
+      \item Pixel $p(1,1) = 1$ and $(0,1) = 1$ share a vertical edge $\implies$ \textbf{4-adjacent} (and also 8-adjacent).
+      \item Pixel $p(1,1) = 1$ and $r(0,2) = 1$ touch only at a diagonal corner ($r \in N_D(p)$) $\implies$ \textbf{8-adjacent}, but \textbf{NOT 4-adjacent}.
+      \item Similarly, $p(1,1) = 1$ and $(2,2) = 1$ are \textbf{8-adjacent} only.
+    \end{itemize}
+\end{itemize}
+
+\PackedFigure[0.95\linewidth]{fig_m1_pixel_adjacency.png}{Fig. 1.3}
+  {Discrete pixel neighborhoods $N_4, N_D, N_8$, resolution of 8-path ambiguity via unique $m$-adjacency, and $D_4$ diamond vs.\ $D_8$ square iso-distance contours.\ExamDrawable}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{5+5+5 = 15 Marks}{MAKAUT 2022--23 Q7}
+  {(a) Differentiate between image and scene.\\
+   (b) Explain one method of image acquisition.\\
+   (c) Explain the term: i. connectivity, ii. path, iii. adjacency in context of image.}
+
+\SubPart{(a)}{Difference Between Image and Scene}{5 Marks}
+\QuickIntro{A \textbf{scene} is the physical 3D real-world environment being observed, whereas an \textbf{image} is its 2D projected and digitized sensor representation $f(x,y)$.}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.24\tblavail}%
+\setlength{\wB}{0.38\tblavail}%
+\setlength{\wC}{0.38\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Comparison Basis} &
+\multicolumn{1}{M{\wB}|}{Scene} &
+\multicolumn{1}{M{\wC}|}{Image} \\
+\hline
+Dimensionality & \textbf{Three-dimensional (3D)} physical world with depth ($X, Y, Z$) & \textbf{Two-dimensional (2D)} planar projection $f(x,y)$ \\
+\hline
+Signal Nature & Continuous physical light/energy field in real space & Discrete $M \times N$ array of quantized integers after ADC \\
+\hline
+Viewpoint Dependency & \textbf{Independent} of camera position or optics & Strictly \textbf{dependent} on camera viewpoint, focal length, and lighting \\
+\hline
+Depth & Retains full depth, geometry, and surface normals & Direct depth is lost in single-view perspective projection \\
+\hline
+Example & A physical street with moving vehicles and buildings & A $1920 \times 1080$ JPEG photograph captured by a CCTV camera \\
+\hline
+\end{tabular}
+\endgroup
+
+\SubPart{(b)}{One Method of Image Acquisition (2D Sensor Array)}{5 Marks}
+\QuickIntro{Modern digital cameras acquire images instantaneously using a \textbf{2D sensor array} (CCD or CMOS grid) that converts reflected light energy into a 2D array of quantized electrical voltages.}
+
+\par\noindent The sequential image acquisition steps of a 2D sensor array are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Illumination \& Reflection:} Energy from an illumination source $i(x,y)$ strikes the 3D scene, which reflects/absorbs energy according to surface reflectance $r(x,y)$, producing the continuous signal $f(x,y) = i(x,y) \cdot r(x,y)$.
+  \item \textbf{Optical Focusing:} An imaging lens system gathers and projects the reflected optical energy directly onto the 2D sensor plane without any mechanical scanning motion.
+  \item \textbf{Photodetection (Sensor Array):} Thousands or millions of microscopic CCD/CMOS photosites arranged in an $M \times N$ matrix integrate incoming photons and output an analog voltage proportional to light intensity at each cell.
+  \item \textbf{Sampling \& Digitization (ADC):} The physical grid performs spatial sampling, and an Analog-to-Digital Converter (ADC) quantizes each cell's voltage into an integer gray level $[0, L-1]$.
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m1_sensor_arrangements.png}{Fig. 1.4}
+  {Comparison of the three principal image sensing architectures: (a) Single sensor with 2D motion, (b) 1D linear sensor strip, and (c) 2D CCD/CMOS sensor array.\ExamDrawable}
+
+\SubPart{(c)}{Connectivity, Path, and Adjacency}{5 Marks}
+\QuickIntro{Adjacency defines neighbor linkage within an intensity set $V$, a path chains adjacent pixels into a route, and connectivity determines whether two pixels belong to the same object component.}
+
+\par\noindent Each of these three topological concepts is defined below:
+\begin{enumerate}[label=\textbf{(\roman*)}, leftmargin=2.0em]
+  \item \textbf{Adjacency (for intensity set $V$):} Two pixels $p, q \in V$ are:
+    \begin{itemize}
+      \item \textbf{4-adjacent} if $q \in N_4(p)$; \quad \textbf{8-adjacent} if $q \in N_8(p)$.
+      \item \textbf{$m$-adjacent (Mixed)} if $q \in N_4(p)$, \textbf{OR} ($q \in N_D(p)$ and $N_4(p) \cap N_4(q)$ contains \textbf{no} pixels from $V$). This eliminates redundant diagonal loops present in 8-adjacency.
+    \end{itemize}
+  \item \textbf{Digital Path:} A sequence of distinct pixels $(x_0,y_0), (x_1,y_1), \dots, (x_n,y_n)$ from $p=(x_0,y_0)$ to $q=(x_n,y_n)$ where every $(x_i,y_i)$ is adjacent to $(x_{i-1},y_{i-1})$ for $1 \le i \le n$. Here $n$ is the \textbf{path length}; if $(x_0,y_0) = (x_n,y_n)$, it is a \textbf{closed path}.
+  \item \textbf{Connectivity:} Let $S$ be a subset of pixels. Two pixels $p, q \in S$ are \textbf{connected in $S$} if a digital path exists between them lying entirely inside $S$ (defined as 4-, 8-, or $m$-connected depending on the adjacency rule used). The maximal set of pixels connected to $p$ in $S$ forms a \textbf{connected component}.
+\end{enumerate}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{6+6+3 = 15 Marks}{MAKAUT 2022--23 Q9}
+  {(a) Brightness discrimination is poor at low levels of illumination. Explain.\\
+   (b) Explain the operation of any array sensor and strip image sensor.\\
+   (c) Assume that a $10\text{ m}$ high structure is observed from a distance of $50\text{ m}$. What is the size of the retinal image?}
+
+\SubPart{(a)}{Why Brightness Discrimination is Poor at Low Illumination}{6 Marks}
+\QuickIntro{Brightness discrimination is governed by the \textbf{Weber ratio ($\Delta I_c / I$)}: at low illumination, the eye relies on shared-nerve rod cells and requires a large relative intensity increment $\Delta I_c / I$ to notice any difference.}
+
+\par\noindent The physiological reasons behind poor low-light discrimination are:
+\begin{itemize}
+  \item \textbf{Weber Ratio Experiment:} An observer views a uniform background of intensity $I$ with a small center spot flashed at $I + \Delta I$. The increment $\Delta I$ is raised until it is detected $50\%$ of the time (\textit{just noticeable difference} $\Delta I_c$).
+  \item \textbf{Mathematical Criterion:} $\text{Weber Ratio} = \dfrac{\Delta I_c}{I}$. A \textbf{small} ratio means sharp brightness discrimination; a \textbf{large} ratio means poor discrimination.
+  \item \textbf{Scotopic (Low-Light) Behavior:} At very low background intensity $I$, vision switches from cones to \textbf{rods}. Because multiple rods share a single nerve fiber, spatial resolution and contrast sensitivity drop sharply, making $\Delta I_c / I$ \textbf{large} (poor discrimination).
+  \item \textbf{Photopic (High-Light) Behavior:} As illumination increases into the photopic cone regime, $\Delta I_c / I$ decreases rapidly to $\sim 0.01\text{--}0.02$, giving crisp brightness discrimination.
+\end{itemize}
+
+\PackedFigure[0.95\linewidth]{fig_m1_weber_adaptation.png}{Fig. 1.5}
+  {(a) Local brightness adaptation windows across the $10^{10}$ dynamic range; (b) Weber ratio curve showing high $\Delta I_c/I$ (poor discrimination) in low-light scotopic vision versus low $\Delta I_c/I$ in bright photopic vision.\ExamDrawable}
+
+\SubPart{(b)}{Operation of Array Sensor and Strip Image Sensor}{6 Marks}
+\QuickIntro{A \textbf{strip sensor} scans one line at a time using 1D linear motion, whereas a \textbf{2D sensor array} captures the entire scene simultaneously with zero mechanical motion.}
+
+\par\noindent The working principles of both sensor architectures are:
+\begin{itemize}
+  \item \textbf{Sensor Strip (1D Linear Array):}
+    \begin{itemize}
+      \item Hundreds or thousands of sensing elements are arranged along a single straight line (1D).
+      \item The strip captures an entire row of pixels simultaneously; relative mechanical motion in \textbf{only one perpendicular direction} builds the full 2D image.
+      \item \textbf{Applications:} Flatbed document scanners, airborne/satellite push-broom imaging (where aircraft flight supplies the motion), and ring-mounted Computed Tomography (CT) / MRI cross-sectional scanners.
+    \end{itemize}
+  \Needspace{3.5cm}
+  \item \textbf{Sensor Array (2D Matrix):}
+    \begin{itemize}
+      \item Individual CCD or CMOS elements are packed into a 2D grid (e.g., $4000 \times 4000$ pixels).
+      \item An optical lens focuses the entire 2D scene onto the array in a single exposure, eliminating mechanical scanning.
+      \item \textbf{Applications:} Digital cameras, smartphone cameras, industrial inspection, and medical X-ray flat-panel detectors.
+    \end{itemize}
+\end{itemize}
+
+\SubPart{(c)}{Retinal Image Size Numerical}{3 Marks}
+\QuickIntro{Using similar triangles with the eye's effective lens-to-retina focal distance $d_f \approx 17\text{ mm}$, the retinal image height $h$ scales directly with object height $H$ and inversely with distance $D$.}
+
+\PackedFigure[0.85\linewidth]{fig_m1_retinal_geometry.png}{Fig. 1.6}
+  {Similar-triangles optical projection model of the human eye ($d_f \approx 17\text{ mm}$).\ExamDrawable}
+
+\begin{itemize}
+  \item \textbf{Given:} Object height $H = 10\text{ m}$, distance $D = 50\text{ m}$, focal distance $d_f = 17\text{ mm}$.
+  \item \textbf{Calculation:}
+    \begin{align*}
+      \frac{h}{d_f} &= \frac{H}{D} \\
+      h &= \frac{H \times d_f}{D} \\
+        &= \frac{10\text{ m} \times 17\text{ mm}}{50\text{ m}} = 3.4\text{ mm}
+    \end{align*}
+\end{itemize}
+
+\FinalAnswer{The size of the retinal image is $\mathbf{3.4\text{ mm}}$.}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{5+5+5 = 15 Marks}{MAKAUT 2024--25 Q10}
+  {(a) Explain Brightness adaptation.\\
+   (b) Define digital image and image pixel.\\
+   (c) Consider the image segment [5$\times$5 matrix with $p$ at $(4,0)=4$ and $q$ at $(0,4)=3$].}
+
+\SubPart{(a)}{Brightness Adaptation \& Perceived Intensity Illusions}{5 Marks}
+\QuickIntro{\textbf{Brightness adaptation} is the human eye's ability to adjust its sensitivity dynamically to a narrow instantaneous window around an operating level $B_a$ within a massive $10^{10}$ total intensity range.}
+
+\par\noindent Its key physiological features and related visual illusions are:
+\begin{itemize}
+  \item \textbf{Dynamic Range vs.\ Instantaneous Sensitivity:} Human vision spans from the scotopic threshold ($\sim 10^{-6}\text{ mL}$) to glare ($\sim 10^{4}\text{ mL}$), but cannot perceive all $10$ orders of magnitude at once. At any adaptation level $B_a$, intensities below threshold $B_b$ appear uniformly black.
+  \item \textbf{Mach Band Effect:} At sharp step boundaries between uniform gray bands, lateral neural inhibition causes perceived \textbf{bright overshoots and dark undershoots} near edges even though physical intensity is flat within each band.
+  \item \textbf{Simultaneous Contrast:} A region's perceived brightness depends strongly on its background—an identical mid-gray square looks \textbf{brighter} inside a dark surround and \textbf{darker} inside a bright surround.
+\end{itemize}
+
+\begin{tcolorbox}[figurecard]
+  \FigAnchor{Fig. 1.7}
+  \centering
+  \begin{minipage}[c]{0.49\linewidth}
+    \centering
+    \includegraphics[width=0.92\linewidth, height=4.0cm, keepaspectratio]{fig_m1_mach_band.png}\par\vspace{3pt}
+    {\footnotesize\sffamily\textbf{(a) Mach Band Illusion:} Perceived lighter/darker edges along uniform gray steps. \textit{(Wikimedia, PD)}}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.47\linewidth}
+    \centering
+    \includegraphics[width=0.72\linewidth, height=4.0cm, keepaspectratio]{fig_m1_simultaneous_contrast.png}\par\vspace{3pt}
+    {\footnotesize\sffamily\textbf{(b) Simultaneous Contrast:} Both inner rectangles have identical physical gray intensity. \textit{(Wikimedia, PD)}}
+  \end{minipage}\par\vspace{4pt}
+  {\footnotesize\sffamily\color{booknavy}\textbf{Fig. 1.7:}\;\color{bookcharcoal}Human brightness perception anomalies due to lateral inhibition and surrounding illumination context.\VisualRef}
+\end{tcolorbox}
+
+\SubPart{(b)}{Digital Image and Image Pixel}{5 Marks}
+\QuickIntro{A \textbf{digital image} is a 2D discrete function $f(x,y)$ whose spatial coordinates and intensity values are finite integers, while a \textbf{pixel} is its smallest addressable grid element.}
+
+\par\noindent The mathematical representation and core properties of a digital image are:
+\begin{itemize}
+  \item \textbf{Digital Image Matrix:} An $M \times N$ image is represented as a matrix of $M$ rows ($x = 0 \dots M-1$ downward) and $N$ columns ($y = 0 \dots N-1$ rightward), with origin $(0,0)$ at the top-left corner:
+    \[
+      f(x,y) = \begin{bmatrix}
+        f(0,0) & f(0,1) & \cdots & f(0,N-1) \\
+        f(1,0) & f(1,1) & \cdots & f(1,N-1) \\
+        \vdots & \vdots & \ddots & \vdots \\
+        f(M-1,0) & f(M-1,1) & \cdots & f(M-1,N-1)
+      \end{bmatrix}
+    \]
+  \item \textbf{Image Pixel (Picture Element):} Each entry $f(x,y)$ at integer coordinate $(x,y)$ is a pixel carrying a quantized gray value from $\{0, 1, \dots, L-1\}$ where $L = 2^k$. Total uncompressed storage is $b = M \times N \times k\text{ bits}$.
+\end{itemize}
+
+\SubPart{(c)}{Pixel Distances \& Paths on the 2024--25 Image Segment}{5 Marks}
+\PrintNote{In the official 2024--25 MAKAUT question paper, the $5 \times 5$ matrix split across pages 1 and 2 and the prompt omitted the exact sub-question instructions and $V$-set beneath the grid. Below is the faithful matrix from the paper together with the complete standard Gonzalez \& Woods solution ($D_e, D_4, D_8$ and shortest $4$-, $8$-, and $m$-paths for $V=\{2,3,4\}$ and $V=\{3,4\}$).}
+\Needspace{3.5cm}%
+\AnswerDivider
+
+{\centering
+  \renewcommand{\arraystretch}{1.15}%
+  \begin{tabular}{c|ccccc}
+    $x \backslash y$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+    \hline
+    $0$ & $3$ & $4$ & $1$ & $2$ & $\mathbf{3\,(q)}$ \\
+    $1$ & $0$ & $1$ & $0$ & $4$ & $2$ \\
+    $2$ & $2$ & $2$ & $3$ & $1$ & $4$ \\
+    $3$ & $3$ & $0$ & $4$ & $2$ & $1$ \\
+    $4$ & $\mathbf{4\,(p)}$ & $2$ & $2$ & $3$ & $4$ \\
+  \end{tabular}\par}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Coordinate-Based Distance Measures} between $p = (4,0)$ and $q = (0,4)$:
+    \begin{align*}
+      D_e(p,q) &= \sqrt{(4-0)^2 + (0-4)^2} = \sqrt{32} = 4\sqrt{2} \approx \mathbf{5.66} \\
+      D_4(p,q) &= |4-0| + |0-4| = \mathbf{8} \\
+      D_8(p,q) &= \max(|4-0|,\; |0-4|) = \mathbf{4}
+    \end{align*}
+\end{enumerate}
+
+\Needspace{7.2cm}%
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em, start=2]
+  \item \textbf{Path Lengths for $V = \{2, 3, 4\}$} ($f(p)=4 \in V$ and $f(q)=3 \in V$):
+\end{enumerate}
+
+\par\vspace{-2pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{4.5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.12\tblavail}%
+\setlength{\wB}{0.40\tblavail}%
+\setlength{\wC}{0.36\tblavail}%
+\setlength{\wD}{0.12\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|C{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Path Type} &
+\multicolumn{1}{M{\wB}|}{Connectivity / Barrier Check} &
+\multicolumn{1}{M{\wC}|}{Shortest Valid Route $(x,y)$} &
+\multicolumn{1}{M{\wD}|}{Length} \\
+\hline
+$4$-Path & Target cluster around $q$ is orthogonally walled off by non-$V$ pixels $(0,2)=1$, $(1,2)=0$, $(2,3)=1$, $(3,4)=1$ & \textit{Blocked --- no orthogonal bridge across barrier} & \textbf{None} \\
+\hline
+$8$-Path & Steps diagonally via $(3,0)\!\to\!(2,1)$ and $(2,2)\!\to\!(1,3)$ inside $V$ & $(4,0)\!\to\!(3,0)\!\to\!(2,1)\!\to\!(2,2)\!\to\!(1,3)\!\to\!(0,4)$ & $\mathbf{5}$ \\
+\hline
+$m$-Path & Replaces $(3,0)\!\to\!(2,1)$ via $(2,0)=2$ and $(1,3)\!\to\!(0,4)$ via $(0,3)=2$; diagonal $(2,2)\!\to\!(1,3)$ is valid since $N_4$ overlap $\{0,1\}\cap V=\emptyset$ & $(4,0)\!\to\!(3,0)\!\to\!(2,0)\!\to\!(2,1)\!\to\!(2,2)\!\to\!(1,3)\!\to\!(0,3)\!\to\!(0,4)$ & $\mathbf{7}$ \\
+\hline
+\end{tabular}
+\endgroup
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em, start=3]
+  \item \textbf{Path Lengths for $V = \{3, 4\}$:}
+    \begin{itemize}
+      \item All pixels with intensity $2$ are excluded, leaving only values $3$ and $4$ valid.
+      \item From start $p=(4,0)=4$, its $N_8$ neighbors are $\{(3,0)=3,\; (3,1)=0,\; (4,1)=2\}$ $\implies$ only $(3,0)=3$ is in $V$.
+      \item Every remaining neighbor of $(3,0)=3$ lies outside $V$ ($\{(2,0)=2,\; (2,1)=2,\; (3,1)=0,\; (4,1)=2\}$)---a complete dead end. Hence \textbf{no $4$-, $8$-, or $m$-path exists}.
+    \end{itemize}
+\end{enumerate}
+
+\FinalAnswer{$D_e \approx \mathbf{5.66},\; D_4 = \mathbf{8},\; D_8 = \mathbf{4}$; for $V=\{2,3,4\}$: no $4$-path, $L_8 = \mathbf{5},\; L_m = \mathbf{7}$; for $V=\{3,4\}$: no $4$-, $8$-, or $m$-path exists.}
+
+% ── Q.8 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.8}{5 Marks}{MAKAUT 2024--25 Q11(c)}
+  {Generally, transmission is accomplished in packets consisting of a start bit, a byte (8 bits) of information, and a stop bit. What would the time be at $3000\text{K}$ baud, a representative medium speed of a phone DSL (Digital Subscriber Line) connection to transmit a $1024 \times 1024$ image with 256 intensity levels?}
+
+\QuickIntro{With $L = 256$ levels, each pixel needs $8$ data bits ($1\text{ byte}$), plus $1$ start bit and $1$ stop bit, giving \textbf{10 bits per transmitted pixel packet}.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Bits per pixel (data):} $L = 256 = 2^k \implies k = \log_2(256) = 8\text{ bits}$.
+  \item \textbf{Packet framing overhead:} $1\text{ start bit} + 8\text{ data bits} + 1\text{ stop bit} = 10\text{ bits/pixel}$.
+  \item \textbf{Total transmitted bits:}
+    \begin{equation*}
+      B_{\text{total}} = 1024 \times 1024 \times 10 = 10{,}485{,}760\text{ bits}
+    \end{equation*}
+  \item \textbf{Transmission time} at baud rate $R = 3000\text{K} = 3{,}000{,}000\text{ bits/s}$:
+    \begin{align*}
+      T &= \frac{10{,}485{,}760}{3{,}000{,}000} \\
+        &= 3.49525\text{ s} \approx \mathbf{3.50\text{ seconds}}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Transmission time over the $3000\text{K}$ baud DSL link is $\mathbf{3.50\text{ seconds}}$.}
+
+\ExaminerTip{%
+  \textbf{Common Exam Trap:} Never multiply by $8$ bits/pixel when start and stop bits are specified—always use \textbf{10 bits/pixel}. Note that at $56\text{K}$ baud (the classic Gonzalez \& Woods textbook variant), the time becomes $10{,}485{,}760 / 56{,}000 \approx 187.25\text{ s}$ ($\approx 3.12\text{ min}$).
+}
+
+% ── Q.9 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.9}{7+8 = 15 Marks}{MAKAUT 2025--26 Q7}
+  {(a) Explain about image sampling and quantization.\\
+   (b) What are the various fundamental steps employed in digital image processing? Explain.}
+
+\SubPart{(a)}{Image Sampling, Quantization \& Interpolation}{7 Marks}
+\QuickIntro{\textbf{Sampling} converts continuous spatial coordinates $(x,y)$ into a discrete $M \times N$ pixel grid, while \textbf{quantization} converts continuous intensity amplitudes into $L = 2^k$ discrete gray levels.}
+
+\par\noindent The discrete digitization and resampling processes operate as follows:
+\begin{itemize}
+  \item \textbf{Sampling (Space $\to$ Spatial Resolution):} Divides the continuous image plane into uniform rows $x \in [0, M-1]$ and columns $y \in [0, N-1]$. Per the 2D Nyquist Theorem, sampling frequency must satisfy $f_s \ge 2f_{\max}$; undersampling produces spatial \textbf{aliasing (moir\'e patterns)}, while low $M \times N$ causes the \textbf{checkerboard effect}.
+  \item \textbf{Quantization (Amplitude $\to$ Intensity Resolution):} Maps continuous voltage into $L = 2^k$ integer gray levels $[0, L-1]$. Total uncompressed size is $b = M \times N \times k\text{ bits}$. Insufficient bit depth ($k \le 4$) creates visible banding called \textbf{false contouring} (illustrated in \FigRef{Fig. 1.2}).
+  \item \textbf{Resampling / Interpolation:} When zooming, shrinking, or rotating, intensities at fractional coordinates $(x,y)$ are estimated from nearby integer pixels:
+    \begin{itemize}
+      \item \textit{Nearest-Neighbor (1 pixel):} Fast, blocky edges.
+      \item \textit{Bilinear (4 neighbors):} Weighted average over the $2 \times 2$ surrounding cell areas (\FigRef{Fig. 1.8}).
+      \item \textit{Bicubic (16 neighbors):} Smooth cubic fit over $4 \times 4$ grid; best visual quality.
+    \end{itemize}
+\end{itemize}
+
+\PackedFigure[0.30\linewidth]{fig_m1_bilinear_interp.png}{Fig. 1.8}
+  {Area-weighted geometric principle of Bilinear Interpolation from 4 corner neighbors. \textit{(Source: Wikimedia Commons, CC BY-SA 3.0)}\VisualRef}
+
+\SubPart{(b)}{Fundamental Steps in Digital Image Processing}{8 Marks}
+\QuickIntro{A complete digital image processing pipeline comprises \textbf{ten structured stages} organized around a shared \textbf{Knowledge Base}---the first six output processed images, while the last four output image attributes.}
+
+\par\noindent The ten processing stages proceed sequentially as follows (\FigRef{Fig. 1.9}):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em]
+  \item \textbf{Image Acquisition:} Capturing physical energy using sensors and digitizing it into $f(x,y)$.
+  \item \textbf{Image Enhancement:} Subjective visual improvement (contrast stretching, histogram equalization, sharpening).
+  \item \textbf{Image Restoration:} Objective mathematical recovery of degraded images using blur/noise models (e.g., Wiener filter).
+  \item \textbf{Color Image Processing:} Manipulating color models (RGB, HSI, YUV) to improve aesthetics or extract color features.
+  \item \textbf{Wavelets \& Multiresolution Processing:} Multi-scale spatial-frequency representation for pyramids and DWT coding.
+  \item \textbf{Image Compression:} Reducing storage and bandwidth by removing coding, inter-pixel, and psycho-visual redundancies (e.g., JPEG).
+  \item \textbf{Morphological Processing:} Extracting shape structures (erosion, dilation, boundaries, skeletons).
+  \item \textbf{Image Segmentation:} Partitioning an image into constituent objects or regions. \textit{(Most difficult automated step.)}
+  \item \textbf{Representation \& Description:} Converting segmented pixels into boundary/region forms and extracting quantitative descriptors (chain codes, area, eccentricity).
+  \item \textbf{Object Recognition:} Assigning semantic class labels to objects based on extracted descriptors and the \textbf{Knowledge Base}.
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m1_dip_steps.png}{Fig. 1.9}
+  {Ten fundamental steps in Digital Image Processing interacting with the central Knowledge Base.\ExamDrawable}
+
+% ── Q.10 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.10}{8+4+3 = 15 Marks}{MAKAUT 2025--26 Q8}
+  {(a) Explain the following terms: (i) Adjacency (ii) Connectivity (iii) Regions (iv) Boundaries.\\
+   (b) Discuss the image acquisition using a single sensor, sensor strips, and sensor arrays.\\
+   (c) Discuss different measurement techniques to find distance between two pixels.}
+
+\SubPart{(a)}{Adjacency, Connectivity, Regions, and Boundaries}{8 Marks}
+\QuickIntro{These four topological concepts group isolated pixels into meaningful foreground objects, edges, and shapes inside a digital image.}
+
+\par\noindent Each of these four relationships is defined below:
+\begin{enumerate}[label=\textbf{(\roman*)}, leftmargin=2.0em]
+  \item \textbf{Adjacency:} For intensity set $V$, two pixels $p, q \in V$ are \textbf{4-adjacent} if $q \in N_4(p)$, \textbf{8-adjacent} if $q \in N_8(p)$, and \textbf{$m$-adjacent} if $q \in N_4(p)$ or ($q \in N_D(p)$ with $N_4(p) \cap N_4(q) \cap V = \emptyset$).
+  \item \textbf{Connectivity:} Two pixels $p, q \in S$ are connected in subset $S$ if a path of adjacent pixels exists entirely within $S$. If $S$ has only one connected component, $S$ is a \textbf{connected set}.
+  \item \textbf{Regions:} A subset $R$ of pixels is a \textbf{region} if $R$ is a connected set. Two regions $R_i$ and $R_j$ are adjacent if $R_i \cup R_j$ forms a connected set. For $K$ disjoint regions, $R_u = \bigcup_{k=1}^K R_k$ is the \textbf{foreground} and $R_u^c$ is the \textbf{background}.
+  \item \textbf{Boundaries (Borders):} The \textbf{boundary} of region $R$ is the set of pixels in $R$ that have at least one neighbor in the background $R_u^c$ (\textit{inner border}). For a whole image, the border is its first/last rows and columns.
+\end{enumerate}
+
+\SubPart{(b)}{Image Acquisition: Single Sensor, Sensor Strips, and Sensor Arrays}{4 Marks}
+\QuickIntro{Sensors convert physical electromagnetic energy into voltage proportional to intensity using one of three scanning geometries (see \FigRef{Fig. 1.4}).}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.20\tblavail}%
+\setlength{\wB}{0.28\tblavail}%
+\setlength{\wC}{0.24\tblavail}%
+\setlength{\wD}{0.28\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Sensor Type} &
+\multicolumn{1}{M{\wB}|}{Mechanical Motion} &
+\multicolumn{1}{M{\wC}|}{Speed \& Cost} &
+\multicolumn{1}{M{\wD}|}{Typical Applications} \\
+\hline
+Single Sensor & 2D motion ($x$ rotary + $y$ linear lead screw) & Slowest; lowest sensor cost & Precision microdensitometers \\
+\hline
+Sensor Strip (1D) & 1D perpendicular scan across linear array & Moderate speed & Flatbed scanners, CT/MRI rings, push-broom satellites \\
+\hline
+Sensor Array (2D) & \textbf{None} (lens projects full 2D scene at once) & Instantaneous capture & Digital cameras, smartphones, industrial vision \\
+\hline
+\end{tabular}
+\endgroup
+
+\SubPart{(c)}{Pixel Distance Measurement Techniques}{3 Marks}
+\QuickIntro{A distance function $D(p,q)$ between $p(x,y)$ and $q(s,t)$ is a valid metric if it satisfies non-negativity ($D \ge 0$), symmetry ($D(p,q)=D(q,p)$), and the triangle inequality ($D(p,z) \le D(p,q)+D(q,z)$).}
+
+\begin{tcolorbox}[formulabox, title={Standard Distance Metrics Between Pixels $p(x,y)$ and $q(s,t)$}]
+\begin{align*}
+  \text{Euclidean Distance:} \quad D_e(p,q) &= \sqrt{(x-s)^2 + (y-t)^2} && \text{(Circular disk contour)} \\
+  \text{City-Block ($D_4$) Distance:} \quad D_4(p,q) &= |x-s| + |y-t| && \text{(Diamond contour)} \\
+  \text{Chessboard ($D_8$) Distance:} \quad D_8(p,q) &= \max(|x-s|,\; |y-t|) && \text{(Square contour)} \\
+  \text{$m$-Distance ($D_m$):} \quad D_m(p,q) &= \text{Shortest } m\text{-path length} && \text{(Depends on pixel values in } V\text{)}
+\end{align*}
+\end{tcolorbox}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5--6 Marks Reserve}{MAKAUT Syllabus Core}
+  {Describe the internal structure of the human eye with a neat labeled diagram.}
+
+\QuickIntro{The human eye is a nearly spherical optical organ ($\approx 20\text{ mm}$ diameter) enclosed by three concentric membranes that focus light onto the photosensitive retina.}
+
+\PackedFigure[0.86\linewidth]{fig_m1_eye_exam_schematic.png}{Fig. 1.10}
+  {Exam-ready cross-section of the human eye highlighting the three concentric layers (Sclera, Choroid, Retina), Cornea, Iris/Pupil, Lens, Fovea, and Blind Spot.\ExamDrawable}
+
+\par\noindent The principal anatomical structures and their optical roles are:
+\begin{itemize}
+  \item \textbf{Cornea \& Sclera (Outer Coat):} The transparent \textit{cornea} provides primary refraction; the opaque white \textit{sclera} protects the globe.
+  \item \textbf{Choroid, Iris \& Pupil (Middle Coat):} Darkly pigmented vascular layer reducing stray reflections; the \textit{iris} adjusts the \textit{pupil} opening ($2$--$8\text{ mm}$) to regulate light flux.
+  \item \textbf{Lens:} Flexible layered lens suspended by ciliary fibers that changes curvature (accommodation) to focus near or distant objects onto the retina ($d_f \approx 17\text{ mm}$).
+  \item \textbf{Retina, Fovea \& Blind Spot (Inner Coat):} Houses cones (fovea, $\sim 1.5\text{ mm}$ central pit for sharpest color vision) and rods (periphery); the \textit{optic disc (blind spot)} has zero photoreceptors.
+\end{itemize}
+
+\QuestionHeader{R.2}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Explain Isopreference Curves (Huang, 1965) and derive uniform quantization error power ($\sigma_q^2 = \Delta^2/12$).}
+
+\QuickIntro{Isopreference curves show the perceptual trade-off between spatial resolution $N$ and bit depth $k$, while $\sigma_q^2 = \Delta^2/12$ quantifies the noise introduced by rounding intensities to $L = 2^k$ levels.}
+
+\par\noindent The trade-off characteristics and noise-power derivation are presented below:
+\begin{itemize}
+  \item \textbf{Isopreference Curves:} Plotting equal-quality $(N, k)$ pairs shows that \textbf{high-detail images} (crowds) produce nearly \textbf{vertical} curves (busy texture masks false contouring, so fewer $k$ bits suffice if $N$ is large), whereas \textbf{low-detail images} (faces) need high $k$ to prevent smooth-region banding.
+  \item \textbf{Quantization Noise Power:} For step width $\Delta = A / 2^k$, rounding error $e_q \sim \mathcal{U}[-\Delta/2, +\Delta/2]$ has zero mean and variance:
+    \begin{align*}
+      \sigma_q^2 &= \int_{-\Delta/2}^{+\Delta/2} e_q^2 \left(\frac{1}{\Delta}\right) de_q \\
+                 &= \frac{1}{\Delta}\left[\frac{e_q^3}{3}\right]_{-\Delta/2}^{+\Delta/2} \\
+                 &= \frac{1}{3\Delta}\left(\frac{\Delta^3}{8} + \frac{\Delta^3}{8}\right) = \boxed{\frac{\Delta^2}{12}}
+    \end{align*}
+    Each extra bit halves $\Delta$ and improves SNR by $4\times$ ($\approx 6.02\text{ dB/bit}$).
+\end{itemize}
+
+% ==============================================================================
+% NIGHT-BEFORE-EXAM QUICK RECAP
+% ==============================================================================
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 1}]
+\setlength{\tabcolsep}{5pt}
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}
+\setlength{\wA}{0.32\tblavail}
+\setlength{\wB}{0.68\tblavail}
+\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept / Archetype} &
+\multicolumn{1}{M{\wB}|}{Must-Memorize Exam Formula / Rule} \\
+\hline
+Image Formation Model & $f(x,y) = i(x,y)\cdot r(x,y)$ where $0 < i < \infty$ and $0 < r < 1$ \\
+\hline
+Retinal Image Height & $h = \dfrac{H \times 17\text{ mm}}{D}$ \quad ($d_f \approx 17\text{ mm}$) \tallstrut \\
+\hline
+Weber Ratio & $\Delta I_c / I$ (Large in dim scotopic light $\to$ poor discrimination) \\
+\hline
+Storage \& DSL Time & Gray: $MNk$ bits; RGB: $3MNk$ bits; DSL packet $= 10\text{ bits/px}$ \\
+\hline
+Nyquist Sampling & $f_s \ge 2 f_{\max}$ cycles/mm (below this $\to$ aliasing; low $k \to$ false contouring) \\
+\hline
+Pixel Distances & $D_e = \sqrt{\Delta x^2 + \Delta y^2}$, \quad $D_4 = |\Delta x| + |\Delta y|$ (diamond), \quad $D_8 = \max(|\Delta x|,|\Delta y|)$ (square) \\
+\hline
+$m$-Adjacency Rule & $q \in N_4(p)$ OR [$q \in N_D(p)$ AND $N_4(p) \cap N_4(q) \cap V = \emptyset$] \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

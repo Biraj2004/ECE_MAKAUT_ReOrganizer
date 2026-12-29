@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module7/}{../assets/common/}{assets/module7/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 7: Fundamentals of Video Coding}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 7: Fundamentals of Video Coding | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 7}{Fundamentals of Video Coding}
+  {4-Year PYQ Weightage: 3.0 Marks/Paper Avg. (1M / 1M / 10M / 0M --- 5M Numericals \& Motion Est.)}
+  {SELECTIVE PRIORITY}{2}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Inter-frame redundancy, motion estimation techniques---full-search and fast-search, forward/backward motion prediction, I/P/B frames, video sequence hierarchy, MPEG and H.26X standards.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} Standard vs.\ surveillance frame rates (fps), Block Matching Motion Estimation (MAD/SAD), raw video storage \& transmission bitrate numericals, and I/P/B frame hierarchy.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(IV)}
+  {How many video frames does a surveillance camera typically capture per second of video?}
+  {\textbf{5 to 15 frames per second (fps)} (commonly $10$--$15\text{ fps}$ for standard CCTV storage optimization).}
+  {Lower frame rates drastically reduce 24/7 DVR hard-disk storage while still capturing human motion.}
+
+\VSAItem{A2}{2023--24 Q1(V)}
+  {Standard rates of showing frames in a video per second are \rule{1.8cm}{0.4pt}.}
+  {\textbf{24, 25, or 30 frames per second (fps)} ($24\text{ fps}$ cinema, $25\text{ fps}$ PAL, $30\text{ fps}$ NTSC).}
+  {At or above $24\text{ fps}$, human persistence of vision blends discrete frames into smooth continuous motion.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2024--25 Q2}
+  {Explain one motion estimation technique.}
+
+\QuickIntro{\textbf{Block Matching Algorithm (BMA)} is the standard video motion estimation method: it divides the current frame into $N\times N$ macroblocks ($16\times 16$) and searches a reference window to find the best-matching block and its \textbf{Motion Vector (MV)}.}
+
+\PackedFigure[0.95\linewidth]{fig_m7_video_coding.png}{Fig. 7.1}
+  {(a) Block Matching Motion Estimation searching a $\pm p$ window in reference frame $I_{t-1}$; (b) I, P, B frame temporal prediction and MPEG video hierarchy.\ExamDrawable}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Block Partitioning:} Divide current frame $I_t$ into non-overlapping $N \times N$ macroblocks (typically $16 \times 16$ pixels).
+  \item \textbf{Search Window Definition:} Define a $\pm p$ pixel search region in the reference frame $I_{t-1}$ around the current block's coordinates.
+  \item \textbf{Matching Error Criterion (MAD / SAD):} Evaluate every candidate offset $(u, v)$ within $[-p, +p]$ using Mean Absolute Difference:
+    \[
+      \operatorname{MAD}(u,v) = \frac{1}{N^2}\sum_{i=0}^{N-1}\sum_{j=0}^{N-1} \left|\,I_t(x+i, y+j) - I_{t-1}(x+i+u, y+j+v)\,\right|
+    \]
+  \item \textbf{Motion Vector \& Residual:} The displacement $\mathbf{v} = (dx, dy)$ yielding the minimum MAD is stored as the \textbf{Motion Vector}, and only the tiny difference residual $E = I_t - \hat{I}_t$ is DCT-coded.
+\end{enumerate}
+
+\ExaminerTip{%
+  \textbf{Full Search vs.\ Fast Search:} \textit{Full Search} checks all $(2p+1)^2$ positions (optimal accuracy, high compute), whereas \textit{Three-Step Search (TSS)} or \textit{Diamond Search} uses coarse-to-fine steps for $>10\times$ speedup.
+}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2024--25 Q5}
+  {A video has one frame of size $640 \times 480$ with $3\text{ bytes/pixel}$. It is assumed that the video is taken at $30\text{ frames/s}$. What is the storage and transmission time requirement at a rate of $64\text{ kbps}$?}
+
+\QuickIntro{Raw uncompressed video bitrate equals $\text{Pixels/frame} \times \text{Bits/pixel} \times \text{Frame rate}$; dividing 1 second of total bits by the channel rate $64\text{ kbps}$ gives transmission time.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Bytes and Bits per Frame:}
+    \begin{align*}
+      \text{Bytes/frame} &= 640 \times 480 \times 3 = 921{,}600\text{ bytes/frame} \\
+      \text{Bits/frame} &= 921{,}600 \times 8 = 7{,}372{,}800\text{ bits/frame}
+    \end{align*}
+  \item \textbf{Storage \& Bitrate for 1 Second of Video ($30\text{ fps}$):}
+    \begin{align*}
+      \text{Storage/sec} &= 921{,}600 \times 30 = 27{,}648{,}000\text{ bytes/s} \approx \mathbf{27.65\text{ MB/s}} \;\; (\text{or } 26.37\text{ MiB/s}) \\
+      \text{Data rate} &= 27{,}648{,}000 \times 8 = 221{,}184{,}000\text{ bits/s} = \mathbf{221.184\text{ Mbps}}
+    \end{align*}
+  \item \textbf{Transmission Time for 1 Second of Video at $R = 64\text{ kbps}$ ($64{,}000\text{ bps}$):}
+    \begin{align*}
+      T &= \frac{221{,}184{,}000\text{ bits}}{64{,}000\text{ bits/s}} \\
+        &= \mathbf{3{,}456\text{ seconds}} \;\; (\approx \mathbf{57.6\text{ minutes}})
+    \end{align*}
+    \textit{(Note: Transmitting a single frame takes $7{,}372{,}800 / 64{,}000 = 115.2\text{ seconds}$.)}
+\end{enumerate}
+
+\FinalAnswer{Storage $= \mathbf{27.65\text{ MB/s}}$ ($221.18\text{ Mbps}$); Transmission time for $1\text{ s}$ video at $64\text{ kbps} = \mathbf{3{,}456\text{ s}}$ ($\mathbf{57.6\text{ min}}$).}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Explain I, P, and B frame classification and the Video Sequence Hierarchy.}
+
+\QuickIntro{Video codecs exploit temporal redundancy by classifying frames into standalone \textbf{I-frames}, forward-predicted \textbf{P-frames}, and bidirectionally predicted \textbf{B-frames} organized into a 6-level hierarchy (\FigRef[b]{Fig. 7.1}).}
+
+\par\noindent The frame roles and bitstream hierarchy are structured as follows:
+\begin{itemize}
+  \item \textbf{Frame Types:}
+    \begin{itemize}
+      \item \textbf{I-Frame (Intra-coded):} Compressed independently like a JPEG image with zero temporal reference; provides random access points in a GOP.
+      \item \textbf{P-Frame (Predicted):} Forward motion-compensated from the nearest preceding I or P frame ($\sim 2\text{--}3\times$ smaller than I-frames).
+      \item \textbf{B-Frame (Bidirectionally Predicted):} Interpolated from both past \textit{and} future I/P reference frames; achieves the highest compression ratio.
+    \end{itemize}
+  \item \textbf{6-Level Sequence Hierarchy:} $\text{Sequence} \to \text{GOP (Group of Pictures)} \to \text{Picture (Frame)} \to \text{Slice} \to \text{Macroblock } (16\times 16) \to \text{Block } (8\times 8)$.
+\end{itemize}
+
+\QuestionHeader{R.2}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Compare MPEG-1/2/4 and H.264/AVC video coding standards.}
+
+\AnswerDivider
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.19\tblavail}%
+\setlength{\wB}{0.27\tblavail}%
+\setlength{\wC}{0.27\tblavail}%
+\setlength{\wD}{0.27\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Standard} &
+\multicolumn{1}{M{\wB}|}{Block \& Transform} &
+\multicolumn{1}{M{\wC}|}{Key Feature} &
+\multicolumn{1}{M{\wD}|}{Primary Application} \\
+\hline
+MPEG-1 / MPEG-2 & Fixed $8\times 8$ DCT, $16\times 16$ MB & Interlaced video support (MPEG-2) & VCD (MPEG-1); DVD \& Digital TV \\
+\hline
+MPEG-4 (Part 2) & $8\times 8$ DCT + object VOPs & Shape/object-based coding & Mobile \& web multimedia \\
+\hline
+H.264 / AVC & Integer $4\times 4$ / $8\times 8$ transform; variable blocks down to $4\times 4$ & Quarter-pel motion, multi-frame ref., CABAC entropy, in-loop deblocking & Blu-ray, YouTube/HD streaming, video conferencing \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 7}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.30\tblavail}%
+\setlength{\wB}{0.70\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept} &
+\multicolumn{1}{M{\wB}|}{Exam-Hall Key Formula / Fact} \\
+\hline
+Frame Rates & Standard: $24/25/30\text{ fps}$; Surveillance CCTV: $5\text{--}15\text{ fps}$ \\
+\hline
+Raw Video Bitrate & $R_{\text{raw}} = W \times H \times (\text{bytes/px}) \times 8 \times \text{fps}$ bits/sec \\
+\hline
+BMA Matching & Minimize $\operatorname{MAD}(u,v) = \dfrac{1}{N^2}\sum\sum |I_t - I_{t-1}|$ to find MV $(dx,dy)$ \tallstrut \\
+\hline
+Frame Types & I (Intra, standalone), P (Forward from past I/P), B (Past + Future I/P, max compression) \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

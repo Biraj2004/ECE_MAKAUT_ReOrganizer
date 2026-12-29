@@ -1,0 +1,303 @@
+% ==============================================================================
+%  HS-HU701_M04_Customer_Operations_TQM_and_MIS.tex
+%  Module 4: Customer Management & Operations / Technology Management (HS-HU701)
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\01. HS-HU701 - Principles of Management\modules\HS-HU701_M04_Customer_Operations_TQM_and_MIS.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module4/}{../assets/common/}}
+\SetupBookHeaders{HS-HU701}{Principles of Management}{Module 4}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={HS-HU701 Module 4: Customer Mgmt. \& Operations / Technology Mgmt. --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{HS-HU701}{Principles of Management}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 4}{Customer Mgmt.\ \& Operations / Technology Mgmt.}
+  {4-Year PYQ Weightage: 19.0 Marks/Paper Avg. (26M / 30M / 13M / 7M --- Rebound Candidate)}
+  {HIGH PRIORITY}{4}
+  {%
+    \textbf{Official MAKAUT Syllabus:} (9) Customer Management---Market Planning \& Research, Marketing Mix, Advertising \& Brand Management; (10) Operations \& Technology Management---Production \& Operations Management, Logistics \& Supply Chain Management, TQM, Kaizen \& Six Sigma, MIS.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} EOQ Inventory Numericals ($Q^* = \sqrt{2DS/H}$), 10 Critical OM Decisions, Marketing Mix (4Ps/7Ps) \& Effectiveness, Logistics vs.\ SCM, Kaizen (5S + 3 Mu), Six Sigma DMAIC, Brand Image, Market Research (Secondary Data, Surveys), and MIS.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(V)}
+  {What is Brand image?}
+  {\textbf{Brand Image} is the overall perception, mental associations, and set of beliefs consumers currently hold in memory about a brand.}
+  {Built cumulatively via product quality, customer experience, and advertising over time.}
+
+\VSAItem{A2}{2024--25 Q1(I)}
+  {What do you mean by Secondary data?}
+  {\textbf{Secondary Data} is pre-existing information originally collected and published by others (government census, industry reports, trade journals, CRM logs) reused for a new research study.}
+  {Faster and cheaper than first-hand Primary data, though it must be checked for recency and bias.}
+
+\VSAItem{A3}{2024--25 Q1(X), 2025--26 Q1(X)}
+  {What is MIS? \QuestionOR Write the full form of MIS.}
+  {\textbf{Management Information System (MIS)} --- an integrated computer-based system that transforms raw operational data into structured, timely reports supporting managerial planning, control, and decision-making.}
+  {Sits between raw Transaction Processing Systems (TPS) and strategic Executive Support Systems (ESS).}
+
+\VSAItem{A4}{2024--25 Q1(XI)}
+  {Survey research, though used to obtain many kinds of information in a variety of situations, is best suited for gathering what type of information?}
+  {\textbf{Descriptive information} (customer attitudes, preferences, awareness levels, buying habits, and satisfaction ratings).}
+  {Structured questionnaires efficiently quantify large populations compared to exploratory focus groups or causal lab tests.}
+
+\VSAItem{A5}{2025--26 Q1(VII)}
+  {What is Six Sigma?}
+  {\textbf{Six Sigma} is a rigorous data-driven quality methodology aimed at reducing process variation to near-perfection ($\le \mathbf{3.4}$ defects per million opportunities, or $99.99966\%$ yield) via the DMAIC cycle.}
+  {Pioneered by Motorola and GE; relies on statistical measurement rather than guesswork (\FigRef[b]{Fig. 4.2}).}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2022--23 Q5}
+  {An oil engine manufacturer purchases lubricants at the rate of Rs.\ 42 per piece from a vendor. The requirements of these lubricants are 1800 per year. What should be the ordering quantity per order, if the cost per placement of an order is Rs.16 and inventory carrying charges per rupee per year is 20 paise?}
+\QLabel{q:m4_eoq}
+
+\QuickIntro{The \textbf{Economic Order Quantity ($Q^*$)} balances annual ordering cost and holding cost to minimize total inventory expense using $Q^* = \sqrt{\dfrac{2DS}{H}}$, where holding cost per unit is $H = P \times i$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Identify Given Parameters:}
+    \begin{itemize}
+      \item Unit purchase price: $P = \text{Rs.\ } 42/\text{piece}$
+      \item Annual demand: $D = 1800\text{ pieces/year}$
+      \item Ordering cost per order: $S = \text{Rs.\ } 16/\text{order}$
+      \item Annual carrying charge rate: $i = 20\text{ paise per rupee} = 0.20\text{ (20\%/year)}$
+    \end{itemize}
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m4_marketing_scm_eoq.png}{Fig. 4.1}
+  {(a) Exact EOQ cost curves for MAKAUT 2022--23 Q5 showing Total Cost minimum at $Q^* \approx 83$ units; (b) Supply Chain Management network vs.\ Logistics subset.\ExamDrawable}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em, resume]
+  \item \textbf{Compute Annual Holding Cost per Unit ($H$):}
+    \begin{align*}
+      H &= P \times i \\
+        &= 42 \times 0.20 = \mathbf{\text{Rs.\ } 8.40/\text{piece/year}}
+    \end{align*}
+  \item \textbf{Calculate Economic Order Quantity ($Q^*$):}
+    \begin{align*}
+      Q^* &= \sqrt{\frac{2DS}{H}} \\
+          &= \sqrt{\frac{2 \times 1800 \times 16}{8.40}} \\
+          &= \sqrt{\frac{57600}{8.40}} = \sqrt{6857.1429} \\
+          &= 82.8079 \approx \mathbf{83\text{ pieces/order}}
+    \end{align*}
+  \item \textbf{Verify Order Frequency \& Minimum Total Inventory Cost (Bonus Check):}
+    \begin{itemize}
+      \item Optimal orders per year $= D / Q^* = 1800 / 82.81 \approx \mathbf{21.7\text{ orders/year}}$.
+      \item Minimum annual ordering + holding cost $= \sqrt{2DSH} \approx \mathbf{\text{Rs.\ } 695.59}$ (\FigRef[a]{Fig. 4.1}).
+    \end{itemize}
+\end{enumerate}
+
+\FinalAnswer{The optimal Economic Order Quantity is $Q^* = \mathbf{82.81 \approx 83\text{ pieces per order}}$.}
+
+\ExaminerTip{%
+  \textbf{Exam Trap:} Whenever carrying charge is stated as ``20 paise per rupee'' or ``20\% of unit price,'' NEVER plug $0.20$ directly as $H$---always multiply by unit price $P$ ($42 \times 0.20 = 8.40$) first!
+}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2022--23 Q6}
+  {What are the ten critical decision areas in operations management?}
+
+\QuickIntro{Operations managers oversee \textbf{ten strategic and tactical decision areas} (Heizer \& Render framework) spanning from initial product design through scheduling, quality, and maintenance.}
+
+\par\noindent The ten critical decision areas in Operations Management are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Design of Goods and Services:} Defining product features, tolerances, manufacturability, and target cost.
+  \item \textbf{Managing Quality (TQM \& Six Sigma):} Establishing quality standards and statistical process controls.
+  \item \textbf{Process \& Capacity Strategy:} Choosing job-shop vs.\ assembly-line automation and plant capacity.
+  \item \textbf{Location Strategy:} Siting factories/warehouses near raw materials, skilled labor, or customers.
+  \item \textbf{Layout Strategy:} Organizing machine lines, cells, and warehouse aisles to cut material travel.
+  \item \textbf{Human Resources \& Job Design:} Matching operator skills, safety, ergonomics, and incentives.
+  \item \textbf{Supply Chain Management:} Integrating supplier sourcing, logistics, and distribution velocity.
+  \item \textbf{Inventory Management:} Deciding optimal order size ($Q^*$ / EOQ) and safety stock buffers.
+  \item \textbf{Scheduling:} Sequencing daily machine shifts, job priorities, and project delivery dates.
+  \item \textbf{Maintenance:} Scheduling preventive maintenance so unplanned downtime never halts production.
+\end{enumerate}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2024--25 Q2}
+  {Write a short note on ``Marketing Mix''.}
+\QLabel{q:m4_mix_short}
+
+\QuickIntro{The \textbf{Marketing Mix} (McCarthy's \textbf{4Ps}) is the controllable tactical toolkit---\textbf{Product, Price, Place, and Promotion}---blended by a firm to satisfy target customers and drive profitable exchange (\QRef{q:m4_mix_long}{Q.6}).}
+
+\par\noindent The four foundational Ps for physical goods (plus 3 service extensions) are:
+\begin{itemize}
+  \item \textbf{Product:} Physical features, quality, design, packaging, branding, and warranty offered to solve customer needs.
+  \item \textbf{Price:} List price, discounts, credit terms, and psychological pricing aligned with perceived customer value.
+  \item \textbf{Place (Distribution):} Retail outlets, e-commerce platforms, wholesalers, warehousing, and delivery speed.
+  \item \textbf{Promotion:} Advertising, digital marketing, personal selling, sales promotions, and PR building demand.
+  \item \textit{Extended 7Ps for Services (Booms \& Bitner):} Adds \textbf{People} (staff courtesy), \textbf{Process} (service flow), and \textbf{Physical Evidence} (ambience/receipts).
+\end{itemize}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5 Marks}{MAKAUT 2025--26 Q6}
+  {Distinguish between Logistics and Supply Chain Management.}
+\QLabel{q:m4_log_scm}
+
+\QuickIntro{\textbf{Logistics Management} optimizes the physical movement and storage of goods inside the flow, whereas \textbf{Supply Chain Management (SCM)} is the broader end-to-end strategic integration connecting raw-material suppliers, factories, logistics, and final consumers (\FigRef[b]{Fig. 4.1}).}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Basis} &
+\multicolumn{1}{M{\wB}|}{Logistics Management} &
+\multicolumn{1}{M{\wC}|}{Supply Chain Management (SCM)} \\
+\hline
+Scope & Narrow operational execution subset (\FigRef[b]{Fig. 4.1}) & Broad end-to-end inter-enterprise network strategy \\
+\hline
+Core Activities & Transportation, warehousing, packaging, fleet routing & Procurement, manufacturing planning, supplier collaboration, IT + logistics \\
+\hline
+Primary Focus & Timely, cost-effective physical storage \& movement & Total end-to-end value, competitive advantage, zero stockouts \\
+\hline
+Stakeholders & Mostly single firm + 3PL transport carriers & Multi-tier network: Tier-1/2 suppliers, OEMs, distributors, retailers \\
+\hline
+Origin & Evolved from military supply/transport operations & Modern global corporate competitiveness framework \\
+\hline
+\end{tabular}
+\endgroup
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{8+7 = 15 Marks}{MAKAUT 2022--23 Q10}
+  {(a) 5S and 3 Mu of Kaizen - discuss\\
+   (b) Explain Six Sigma and DMAIC}
+\QLabel{q:m4_kaizen_full}
+
+\SubPart{(a)}{5S and 3 Mu of Kaizen}{8 Marks}
+\QuickIntro{\textbf{Kaizen} (continuous incremental improvement) stabilizes workplace discipline through the \textbf{5S visual organization system} and targets operational inefficiency by eliminating the \textbf{3 Mu} (\textit{Muda, Mura, Muri}).}
+
+\PackedFigure[0.95\linewidth]{fig_m4_kaizen_dmaic.png}{Fig. 4.2}
+  {(a) Kaizen 5S workplace sequence paired with 3 Mu waste categories; (b) Six Sigma DMAIC closed-loop quality methodology targeting $\le 3.4$ DPMO.\ExamDrawable}
+
+\par\noindent The 5S framework and 3 Mu waste taxonomy (\FigRef[a]{Fig. 4.2}) operate as follows:
+\begin{itemize}
+  \item \textbf{The 5S Pillars of Kaizen:}
+    \begin{enumerate}[label=\textbf{\arabic*S.}, leftmargin=2.2em]
+      \item \textbf{Seiri (Sort):} Separate essential tools from clutter; tag and discard unneeded scrap (\textit{``when in doubt, move it out''}).
+      \item \textbf{Seiton (Set in Order):} Assign labeled shadow boards and fixed zones so any tool is found in $< 30$ seconds.
+      \item \textbf{Seiso (Shine):} Clean machines daily while inspecting for oil leaks, loose bolts, and early wear.
+      \item \textbf{Seiketsu (Standardize):} Codify color codes, floor tape, and daily visual checklists across shifts.
+      \item \textbf{Shitsuke (Sustain):} Build self-discipline through regular 5S audits so standards stick permanently.
+    \end{enumerate}
+  \item \textbf{The 3 Mu (Enemies of Lean Efficiency):}
+    \begin{itemize}
+      \item \textbf{Muda (Waste):} Non-value-adding steps consuming resources without customer benefit (7 wastes: Overproduction, Waiting, Transport, Over-processing, Inventory, Motion, Defects).
+      \item \textbf{Mura (Unevenness):} Irregular production spikes and idle troughs creating erratic bottlenecks.
+      \item \textbf{Muri (Overburden):} Overloading machines or operators beyond safe capacity, causing fatigue, errors, and breakdowns.
+    \end{itemize}
+\end{itemize}
+
+\SubPart{(b)}{Six Sigma and the DMAIC Methodology}{7 Marks}
+\QuickIntro{\textbf{Six Sigma} targets near-zero defect quality ($\le 3.4$ Defects Per Million Opportunities = $99.99966\%$ defect-free yield) by systematically executing existing processes through the 5-phase \textbf{DMAIC} loop (\FigRef[b]{Fig. 4.2}).}
+
+\par\noindent The five phases of DMAIC are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Define (D):} State the business problem, Critical-to-Quality (CTQ) customer requirements, project scope, and team charter.
+  \item \textbf{Measure (M):} Collect baseline process data, validate measurement accuracy, and compute current defect DPMO / Sigma level.
+  \item \textbf{Analyze (A):} Use Fishbone (Ishikawa) diagrams, Pareto charts, and hypothesis testing to isolate root causes of defects.
+  \item \textbf{Improve (I):} Run pilot fixes, Design of Experiments (DoE), or Poka-Yoke mistake-proofing to remove root causes.
+  \item \textbf{Control (C):} Lock improvements using SOP updates and live SQC control charts (\QRef{q:m3_sqc_charts}{Module 3 Q.5(a)}) so defects never creep back.
+\end{enumerate}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{15 Marks}{MAKAUT 2023--24 Q10}
+  {what do you mean by marketing mix ? what are the characterists of an effective marketing mix ?}
+\QLabel{q:m4_mix_long}
+
+\QuickIntro{A \textbf{marketing mix} integrates the controllable \textbf{4Ps / 7Ps} variables into one coherent market offering (\QRef{q:m4_mix_short}{Q.3}); an \textbf{effective} mix synchronizes product quality, pricing, distribution, and messaging seamlessly around the target customer.}
+
+\par\noindent The six hallmarks of an effective marketing mix (plus brief 4Ps/7Ps recap):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Customer-Centric Alignment:} Every P solves a verified buyer need rather than pushing internal factory output.
+  \item \textbf{Internal Coherence \& Synergy:} All elements reinforce one positioning---e.g., a luxury smartwatch uses premium materials (Product), skimming price (Price), boutique dealers (Place), and lifestyle branding (Promotion).
+  \item \textbf{Dynamic Flexibility:} Adjusts promptly to competitor price cuts, inflation, seasonal demand, and digital trends.
+  \item \textbf{Competitive Differentiation:} Creates a clear, defensible value edge against substitutes.
+  \item \textbf{Cost-Effectiveness \& Profitability:} Balances promotional and channel spend against healthy contribution margins.
+  \item \textbf{Regulatory \& Ethical Compliance:} Avoids deceptive pricing, unsafe packaging, or misleading claims.
+\end{enumerate}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{15 Marks}{MAKAUT 2023--24 Q11}
+  {Define Logistics. Why is logistics management important ?}
+
+\QuickIntro{\textbf{Logistics Management} is the planning, execution, and control of efficient forward and reverse flow and storage of raw materials, work-in-progress, finished goods, and related information from point of origin to point of consumption.}
+
+\par\noindent Core components (7 Rights of Logistics) and strategic business importance:
+\begin{itemize}
+  \item \textbf{The 7 Rights Mission:} Delivering the \textit{Right product}, in the \textit{Right quantity} and \textit{Right condition}, at the \textit{Right place}, at the \textit{Right time}, to the \textit{Right customer}, at the \textit{Right cost} (\QRef{q:m4_log_scm}{Q.4} contrasts Logistics vs.\ SCM).
+  \item \textbf{Why Logistics Management Is Crucial:}
+    \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+      \item \textit{Significant Cost Reduction:} Optimizes freight consolidation, route planning, and warehouse space (often $10\text{--}20\%$ of product cost).
+      \item \textit{Faster Order Fulfillment \& Customer Retention:} Shortens lead time, turning rapid delivery into brand loyalty (e.g., next-day e-commerce).
+      \item \textit{Inventory Velocity \& Zero Stockouts:} Prevents frozen working capital in bloated warehouses while avoiding lost retail sales.
+      \item \textit{Global Sourcing \& E-Commerce Enabler:} Integrates multi-modal transport, customs, and reverse-logistics returns seamlessly.
+      \item \textit{Damage \& Spoilage Prevention:} Cold-chain monitoring and protective packaging preserve perishable food and precision electronics.
+    \end{enumerate}
+\end{itemize}
+
+% ── Q.8 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.8}{5 Marks (Part of Split 2024--25 Q10)}{MAKAUT 2024--25 Q10(b)}
+  {Write a short note on `Kaizen'.}
+\QLabel{q:m4_kaizen}
+
+\QuickIntro{\textbf{Kaizen} (Japanese: \textit{Kai} = change, \textit{Zen} = for better), championed by Masaaki Imai and Toyota, is an organization-wide culture of continuous, small-step everyday improvements involving all staff.}
+
+\par\noindent Core philosophy, PDCA cycle, and workplace pillars:
+\begin{itemize}
+  \item \textbf{Key Philosophy:} Prefers steady, zero/low-cost incremental gains ($1\%$ daily improvement) driven by frontline workers over sporadic giant capital overhauls.
+  \item \textbf{PDCA Execution Cycle (Deming Wheel):} \textbf{Plan} a small fix $\to$ \textbf{Do} a pilot test $\to$ \textbf{Check} measured results $\to$ \textbf{Act} to standardize or adjust.
+  \item \textbf{Operational Toolkit:} Implemented through \textbf{5S} workplace discipline and elimination of \textbf{3 Mu} (\textit{Muda, Mura, Muri}; full details \& \FigRef[a]{Fig. 4.2} covered in \QRef{q:m4_kaizen_full}{Q.5(a)}).
+  \item \textit{(Note: Part (a) of MAKAUT 2024--25 Q10 on Control Charts in SQC is solved in \QRef{q:m3_sqc_charts}{Module 3 Q.5(a)}.)}
+\end{itemize}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+% ── R.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Explain Advertising Media Decisions and the AIDA Persuasion Funnel in Brand Management.}
+
+\QuickIntro{Effective \textbf{advertising management} moves prospects sequentially through the \textbf{AIDA} psychological funnel (\textit{Awareness $\to$ Interest $\to$ Desire $\to$ Action}) while optimizing media reach, frequency, and cost-per-impression.}
+
+\par\noindent Essential concepts for unasked Module 4 syllabus areas:
+\begin{itemize}
+  \item \textbf{The 4-Stage AIDA Funnel:}
+    \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+      \item \textbf{Awareness (Attention):} Capturing eye-share via headlines, video hooks, or search visibility.
+      \item \textbf{Interest:} Demonstrating tangible product benefits and customer use cases.
+      \item \textbf{Desire:} Converting interest into emotional preference using social proof, testimonials, and differentiation.
+      \item \textbf{Action:} Driving immediate conversion (``Buy Now,'' trial signup, dealer visit).
+    \end{enumerate}
+  \item \textbf{Advertising Objectives:} \textit{Informative} (launch education), \textit{Persuasive} (competitive preference), and \textit{Reminder} (mature brand retention).
+\end{itemize}
+
+\end{document}

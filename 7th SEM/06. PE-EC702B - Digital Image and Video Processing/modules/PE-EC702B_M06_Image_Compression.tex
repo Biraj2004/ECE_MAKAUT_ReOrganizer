@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module6/}{../assets/common/}{assets/module6/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 6: Image Compression}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 6: Image Compression | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 6}{Image Compression}
+  {4-Year PYQ Weightage: 15.8 Marks/Paper Avg. (17M / 2M / 17M / 27M --- Rising Trend)}
+  {HIGH PRIORITY}{4}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Redundancy---inter-pixel and psycho-visual; Lossless compression---predictive, entropy; Lossy compression---predictive and transform coding; Discrete Cosine Transform; Still image compression standards---JPEG and JPEG-2000.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} Three redundancies, Compression Ratio \& savings \% numericals, Huffman coding efficiency \& entropy ($H, L_{\text{avg}}, \eta$), Lossless DPCM, 2D DCT vs.\ DFT, and Baseline JPEG 5-stage encoder.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2023--24 Q1(IV), 2024--25 Q1(IX)}
+  {Compression is done for saving \rule{1.8cm}{0.4pt}. / Data compression becomes essential due to: (a) Storage \quad (b) Transmission \quad (c) Faster Computation.}
+  {\textbf{Storage space and transmission bandwidth} (both (a) Storage and (b) Transmission).}
+  {Raw uncompressed images/video consume huge memory and channel time; compression eliminates redundant bits.}
+
+\VSAItem{A2}{2023--24 Q1(VIII)}
+  {Coding redundancy works on \rule{1.8cm}{0.4pt}.}
+  {\textbf{Variable-length coding (symbol probabilities)} --- assigning shorter codewords to frequent gray levels and longer codewords to rare ones.}
+  {Exploited losslessly by Huffman coding and Arithmetic coding.}
+
+\VSAItem{A3}{2024--25 Q1(II)}
+  {Name one lossy image compression technique.}
+  {\textbf{JPEG} (DCT-based transform coding) --- or Quantized Predictive Coding / JPEG-2000 (lossy mode).}
+  {Discards visually imperceptible high-frequency quantized coefficients to achieve high compression ratios ($10{:}1$--$30{:}1$).}
+
+\VSAItem{A4}{2025--26 Q1(I)}
+  {What is the abbreviation of JPEG?}
+  {\textbf{Joint Photographic Experts Group.}}
+  {The international standard committee for continuous-tone still image compression (ISO/IEC 10918).}
+
+\VSAItem{A5}{2025--26 Q1(XI)}
+  {Image compression comprises removing \rule{1.8cm}{0.4pt}.}
+  {\textbf{Three data redundancies:} Coding redundancy, Inter-pixel (spatial/temporal) redundancy, and Psycho-visual redundancy.}
+  {Eliminating these redundancies reduces total bits $n_2$ relative to original bits $n_1$.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2025--26 Q2}
+  {What is data redundancy? Classify and discuss different types of redundancies in an image.}
+\QLabel{q:m6_q1}
+
+\QuickIntro{\textbf{Data redundancy} refers to extra, non-essential bits used to represent image information; if $n_1$ original bits are compressed to $n_2$ bits, relative redundancy is $R_D = 1 - \dfrac{1}{C_R}$ where $C_R = \dfrac{n_1}{n_2}$.}
+
+\par\noindent The three fundamental types of image data redundancy are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Coding Redundancy:} Occurs when gray levels are encoded with sub-optimal fixed-length codes (e.g., $8$ bits for every intensity) ignoring symbol probability $p(r_k)$.
+    \begin{itemize}
+      \item \textit{How Removed:} Variable-length entropy coders (\textbf{Huffman, Arithmetic coding}) assign short codes to frequent intensities and reduce $L_{\text{avg}} \to H$.
+    \end{itemize}
+  \item \textbf{Inter-Pixel (Spatial / Temporal) Redundancy:} Neighboring pixels in natural images are strongly correlated (almost identical over smooth regions), so each pixel carries little independent information.
+    \begin{itemize}
+      \item \textit{How Removed:} \textbf{Run-Length Encoding (RLE)}, \textbf{Predictive Coding (DPCM)}, or \textbf{Transform Coding (DCT/DWT)} decorrelate pixel values.
+    \end{itemize}
+  \item \textbf{Psycho-Visual Redundancy:} The human eye cannot perceive subtle high-frequency variations or tiny brightness changes equally.
+    \begin{itemize}
+      \item \textit{How Removed:} \textbf{Quantization} permanently discards visually irrelevant high-frequency information (\textbf{lossy} compression, e.g., JPEG quantization table).
+    \end{itemize}
+\end{enumerate}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2025--26 Q6}
+  {Discuss about Discrete Cosine Transform (DCT) and its applications in image compression.}
+
+\QuickIntro{The \textbf{2D Discrete Cosine Transform (DCT)} transforms an $N \times N$ pixel block into real-valued cosine frequency coefficients, packing almost all signal energy into a few top-left low-frequency coefficients.}
+
+\begin{tcolorbox}[formulabox, title={Forward 2D DCT of an $N \times N$ Block (Standard JPEG $N=8$)}]
+\[
+  C(u,v) = \alpha(u)\alpha(v)\sum_{x=0}^{N-1}\sum_{y=0}^{N-1} f(x,y)
+  \cos\!\left[\frac{(2x+1)u\pi}{2N}\right]
+  \cos\!\left[\frac{(2y+1)v\pi}{2N}\right]
+\]
+where $\alpha(0) = \sqrt{1/N}$ and $\alpha(k) = \sqrt{2/N}$ for $k = 1, 2, \dots, N-1$.
+\end{tcolorbox}
+
+\textbf{Why DCT Is Preferred Over DFT for Compression:}
+\begin{itemize}
+  \item \textbf{Superior Energy Compaction:} Packs $95\text{--}99\%$ of image energy into the DC coefficient $C(0,0)$ and a handful of low-frequency AC terms, leaving most high-frequency terms near zero.
+  \item \textbf{Real-Valued Output:} Produces strictly real numbers (unlike complex DFT), halving storage and eliminating phase arithmetic.
+  \item \textbf{Implicit Even-Symmetric Extension:} Avoids sharp periodic boundary discontinuities of DFT, minimizing blocking/Gibbs ringing at block edges.
+  \item \textbf{Applications:} Core transform engine of \textbf{JPEG}, \textbf{MPEG-1/2/4}, and \textbf{H.264/HEVC} video coding (\FigRef{Fig. 6.1}).
+\end{itemize}
+
+\PackedFigure[0.44\linewidth]{fig_m6_dct_basis.png}{Fig. 6.1}
+  {The $64$ two-dimensional $8\times 8$ DCT basis patterns ($u,v = 0\dots 7$): DC flat average at top-left $(0,0)$, rising in spatial frequency toward bottom-right. \textit{(Source: Wikimedia Commons, PD)}\VisualRef}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{2 Marks}{MAKAUT 2022--23 Q10(a)}
+  {Explain the difference between lossy and lossless compression.}
+\QLabel{q:m6_q3}
+
+\QuickIntro{\textbf{Lossless compression} guarantees exact bit-for-bit reconstruction ($\hat{f} = f$), whereas \textbf{lossy compression} trades minor irreversible detail loss for dramatically higher compression ratios.}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Basis} &
+\multicolumn{1}{M{\wB}|}{Lossless Compression} &
+\multicolumn{1}{M{\wC}|}{Lossy Compression} \\
+\hline
+Reconstruction & Exact: $\hat{f}(x,y) = f(x,y)$ (zero error) & Approximate: $\hat{f}(x,y) \approx f(x,y)$ (discards psycho-visual redundancy) \\
+\hline
+Compression Ratio & Modest ($2{:}1$ to $4{:}1$) & High ($10{:}1$ to $50{:}1+$) \\
+\hline
+Algorithms / Formats & Huffman, RLE, LZW, Arithmetic, PNG, TIFF & Baseline JPEG, DCT/Quantization, MPEG, H.264 \\
+\hline
+Typical Use Case & Medical imaging, legal scans, archival text & Web photography, streaming video, social media \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5+10 = 15 Marks}{MAKAUT 2022--23 Q11}
+  {(a) Explain any lossless compression technique.\\
+   (b) Calculate coding redundancy for the given symbols:
+   Symbols $1\text{--}6$, Probabilities $[0.4,\; 0.2,\; 0.2,\; 0.1,\; 0.05,\; 0.05]$, Huffman Codes $[0,\; 10,\; 110,\; 1110,\; 11110,\; 11111]$.}
+
+\SubPart{(a)}{Lossless Predictive Coding (Lossless DPCM)}{5 Marks}
+\QuickIntro{\textbf{Lossless Differential Pulse Code Modulation (DPCM)} removes inter-pixel spatial redundancy by predicting each pixel $\hat{f}(n)$ from past neighbors and entropy-coding only the small prediction error $e(n) = f(n) - \hat{f}(n)$.}
+
+\par\noindent The encoder and decoder stages operate as follows:
+\begin{itemize}
+  \item \textbf{Encoder Operation:} A linear predictor estimates $\hat{f}(n) = \operatorname{round}\!\left[\sum_{i=1}^m \alpha_i f(n-i)\right]$ using previously scanned pixels. The integer residual $e(n) = f(n) - \hat{f}(n)$ clusters tightly near $0$ (Laplacian distribution) and is encoded losslessly via Huffman or Arithmetic coding.
+  \item \textbf{Decoder Operation:} Reconstructs the exact original pixel recursively: $f(n) = e(n) + \hat{f}(n)$ (zero quantization block $\implies 100\%$ lossless).
+\end{itemize}
+
+\SubPart{(b)}{Coding Redundancy, Entropy \& Huffman Efficiency Numerical}{10 Marks}
+\QuickIntro{Coding redundancy measures excess average bits per symbol above the theoretical Shannon entropy limit $H$, comparing fixed-length or Huffman code length $L_{\text{avg}}$ against $H$.}
+
+\PackedFigure[0.95\linewidth]{fig_m6_compression.png}{Fig. 6.2}
+  {(a) Five-stage Baseline JPEG Encoder architecture; (b) Exact bottom-up Huffman merge tree for MAKAUT 2022--23 Q11(b).\ExamDrawable}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Compute Average Huffman Code Length ($L_{\text{avg}}$):}
+    Given lengths $l_k = [1,\; 2,\; 3,\; 4,\; 5,\; 5]$ and probabilities $p_k = [0.4,\; 0.2,\; 0.2,\; 0.1,\; 0.05,\; 0.05]$:
+    \begin{align*}
+      L_{\text{avg}} &= \sum_{k=1}^{6} p_k l_k \\
+                     &= 0.4(1) + 0.2(2) + 0.2(3) + 0.1(4) + 0.05(5) + 0.05(5) \\
+                     &= 0.40 + 0.40 + 0.60 + 0.40 + 0.25 + 0.25 = \mathbf{2.30\text{ bits/symbol}}
+    \end{align*}
+  \item \textbf{Compute Source Entropy ($H$):}
+    \begin{align*}
+      H &= -\sum_{k=1}^{6} p_k \log_2 p_k \\
+        &= -\left[0.4\log_2(0.4) + 2\cdot 0.2\log_2(0.2) + 0.1\log_2(0.1) + 2\cdot 0.05\log_2(0.05)\right] \\
+        &= 0.4(1.3219) + 0.4(2.3219) + 0.1(3.3219) + 0.1(4.3219) \\
+        &= 0.5288 + 0.9288 + 0.3322 + 0.4322 = \mathbf{2.2220\text{ bits/symbol}}
+    \end{align*}
+  \item \textbf{Compute Efficiency \& Redundancy:}
+    \begin{align*}
+      \text{Coding Efficiency }\eta &= \frac{H}{L_{\text{avg}}} \times 100\% \\
+                                     &= \frac{2.2220}{2.30} \times 100\% = \mathbf{96.61\%} \\[3pt]
+      \text{Absolute Coding Redundancy }R_c &= L_{\text{avg}} - H \\
+                                            &= 2.30 - 2.2220 = \mathbf{0.0780\text{ bits/symbol}} \\[3pt]
+      \text{Relative Coding Redundancy} &= 1 - \frac{H}{L_{\text{avg}}} = \mathbf{3.39\%}
+    \end{align*}
+    \textit{(Note: Compared to a 3-bit fixed-length code for $6$ symbols, Huffman saves $(3 - 2.30)/3 = 23.33\%$ bits.)}
+\end{enumerate}
+
+\FinalAnswer{$L_{\text{avg}} = \mathbf{2.30\text{ bpp}}$, Entropy $H = \mathbf{2.222\text{ bpp}}$, Efficiency $\eta = \mathbf{96.61\%}$, Absolute Coding Redundancy $= \mathbf{0.078\text{ bpp}}$ ($3.39\%$).}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{4+6 = 10 Marks}{MAKAUT 2024--25 Q7(a,b)}
+  {(a) What do you mean by redundancy? Name different types of image compression.\\
+   (b) What is compression ratio? An image is $8\text{ MB}$ before compression and $2\text{ MB}$ after compression. Find compression ratio and savings percentages.}
+
+\SubPart{(a)}{Redundancy \& Classification of Image Compression}{4 Marks}
+\QuickIntro{\textbf{Redundancy} is duplicated or visually unnoticeable data in an image representation; removing it yields either \textbf{lossless} or \textbf{lossy} compression (see \QRef{q:m6_q1}{Q.1} \& \QRef{q:m6_q3}{Q.3}).}
+
+\par\noindent Image compression techniques fall into two primary categories:
+\begin{itemize}
+  \item \textbf{Lossless Techniques:} Huffman coding, Arithmetic coding, Run-Length Encoding (RLE), LZW dictionary coding, Lossless DPCM.
+  \item \textbf{Lossy Techniques:} Transform coding (DCT in JPEG, DWT in JPEG-2000), Lossy Predictive Coding, Vector Quantization.
+\end{itemize}
+
+\SubPart{(b)}{Compression Ratio \& Data Savings Numerical}{6 Marks}
+\QuickIntro{The \textbf{Compression Ratio ($C_R$)} is the ratio of original uncompressed data size $n_1$ to compressed data size $n_2$: $C_R = n_1 / n_2$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Given:} $n_1 = 8\text{ MB}$, $n_2 = 2\text{ MB}$.
+  \item \textbf{Compression Ratio ($C_R$):}
+    \[
+      C_R = \frac{n_1}{n_2} = \frac{8\text{ MB}}{2\text{ MB}} = \mathbf{4} \quad (4{:}1)
+    \]
+  \item \textbf{Relative Data Redundancy ($R_D$) \& Savings Percentage:}
+    \begin{align*}
+      R_D &= 1 - \frac{1}{C_R} \\
+          &= 1 - \frac{1}{4} = 0.75 \\
+      \text{Savings \%} &= \frac{n_1 - n_2}{n_1} \times 100\% = 75\%
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Compression Ratio $C_R = \mathbf{4}$ ($4{:}1$); Relative Redundancy $R_D = \mathbf{0.75}$; Data Savings $= \mathbf{75\%}$.}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{5 Marks}{MAKAUT 2024--25 Q11(a)}
+  {What is the need for compression? Name different compression techniques.}
+
+\QuickIntro{Image compression is essential to minimize \textbf{storage capacity} and \textbf{network transmission time/bandwidth} while preserving diagnostic or perceptual visual fidelity.}
+
+\par\noindent Its practical necessity and major algorithmic families are summarized below:
+\begin{itemize}
+  \item \textbf{Example Need:} A raw $1920\times 1080$ 24-bit frame occupies $6.22\text{ MB}$ ($1.49\text{ Gbps}$ at $30\text{ fps}$), impossible for normal web/mobile streaming without compression.
+  \item \textbf{Lossless Techniques:} Huffman, RLE, LZW, Arithmetic, Bit-plane coding, Lossless DPCM.
+  \item \textbf{Lossy Techniques:} JPEG (DCT + quantization), JPEG-2000 (DWT), Lossy DPCM, Fractal \& Vector Quantization.
+\end{itemize}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{7+8 = 15 Marks}{MAKAUT 2025--26 Q9}
+  {(a) How is an image compressed using the JPEG compression standard?\\
+   (b) Discuss about different data redundancies.}
+
+\SubPart{(a)}{Baseline JPEG Image Compression Standard}{7 Marks}
+\QuickIntro{The \textbf{Baseline JPEG encoder} achieves high lossy compression through five sequential stages: color conversion \& chroma subsampling, $8\times 8$ block 2D DCT, non-uniform quantization, zig-zag reordering, and entropy coding (\FigRef[a]{Fig. 6.2}).}
+
+\begin{enumerate}[label=\textbf{Stage \arabic*:}, leftmargin=4.2em]
+  \item \textbf{Color Space Transform ($RGB \to Y C_b C_r$) \& Subsampling:} Separates brightness ($Y$) from chrominance ($C_b, C_r$) and subsamples chroma ($4{:}2{:}0$) to exploit lower human color acuity.
+  \item \textbf{Level Shift ($-128$) \& $8\times 8$ Partitioning:} Shifts unsigned $[0,255]$ pixels to signed $[-128, +127]$ and divides each plane into $8\times 8$ blocks.
+  \item \textbf{Forward 2D DCT:} Converts each $8\times 8$ spatial block into $64$ frequency coefficients (1 DC + 63 AC), concentrating energy near the top-left corner.
+  \item \textbf{Quantization (Main Lossy Step):} Divides each coefficient by a standard JPEG luminance/chrominance quantization matrix $Q(u,v)$ and rounds:
+    \[
+      \hat{C}(u,v) = \operatorname{round}\!\left[\frac{C(u,v)}{Q(u,v)}\right]
+    \]
+    Large $Q(u,v)$ entries at high frequencies force most AC coefficients to \textbf{zero}, removing psycho-visual redundancy.
+  \item \textbf{Zig-Zag Scan \& Entropy Coding:} Scans the $8\times 8$ quantized matrix diagonally from DC to high-frequency AC (\FigRef{Fig. 6.3}) to group trailing zeros together, applies \textbf{DPCM} to DC coefficients, \textbf{Run-Length Encoding (RLE)} to AC zero runs, and finishes with \textbf{Huffman coding}.
+\end{enumerate}
+
+\PackedFigure[0.36\linewidth]{fig_m6_jpeg_zigzag.png}{Fig. 6.3}
+  {$8\times 8$ Zig-Zag scanning order used in JPEG to cluster zero-valued high-frequency AC coefficients for RLE. \textit{(Source: Wikimedia Commons, PD)}\ExamDrawable}
+
+\SubPart{(b)}{Different Data Redundancies in Detail}{8 Marks}
+\QuickIntro{Digital images typically exhibit three distinct forms of redundancy---coding, inter-pixel, and psycho-visual---each targeted by a different compression stage (detailed in \QRef{q:m6_q1}{Q.1}).}
+
+\par\noindent Each redundancy mechanism and its standard removal method are outlined below:
+\begin{itemize}
+  \item \textbf{Coding Redundancy:} Fixed-length codes ignore symbol histogram skew $\to$ removed by Huffman / Arithmetic coding.
+  \item \textbf{Inter-Pixel Redundancy:} Adjacent pixels share strong correlation $\to$ removed by RLE, DPCM, or DCT/DWT decorrelation.
+  \item \textbf{Psycho-Visual Redundancy:} Eye ignores subtle high-frequency variations $\to$ removed irreversibly by Quantization.
+\end{itemize}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Compare Baseline JPEG with JPEG-2000.}
+
+\AnswerDivider
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Feature} &
+\multicolumn{1}{M{\wB}|}{Baseline JPEG (1992)} &
+\multicolumn{1}{M{\wC}|}{JPEG-2000 (2000)} \\
+\hline
+Core Transform & Block-based $8\times 8$ \textbf{2D DCT} & Full-tile / full-image \textbf{2D DWT} (Daubechies 9/7 \& 5/3) \\
+\hline
+Artifacts at Low Bitrate & Visible $8\times 8$ \textbf{blocking artifacts} & \textbf{No blocking}; mild smooth blurring only \\
+\hline
+Compression Modes & Lossy DCT (separate lossless standard) & Unified \textbf{both lossy and lossless} in one bitstream \\
+\hline
+Progressive \& ROI & Limited sequential/progressive scans & Native resolution/SNR scalability + Region-of-Interest (ROI) \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 6}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.30\tblavail}%
+\setlength{\wB}{0.70\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Formula / Pipeline} &
+\multicolumn{1}{M{\wB}|}{Must-Memorize Expression} \\
+\hline
+Compression Ratio & $C_R = \dfrac{n_1}{n_2}$, \quad Relative Redundancy $R_D = 1 - \dfrac{1}{C_R}$ \tallstrut \\
+\hline
+Entropy \& Efficiency & $H = -\sum p_k \log_2 p_k$, \quad $L_{\text{avg}} = \sum p_k l_k$, \quad $\eta = \dfrac{H}{L_{\text{avg}}}$ \tallstrut \\
+\hline
+3 Redundancies & Coding (Huffman) $\;\bullet\;$ Inter-pixel (DPCM / DCT / RLE) $\;\bullet\;$ Psycho-visual (Quantization) \\
+\hline
+JPEG 5 Stages & $RGB\to YC_bC_r$ ($4{:}2{:}0$) $\to$ $-128$ \& $8\times 8$ DCT $\to$ Quantize $\to$ Zig-Zag + DPCM(DC) + RLE(AC) $\to$ Huffman \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

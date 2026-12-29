@@ -1,0 +1,118 @@
+% ==============================================================================
+%  [CODE]_M01_[Module_Slug].tex
+%  Module 1: [Module Title] ([CODE] — [Subject Title])
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "<SEM>\...\modules\[CODE]_M01_[Module_Slug].tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module1/}{../assets/common/}}
+\SetupBookHeaders{[CODE]}{[Subject Title]}{Module 1}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={[CODE] Module 1: [Module Title] --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{[CODE]}{[Subject Title]}{Semester [ROMAN]}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 1}{[Module Title]}
+  {4-Year PYQ Weightage: [X.X] Marks/Paper Avg. ([Y1]M / [Y2]M / [Y3]M / [Y4]M)}
+  {HIGH PRIORITY}{4}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} [Paste verbatim topics from official MAKAUT syllabus PDF; tag any PYQ-adjacent additions cleanly.]\\[4pt]
+  \textbf{Guaranteed Exam Focus:} [Top high-yield topics, numericals, and diagrams.]
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(I), 2024--25 Q1(IV)}
+  {[Variant 1 verbatim question.] \QuestionOR [Variant 2 verbatim question (always on dedicated next line).]}
+  {[Concise direct exam answer.]}
+  {[1-line intuition / concept anchor.]}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2022--23 Q2}
+  {[Exact verbatim 5-mark MAKAUT question.]}
+\QLabel{q:m1_q1}
+
+\QuickIntro{[1--2 line Opening definition or direct answer statement (see \FigRef{Fig. 1.1}).]}
+
+\par\noindent [Question-dependent Lead-In Stem, e.g., The key properties are:]
+\begin{itemize}
+  \item \textbf{[Anchor Keyword 1]:} [Concise explanation.]
+  \item \textbf{[Anchor Keyword 2]:} [Concise explanation.]
+\end{itemize}
+
+\PackedFigure[0.92\linewidth]{fig_m1_example.png}{Fig. 1.1}
+  {[Clear descriptive caption.]\ExamDrawable}
+
+\ExaminerTip{[Concise exam-hall memory hook or common trap to avoid.]}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+\QuestionHeader{Q.2}{5+10 = 15 Marks}{MAKAUT 2023--24 Q7}
+  {(a) [Part (a) verbatim question.]\\
+   (b) [Part (b) verbatim numerical or derivation.]}
+
+\SubPart{(a)}{[Short Title for (a)]}{5 Marks}
+\QuickIntro{[1--2 line Opening for (a).]}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.24\tblavail}%
+\setlength{\wB}{0.38\tblavail}%
+\setlength{\wC}{0.38\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Basis} &
+\multicolumn{1}{M{\wB}|}{Column A} &
+\multicolumn{1}{M{\wC}|}{Column B} \\
+\hline
+Row 1 & Entry A & Entry B \\
+\hline
+\end{tabular}
+\endgroup
+
+\SubPart[q:m1_q2b]{(b)}{[Short Title for (b)]}{10 Marks}
+\QuickIntro{[1--2 line Opening for (b); for foundational concept see \QRef{q:m1_q1}{Q.1}.]}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{[Step Description]:} Stack multi-step algebra vertically ($\le 2$ equals signs per line):
+    \begin{align*}
+      X &= A + B \\
+        &= 10 + 5 = \mathbf{15\text{ units}}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{$X = \mathbf{15\text{ units}}$.}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {[Important syllabus comparison or concept not recently asked verbatim.]}
+
+\Needspace{3.5cm}%
+\AnswerDivider
+% Follow with direct table ({\centering ... \par} or bordered tabular) or \QuickIntro + bullets
+
+\end{document}

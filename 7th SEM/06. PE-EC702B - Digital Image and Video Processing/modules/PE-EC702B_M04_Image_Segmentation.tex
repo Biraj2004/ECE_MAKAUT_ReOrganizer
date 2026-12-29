@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module4/}{../assets/common/}{assets/module4/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 4: Image Segmentation}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 4: Image Segmentation | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 4}{Image Segmentation \& Boundary Descriptors}
+  {4-Year PYQ Weightage: 9.3 Marks/Paper Avg. (4M / 20M / 7M / 6M)}
+  {MEDIUM PRIORITY}{3}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Detection of discontinuities, edge linking and boundary detection, thresholding---global and adaptive, region-based segmentation \textit{(+ Freeman chain codes \& descriptors in PYQ)}.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} Roberts/Prewitt/Sobel/Laplacian/Canny operators, point \& directional line masks, Global vs.\ Local thresholding, Freeman 8-directional chain codes, and perimeter numericals ($N_{\text{even}} + \sqrt{2}\,N_{\text{odd}}$).
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(IX)}
+  {Name one useful descriptor of a boundary, whose value is given by the ratio of length of the major axis to the minor axis.}
+  {\textbf{Eccentricity.}}
+  {Eccentricity $= L_{\text{major}} / L_{\text{minor}}$ measures elongation: $1$ for a circle, $>1$ for an ellipse.}
+
+\VSAItem{A2}{2022--23 Q1(X)}
+  {Accuracy of the chain code depends on which factor?}
+  {\textbf{Grid spacing} (resolution of the sampling grid used to resample the boundary).}
+  {Finer grid spacing yields an accurate boundary trace at the cost of a longer code sequence.}
+
+\VSAItem{A3}{2022--23 Q1(XI)}
+  {Mask of which operator is given by $\begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}$?}
+  {\textbf{Sobel horizontal ($G_x$) edge detection operator.}}
+  {The center weight of $\pm 2$ provides built-in smoothing perpendicular to the edge, reducing noise sensitivity.}
+
+\VSAItem{A4}{2022--23 Q1(XII)}
+  {What will be the 8-directional chain code representation of a square starting from the top-left position?}
+  {\textbf{\texttt{0 0 6 6 4 4 2 2}} (for a $3\times 3$ pixel boundary traversed clockwise; in general $0^k\,6^k\,4^k\,2^k$ for side step $k$).}
+  {In Freeman 8-direction codes: $0$ = Right, $6$ = Down, $4$ = Left, $2$ = Up (see \FigRef[b]{Fig. 4.1}).}
+
+\VSAItem{A5}{2024--25 Q1(I)}
+  {Which of the following is a type of descriptor? (a) Boundary and Region \quad (b) Fourier descriptor \quad (c) Moments \quad (d) All}
+  {\textbf{(d) All} of the above.}
+  {Boundary/region features, Fourier descriptors, and statistical moments are all standard shape descriptors.}
+
+\VSAItem{A6}{2024--25 Q1(VI)}
+  {State the purpose of using Chain code.}
+  {\textbf{Compact directional boundary representation} --- encoding a connected 2D boundary as a 1D string of unit-step directional integers ($0$--$3$ or $0$--$7$).}
+  {Reduces storage compared to storing raw $(x,y)$ coordinates and simplifies perimeter/shape matching.}
+
+\VSAItem{A7}{2025--26 Q1(VII)}
+  {For line detection, we use a mask that is \rule{1.8cm}{0.4pt}.}
+  {\textbf{A zero-sum $3\times 3$ directional mask} ($0^\circ, +45^\circ, 90^\circ,$ or $-45^\circ$) having weight $+2$ along the target line direction and $-1$ elsewhere.}
+  {Zero sum ensures uniform constant-intensity regions produce zero output while thin 1-pixel lines produce maximum response.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2023--24 Q5}
+  {Discuss about the local and global thresholding.}
+
+\QuickIntro{Thresholding segments foreground objects from background by comparing pixel intensity $f(x,y)$ against a threshold $T$: \textbf{global thresholding} uses one constant $T$ for the whole image, whereas \textbf{local (adaptive) thresholding} varies $T(x,y)$ spatially.}
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Criterion} &
+\multicolumn{1}{M{\wB}|}{Global Thresholding} &
+\multicolumn{1}{M{\wC}|}{Local (Adaptive) Thresholding} \\
+\hline
+Threshold Rule & $g(x,y) = \begin{cases} 1, & f(x,y) > T \\ 0, & f(x,y) \le T \end{cases}$ \newline ($T$ is constant across entire image) \tallstrut & $T = T(x,y,\; p(x,y),\; f(x,y))$ \newline varies per pixel or sub-block based on local mean $m_{xy}$ and std.\ dev.\ $\sigma_{xy}$ \\
+\hline
+Illumination Requirement & Works well \textbf{only} under uniform lighting with clear bimodal histogram & Handles \textbf{uneven illumination}, shadows, and glare effectively \\
+\hline
+Speed \& Complexity & Very fast ($O(MN)$ single pass) & Higher computation (window statistics or block partitioning) \\
+\hline
+Representative Method & Iterative global $T$, Otsu's optimum thresholding & Sub-image partitioning, moving-average / Sauvola local $T(x,y) = a\sigma_{xy} + b\,m_{xy}$ \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2024--25 Q4}
+  {8-directional chain code of an object is given as \texttt{7 8 8 7 7 0 3 1 2}. What is the perimeter of the object? (hint: $\text{even count} + \sqrt{2}\;\text{odd count}$).}
+
+\PrintNote{Valid 8-directional Freeman chain-code digits are $\{0, 1, 2, 3, 4, 5, 6, 7\}$ ($45^\circ$ increments). The digit \texttt{8} in MAKAUT's printed sequence \texttt{7 8 8 7 7 0 3 1 2} is a minor paper typo (standard $8 \equiv 0 \pmod 8$); treating \texttt{8} as an even axial step gives the exact intended exam perimeter.}
+
+\QuickIntro{In an 8-directional Freeman chain code, axial steps (even digits $\{0,2,4,6\}$) have length $1$, while diagonal steps (odd digits $\{1,3,5,7\}$) have length $\sqrt{2}$.}
+
+\PackedFigure[0.92\linewidth]{fig_m4_chain_code.png}{Fig. 4.1}
+  {(a) 8-directional Freeman chain-code compass showing axial ($1$) vs.\ diagonal ($\sqrt{2}$) step lengths; (b) $3\times 3$ square clockwise chain code \texttt{0 0 6 6 4 4 2 2}.\ExamDrawable}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Classify the 9 code digits} in \texttt{7 8 8 7 7 0 3 1 2}:
+    \begin{itemize}
+      \item \textbf{Even digits ($0, 8$):} \texttt{8, 8, 0, 2} $\implies N_{\text{even}} = 4$.
+      \item \textbf{Odd digits ($1, 3, 7$):} \texttt{7, 7, 7, 3, 1} $\implies N_{\text{odd}} = 5$.
+    \end{itemize}
+  \item \textbf{Compute total perimeter:}
+    \begin{align*}
+      P &= N_{\text{even}} + \sqrt{2}\;N_{\text{odd}} \\
+        &= 4 + 5\sqrt{2} \\
+        &\approx 4 + 5(1.4142) = \mathbf{11.071\text{ units}}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Object perimeter $= \mathbf{4 + 5\sqrt{2} \approx 11.071\text{ units}}$.}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2025--26 Q3}
+  {Write down Roberts, Prewitt, and Sobel edge operators.}
+
+\QuickIntro{Roberts, Prewitt, and Sobel are \textbf{first-order gradient edge operators} that approximate $\nabla f = [G_x,\; G_y]^T$ using small convolution masks, with gradient magnitude $M(x,y) \approx |G_x| + |G_y|$ or $\sqrt{G_x^2 + G_y^2}$.}
+
+\par\noindent The convolution masks and properties of the three operators are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Roberts Cross-Gradient Operator ($2 \times 2$):} Measures diagonal differences; fast but sensitive to noise and lacks a symmetric center:
+    \[
+      G_x = \begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}, \qquad
+      G_y = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+    \]
+  \item \textbf{Prewitt Operator ($3 \times 3$):} Applies equal-weight averaging perpendicular to the differentiation axis for smoother edges:
+    \[
+      G_x = \begin{bmatrix} -1 & -1 & -1 \\ 0 & 0 & 0 \\ 1 & 1 & 1 \end{bmatrix}, \qquad
+      G_y = \begin{bmatrix} -1 & 0 & 1 \\ -1 & 0 & 1 \\ -1 & 0 & 1 \end{bmatrix}
+    \]
+  \item \textbf{Sobel Operator ($3 \times 3$):} Places weight $\pm 2$ on the center row/column, giving \textbf{superior noise suppression} and crisp edge localization:
+    \[
+      G_x = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}, \qquad
+      G_y = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix}
+    \]
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m4_discontinuity_masks.png}{Fig. 4.2}
+  {Standard zero-sum spatial masks for point detection, directional line detection, 1st-order edge gradients (Roberts, Prewitt, Sobel), and 2nd-order Laplacian.\ExamDrawable}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{8+7 = 15 Marks}{MAKAUT 2023--24 Q9}
+  {(a) Discuss about 1st and 2nd order edge detection operators.\\
+   (b) How point and line can be detected in an image? Explain.}
+
+\SubPart{(a)}{1st-Order and 2nd-Order Edge Detection Operators (Incl.\ Canny)}{8 Marks}
+\QuickIntro{Edge detectors locate abrupt local intensity transitions using either \textbf{1st-order gradient peaks} (Roberts, Prewitt, Sobel) or \textbf{2nd-order derivative zero-crossings} (Laplacian, LoG, Canny).}
+
+\par\noindent The primary edge detection approaches are organized below:
+\begin{itemize}
+  \item \textbf{1st-Order Edge Operators (Gradient $\nabla f = [G_x, G_y]^T$):} Edge strength is $M = \sqrt{G_x^2 + G_y^2}$ and orientation is $\alpha = \tan^{-1}(G_y / G_x)$. Implemented via \textbf{Roberts ($2\times 2$)}, \textbf{Prewitt ($3\times 3$)}, and \textbf{Sobel ($3\times 3$)} masks (\FigRef{Fig. 4.2} \& \FigRef{Fig. 4.3}).
+    \begin{itemize}
+      \item \textit{Characteristics:} Produces relatively \textbf{thick edges} along ramps; less sensitive to noise than 2nd derivatives.
+    \end{itemize}
+  \item \textbf{2nd-Order Edge Operators (Laplacian \& LoG):}
+    \begin{itemize}
+      \item \textit{Laplacian ($\nabla^2 f$):} Isotropic scalar operator producing a \textbf{zero-crossing} between positive and negative spikes at step edges. Very noise-sensitive alone.
+      \item \textit{Laplacian of Gaussian (LoG / Marr-Hildreth):} First smooths with a 2D Gaussian $G_\sigma$, then applies $\nabla^2$ ($\nabla^2 G_\sigma$ ``Mexican-hat'' kernel), yielding thin closed zero-crossing contours.
+    \end{itemize}
+  \item \textbf{Canny Edge Detector (Optimal 4-Stage Detector):}
+    \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+      \item Gaussian smoothing to suppress noise.
+      \item Compute gradient magnitude $M(x,y)$ and direction $\alpha(x,y)$ via Sobel masks.
+      \item \textbf{Non-Maxima Suppression (NMS):} Thins ridges to exact 1-pixel-wide edges.
+      \item \textbf{Hysteresis Thresholding ($T_L, T_H$):} Links weak edge pixels ($T_L \le M < T_H$) only if connected to strong edges ($M \ge T_H$).
+    \end{enumerate}
+\end{itemize}
+
+\PackedFigure[0.54\linewidth]{fig_m4_sobel_demo.png}{Fig. 4.3}
+  {Gradient edge magnitude map generated by applying horizontal and vertical Sobel operators. \textit{(Source: Wikimedia Commons, CC BY-SA 3.0)}\VisualRef}
+
+\SubPart{(b)}{Point Detection and Line Detection Masks}{7 Marks}
+\QuickIntro{Isolated points and 1-pixel-thick lines are detected by convolving the image with \textbf{zero-sum $3\times 3$ spatial masks} and thresholding the absolute filter response $|R(x,y)| \ge T$.}
+
+\par\noindent The general mask response rule and standard $3\times 3$ kernels are:
+\begin{itemize}
+  \item \textbf{Mask Response Equation:} $R(x,y) = \sum_{i=1}^9 w_i z_i$. Because $\sum w_i = 0$, constant gray regions yield $R = 0$.
+  \item \textbf{Point Detection:} Uses center weight $+8$ surrounded by eight $-1$ neighbors (\FigRef[, top-left]{Fig. 4.2}). An isolated point differing sharply from its uniform background produces $|R| \ge T$.
+  \item \textbf{Directional Line Detection (4 Masks):} Four $3\times 3$ masks detect lines oriented at $0^\circ$ (Horizontal), $+45^\circ$, $90^\circ$ (Vertical), and $-45^\circ$:
+    \begin{align*}
+      \text{Horizontal }(0^\circ): \; &\begin{bmatrix} -1 & -1 & -1 \\ 2 & 2 & 2 \\ -1 & -1 & -1 \end{bmatrix}, &
+      +45^\circ\text{ Diagonal}: \; &\begin{bmatrix} -1 & -1 & 2 \\ -1 & 2 & -1 \\ 2 & -1 & -1 \end{bmatrix}, \\[4pt]
+      \text{Vertical }(90^\circ): \; &\begin{bmatrix} -1 & 2 & -1 \\ -1 & 2 & -1 \\ -1 & 2 & -1 \end{bmatrix}, &
+      -45^\circ\text{ Diagonal}: \; &\begin{bmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{bmatrix}
+    \end{align*}
+    If at pixel $(x,y)$ the response $|R_i| > |R_j|$ for all $j \neq i$ (or $|R_i| \ge T$), the pixel is classified as belonging to a line in direction $i$.
+\end{itemize}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Explain Otsu's Optimum Thresholding and Edge Linking via Hough Transform.}
+
+\QuickIntro{\textbf{Otsu's method} selects the threshold $T^*$ maximizing between-class variance $\sigma_B^2(T)$, while the \textbf{Hough transform} links broken collinear edge pixels globally using $(\rho, \theta)$ parameter-space voting.}
+
+\par\noindent Both global segmentation and boundary-linking methods are summarized below:
+\begin{itemize}
+  \item \textbf{Otsu's Optimum Thresholding:} Partitions histogram bins into class $C_1$ ($[0, T]$) and $C_2$ ($[T+1, L-1]$) with cumulative probabilities $P_1(T), P_2(T)$ and class means $m_1(T), m_2(T)$, choosing $T^*$ that maximizes:
+    \[
+      \sigma_B^2(T) = P_1(T)\,P_2(T)\left[m_1(T) - m_2(T)\right]^2
+    \]
+  \item \textbf{Hough Transform (Global Edge Linking):} Converts every edge point $(x_i, y_i)$ in image space into a sinusoid $\rho = x_i\cos\theta + y_i\sin\theta$ in accumulator $(\rho, \theta)$ space. Collinear points intersect at a single $(\rho_0, \theta_0)$ peak, remaining robust to edge gaps and noise.
+\end{itemize}
+
+\QuestionHeader{R.2}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Contrast Region Growing with Region Splitting and Merging (Quadtree).}
+
+\QuickIntro{Region-based segmentation groups pixels directly into homogeneous connected regions using a similarity predicate $P(R)$ rather than detecting edges.}
+
+\par\noindent The two principal region-based segmentation techniques are:
+\begin{itemize}
+  \item \textbf{Region Growing (Bottom-Up):} Starts from seed pixels and appends neighboring pixels satisfying similarity predicate $P$ (e.g., $|I(p) - I_{\text{seed}}| \le \tau$) until no valid neighbors remain.
+  \item \textbf{Region Splitting \& Merging (Top-Down Quadtree):} Recursively splits any non-homogeneous region ($P(R_i) = \text{FALSE}$) into four quadrants; then merges any adjacent regions $R_j, R_k$ for which $P(R_j \cup R_k) = \text{TRUE}$ until no further splits or merges occur.
+\end{itemize}
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 4}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.30\tblavail}%
+\setlength{\wB}{0.70\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept / Operator} &
+\multicolumn{1}{M{\wB}|}{Must-Memorize Mask / Formula} \\
+\hline
+Point \& Line Masks & Point: center $+8$, neighbors $-1$; Line: $+2$ along target axis, $-1$ elsewhere ($\sum w_i = 0$) \\
+\hline
+Sobel $G_x$ Mask & $[-1,-2,-1;\; 0,0,0;\; 1,2,1]$ (center weight $2$ reduces noise vs.\ Prewitt) \\
+\hline
+Canny 4 Stages & Gaussian Smooth $\to$ Gradient $(M,\alpha)$ $\to$ Non-Maxima Suppression $\to$ Hysteresis $(T_L, T_H)$ \\
+\hline
+Chain Code Perimeter & $P = N_{\text{even}} + \sqrt{2}\,N_{\text{odd}}$ (even $\{0,2,4,6\} \to 1$; odd $\{1,3,5,7\} \to \sqrt{2}$) \\
+\hline
+Thresholding & Global (single $T$, uniform light) vs.\ Local/Adaptive $T(x,y)$ (uneven light) \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

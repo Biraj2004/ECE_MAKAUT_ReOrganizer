@@ -1,0 +1,35 @@
+# LaTeX auxiliary & temporary build files
+*.aux
+*.log
+*.out
+*.toc
+*.lot
+*.lof
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.xdv
+*.tmp
+*.tmp_sec
+
+# Auto-generated combined book wrapper (rebuild via scripts/build_book.ps1)
+*_ReOrganizer_Book.tex
+
+# Local secrets & per-machine trackers
+.env
+.env.*
+!.env.example
+*.local.md
+
+# OS / Editor junk
+Thumbs.db
+.DS_Store
+
+# Third-party legacy organizer PDFs (reference understanding only — never commit)
+reference_organizers/
+
+# Python cache
+__pycache__/
+*.pyc

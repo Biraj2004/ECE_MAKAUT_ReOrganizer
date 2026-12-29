@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module5/}{../assets/common/}{assets/module5/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 5: Wavelets \& Multi-Resolution}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 5: Wavelets and Multi-Resolution Processing | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 5}{Wavelets and Multi-Resolution Processing}
+  {4-Year PYQ Weightage: 6.8 Marks/Paper Avg. (2M / 17M / 1M / 7M)}
+  {MEDIUM PRIORITY}{3}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Uncertainty principles of Fourier Transform, time-frequency localization, continuous wavelet transforms, wavelet bases and multi-resolution analysis, wavelets and subband filter banks, wavelet packets.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} FWT/DWT/Haar/Walsh-Hadamard 1-mark definitions, 2-channel QMF subband coding diagram, Wavelet vs.\ Fourier/STFT comparison, and Wavelet Packets advantages.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(V)}
+  {The image $f(x,y)$ is transformed to $g(u,v)$ using the forward kernel $\dfrac{1}{N}\prod_{i=0}^{n-1} (-1)^{b_i(x)b_{n-1-i}(u) + b_i(y)b_{n-1-i}(v)}$. Name the image transformation technique.}
+  {\textbf{2D Walsh--Hadamard Transform (WHT).}}
+  {Uses orthogonal $\pm 1$ binary basis functions ($N = 2^n$), eliminating floating-point multiplications.}
+
+\VSAItem{A2}{2022--23 Q1(VI), 2025--26 Q1(III)}
+  {What is the full form of FWT?}
+  {\textbf{Fast Wavelet Transform.}}
+  {Computes the Discrete Wavelet Transform (DWT) in $O(N)$ time via cascaded 2-channel subband filter banks ($\downarrow 2$).}
+
+\VSAItem{A3}{2023--24 Q1(III)}
+  {The transform which possesses the ``multi-resolution'' property is \rule{1.8cm}{0.4pt}.}
+  {\textbf{Wavelet Transform} (specifically Discrete Wavelet Transform / MRA).}
+  {Analyzes coarse low-frequency structures with wide windows and sharp high-frequency transients with narrow windows.}
+
+\VSAItem{A4}{2023--24 Q1(XII)}
+  {Haar transformation is defined by \rule{1.8cm}{0.4pt}.}
+  {\textbf{The simplest orthonormal piecewise-constant wavelet basis} (built from $2\times 2$ sum/average and difference pairs).}
+  {Its scaling function $\phi(t) = 1$ ($0\le t < 1$) and mother wavelet $\psi(t) = +1$ ($0\le t < 0.5$), $-1$ ($0.5\le t < 1$) are compact and symmetric/antisymmetric.}
+
+\VSAItem{A5}{2024--25 Q1(X)}
+  {Wavelet transform is a special case of which transform / analysis framework?}
+  {\textbf{Multi-resolution subband decomposition (filter-bank time--frequency transform)}, generalizing the Short-Time Fourier Transform (STFT) with variable-width windows.}
+  {Unlike fixed-window STFT, wavelets vary window scale $a$ inversely with frequency.}
+
+\VSAItem{A6}{2025--26 Q1(VIII)}
+  {DWT stands for \rule{1.8cm}{0.4pt}. State its application.}
+  {\textbf{Discrete Wavelet Transform.} Key applications: \textbf{JPEG-2000 image compression}, \textbf{wavelet denoising}, watermark embedding, and multi-scale edge/feature extraction.}
+  {2D DWT splits an image into $LL, LH, HL,$ and $HH$ subbands without $8\times 8$ blocking artifacts.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2025--26 Q5}
+  {Explain the concept of wavelet packets and write down its advantages.}
+\QLabel{q:m5_q1}
+
+\QuickIntro{\textbf{Wavelet packets} generalize the standard Discrete Wavelet Transform (DWT) by recursively decomposing \textbf{both} the low-pass approximation ($LL$) and the high-pass detail ($LH, HL, HH$) subbands into a full binary/quadtree filter bank.}
+
+\par\noindent The distinguishing structure and key properties of wavelet packets are:
+\begin{itemize}
+  \item \textbf{Core Structural Difference vs.\ Standard DWT:}
+    \begin{itemize}
+      \item \textit{Standard DWT (Pyramid):} Iterates 2-channel filtering strictly on the approximation ($LL$) branch, leaving high-frequency detail bands coarse.
+      \item \textit{Wavelet Packets (Full Tree):} Splits high-frequency subbands ($LH, HL, HH$) further whenever fine high-frequency discrimination is required (see \FigRef[b]{Fig. 5.1}).
+    \end{itemize}
+  \item \textbf{Key Advantages of Wavelet Packets:}
+    \begin{enumerate}[label=\textbf{(\alph*)}]
+      \item \textbf{Finer High-Frequency Resolution:} Accurately separates closely spaced high-frequency oscillations, textures, and periodic patterns.
+      \item \textbf{Adaptive Best-Basis Selection:} Using an entropy cost criterion, an encoder prunes the tree to choose the optimal orthonormal basis tailored to each image (e.g., FBI fingerprint compression / WSQ).
+      \item \textbf{Higher Compression Efficiency for Rich Textures:} Achieves superior energy compaction on textured, seismic, or biomedical signals compared to standard DWT.
+    \end{enumerate}
+\end{itemize}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{6+4+5 = 15 Marks}{MAKAUT 2023--24 Q10}
+  {(a) Discuss sub-band coding.\\
+   (b) Write the differences between Wavelet transform and Fourier transform.\\
+   (c) Write a short note on Wavelet packets.}
+
+\SubPart{(a)}{Sub-Band Coding \& 2-Channel QMF Filter Bank}{6 Marks}
+\QuickIntro{\textbf{Sub-band coding} decomposes an image or signal into non-overlapping frequency bands using an analysis filter bank + downsampling ($\downarrow 2$), encodes each band according to its energy/visual importance, and reconstructs via upsampling ($\uparrow 2$) + synthesis filters.}
+
+\PackedFigure[0.95\linewidth]{fig_m5_wavelets_qmf.png}{Fig. 5.1}
+  {(a) Multi-resolution time--frequency tiling of Wavelet Transform; (b) 2-channel Quadrature Mirror Filter (QMF) analysis and synthesis filter bank.\ExamDrawable}
+
+\par\noindent The two-stage sub-band coding pipeline operates as follows:
+\begin{itemize}
+  \item \textbf{Analysis Stage:} Input $x(n)$ passes in parallel through a low-pass filter $h_0(n)$ (capturing coarse approximation) and a high-pass filter $h_1(n)$ (capturing sharp details). Because each band holds half the bandwidth, both outputs are downsampled by $2$ ($\downarrow 2$) with no net increase in sample count.
+  \item \textbf{Synthesis Stage:} Decoded subbands are upsampled by $2$ ($\uparrow 2$, inserting zeros), filtered by synthesis kernels $g_0(n), g_1(n)$, and summed to produce $\hat{x}(n)$.
+  \item \textbf{Perfect Reconstruction (QMF) Conditions:} To cancel aliasing introduced by $\downarrow 2$ and achieve $\hat{x}(n) = x(n - n_0)$:
+    \[
+      H_0(-z)G_0(z) + H_1(-z)G_1(z) = 0 \quad (\text{anti-aliasing}), \qquad H_0(z)G_0(z) + H_1(z)G_1(z) = 2z^{-n_0}
+    \]
+  \item \textbf{2D Image Subbands:} Applying 1D analysis along rows and then columns yields four quarter-size subbands: \textbf{LL} (approximation), \textbf{LH} (horizontal edges), \textbf{HL} (vertical edges), and \textbf{HH} (diagonal edges).
+\end{itemize}
+
+\SubPart{(b)}{Differences Between Wavelet Transform and Fourier Transform}{4 Marks}
+\QuickIntro{The Fourier Transform uses infinite-duration sinusoids that lose spatial/time localization, whereas the Wavelet Transform uses finite, localized wavelets ($\psi_{a,b}$) providing simultaneous spatial and frequency resolution.}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Property} &
+\multicolumn{1}{M{\wB}|}{Fourier Transform (FT / STFT)} &
+\multicolumn{1}{M{\wC}|}{Wavelet Transform (WT)} \\
+\hline
+Basis Functions & Infinite sinusoids $e^{-j\omega t}$ (global across entire signal) & Compact, finite-energy wavelets $\psi_{a,b}(t)$ localized in space/time \\
+\hline
+Time--Freq.\ Resolution & FT: zero time info; STFT: \textbf{fixed} window $\Delta t \cdot \Delta f \ge \frac{1}{4\pi}$ & \textbf{Variable (Multi-Resolution):} narrow $\Delta t$ at high freq., narrow $\Delta f$ at low freq. \\
+\hline
+Signal Suitability & Stationary signals with steady periodic frequencies & Non-stationary images with sharp edges, corners, and transients \\
+\hline
+Image Artifacts & Block-DCT/DFT causes blocking & Smooth global coding (JPEG-2000) without blocking artifacts \\
+\hline
+\end{tabular}
+\endgroup
+
+\SubPart{(c)}{Short Note on Wavelet Packets}{5 Marks}
+\QuickIntro{Wavelet packets extend standard DWT into a complete subband decomposition tree by filtering both low-pass ($LL$) and high-pass ($LH, HL, HH$) channels recursively (see \QRef{q:m5_q1}{Q.1}).}
+
+\par\noindent Their principal capabilities and applications are:
+\begin{itemize}
+  \item Enables an $L$-level full tree with $4^L$ possible 2D subbands (for images) instead of only $3L + 1$ subbands in standard DWT.
+  \item Allows entropy-based \textbf{best-basis pruning}, making it ideal for fingerprint compression (WSQ), texture segmentation, and biomedical signals.
+\end{itemize}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Define the Continuous Wavelet Transform (CWT) and state Heisenberg's Uncertainty Principle in signal analysis.}
+
+\QuickIntro{The CWT measures correlation between a signal $f(t)$ and scaled, shifted copies of a mother wavelet $\psi(t)$, governed by the time-frequency uncertainty bound $\Delta t \cdot \Delta f \ge \frac{1}{4\pi}$.}
+
+\par\noindent The integral transform definition and uncertainty principle are stated below:
+\begin{itemize}
+  \item \textbf{Continuous Wavelet Transform (CWT):}
+    \[
+      W(a, b) = \frac{1}{\sqrt{|a|}} \int_{-\infty}^{+\infty} f(t)\,\psi^*\!\left(\frac{t - b}{a}\right) dt
+    \]
+    where $a \ne 0$ is the \textbf{scale} parameter ($a \propto 1/\text{frequency}$: small $a$ captures high frequencies) and $b$ is the \textbf{translation (shift)} parameter.
+  \item \textbf{Heisenberg Uncertainty Principle:} No window can achieve arbitrarily fine time and frequency resolution simultaneously: $\sigma_t \cdot \sigma_\omega \ge \frac{1}{2}$ ($\Delta t \cdot \Delta f \ge \frac{1}{4\pi}$). Wavelets keep the time-bandwidth area constant while reshaping the tiling boxes (\FigRef[a]{Fig. 5.1}).
+\end{itemize}
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 5}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.30\tblavail}%
+\setlength{\wB}{0.70\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept / Transform} &
+\multicolumn{1}{M{\wB}|}{Must-Memorize Key Fact} \\
+\hline
+Uncertainty Bound & $\Delta t \cdot \Delta f \ge \dfrac{1}{4\pi}$ (STFT: fixed boxes; Wavelets: adaptive MRA boxes) \tallstrut \\
+\hline
+CWT & $W(a,b) = |a|^{-1/2} \int f(t)\,\psi^*((t-b)/a)\,dt$ ($a$: scale $\leftrightarrow 1/f$, $b$: shift) \\
+\hline
+2D DWT Subbands & $LL$ (approx.), $LH$ (horiz.\ detail), $HL$ (vert.\ detail), $HH$ (diag.\ detail) \\
+\hline
+Haar \& WHT & Haar: simplest orthonormal wavelet; Walsh--Hadamard: $\pm 1$ binary kernel \\
+\hline
+Wavelet Packets & Splits \textbf{both} $LL$ and high-pass ($LH, HL, HH$) bands for fine HF resolution \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

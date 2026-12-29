@@ -1,0 +1,170 @@
+% ==============================================================================
+%  PE-EC702B_Back_Matter.tex — The Complete 4-Pillar MAKAUT ECE Study Ecosystem
+%  Included at the end of the Full Book by build_book.ps1
+% ==============================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{The Complete 4-Pillar MAKAUT ECE Study Ecosystem}
+
+\begin{center}
+  {\footnotesize\sffamily\bfseries\color{bookburgundy}
+    HOW EVERYTHING FITS TOGETHER \;\textbullet\; THE COMPLETE STUDY SYSTEM}\\[3pt]
+  {\fontsize{17}{20}\selectfont\sffamily\bfseries\color{booknavy}
+    The 4-Pillar MAKAUT B.Tech ECE Study Ecosystem}\\[3pt]
+  {\small\color{bookslate} Integrating Short Notes, Detailed Long Notes, PYQ Analytics, and MAKAUT ReOrganizer}
+\end{center}
+\vspace{1pt}
+{\color{bookburgundy}\rule{\linewidth}{1.1pt}}
+\vspace{3pt}
+
+{\small Most MAKAUT engineering students struggle not because concepts are impossible, but because existing study material is fragmented: textbooks are too dense to revise in one week, legacy organizers are outdated and poorly formatted, and raw past-year PDFs lack solutions or priority guidance. Together, these four open-source repositories form a unified, end-to-end preparation pipeline:}
+
+\par\vspace{1pt}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.10}%
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.20\tblavail}%
+\setlength{\wB}{0.26\tblavail}%
+\setlength{\wC}{0.28\tblavail}%
+\setlength{\wD}{0.26\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Pillar} &
+\multicolumn{1}{M{\wB}|}{Primary Role in Prep} &
+\multicolumn{1}{M{\wC}|}{What Problem It Solves} &
+\multicolumn{1}{M{\wD}|}{Best Used When} \\
+\hline
+1. Detailed Long Notes & First-principles mastery, full step-by-step derivations, and graded numericals & Replaces bulky, scattered reference textbooks with syllabus-exact clarity & During semester classes \& primary deep learning \\
+\hline
+2. Short Notes & Ultra-concise module revision sheets, definitions, formulas, and viva Q\&As & Eliminates last-minute page-flipping across hundreds of pages & Weekly recaps \& 48 hours before exam \\
+\hline
+3. PYQ Analysis & 4-year weightage matrix, topic star ratings, paper typo radar, and 70M blueprint & Stops students from guessing which modules carry 80\% of exam marks & Planning study hours \& mock drills \\
+\hline
+4. MAKAUT ReOrganizer (This Book) & Structured Exam-Hall Solved Question Bank (2022--26) with Openings \& verified visuals & Fixes outdated, wall-of-text organizers by modeling \textit{exactly what to write} in the exam hall & Practicing answer presentation, 1M/5M/15M structure \& final recall \\
+\hline
+\end{tabular}
+\endgroup
+
+\begin{tcolorbox}[defbox, title={Recommended 4-Stage Student Workflow Using the Complete Package}, top=3pt, bottom=3pt, before skip=4pt, after skip=4pt]
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.8pt, topsep=0pt]\small
+  \item \textbf{Target with PYQ Analysis:} Check the 4-year weightage table first (e.g., for PE-EC702B, Modules 1, 2, 3, and 6 supply $\mathbf{89.4}$ of $112$ offered marks).
+  \item \textbf{Understand from Long Notes:} Build conceptual intuition and follow complete derivations for high-priority modules.
+  \item \textbf{Master Exam Writing with MAKAUT ReOrganizer:} Practice framing every 5M and 15M answer using the \textit{1--2 line Exam Opening}, point-wise bullets, boxed results, and clean verified diagrams.
+  \item \textbf{Lock In Recall with Short Notes:} On the night before the exam, sweep the Quick Revision sheets and formula boxes for instant recall.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examinertipbox, title={Why This Complete Open-Source Ecosystem Matters for MAKAUT Students}, top=4pt, bottom=4pt, before skip=4pt, after skip=2pt]
+{\small By pairing transparent, high-precision XeLaTeX typesetting with verified post-pandemic papers (2022--23 to 2025--26), verified open-license diagrams, and honest paper-typo alerts, this open-source suite gives every MAKAUT ECE student—regardless of college or coaching access—a publisher-grade, zero-cost toolkit from Day 1 of the semester right up to the exam hall.}
+\end{tcolorbox}
+
+% ── FINAL PAGE: OFFICIAL BOOK BACK COVER ──────────────────────────────────────
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Top Oxford Navy publisher band (mirrors Front Cover)
+  \fill[booknavy]
+    (current page.north west) rectangle ($(current page.north east) + (0, -2.8cm)$);
+  % Burgundy accent stripe below top band
+  \fill[bookburgundy]
+    ($(current page.north west) + (0, -2.8cm)$) rectangle ($(current page.north east) + (0, -3.02cm)$);
+  % Crisp double frame matching Page 1
+  \draw[color=bookborder, line width=1.1pt]
+    ($(current page.north west) + (0.55in, -3.55cm)$) rectangle
+    ($(current page.south east) + (-0.55in, 0.55in)$);
+  \draw[color=booknavy, line width=0.55pt]
+    ($(current page.north west) + (0.61in, -3.70cm)$) rectangle
+    ($(current page.south east) + (-0.61in, 0.61in)$);
+  % Top band typography
+  \node[anchor=west, text=white, font=\sffamily\bfseries\large]
+    at ($(current page.north west) + (0.75in, -1.05cm)$)
+    {ECE MAKAUT ReORGANIZER SERIES};
+  \node[anchor=west, text=tintnavy, font=\sffamily\small]
+    at ($(current page.north west) + (0.75in, -1.80cm)$)
+    {Open-Source Exam-Ready Question Bank \;\textbullet\; Built for MAKAUT B.Tech ECE Students};
+  \node[anchor=east, text=white, font=\sffamily\bfseries\small]
+    at ($(current page.north east) + (-0.75in, -1.05cm)$)
+    {BACK COVER};
+  \node[anchor=east, text=tintnavy, font=\sffamily\bfseries\footnotesize]
+    at ($(current page.north east) + (-0.75in, -1.80cm)$)
+    {CC BY-NC-SA 4.0};
+\end{tikzpicture}
+
+\vspace*{2.9cm}
+\begin{center}
+  {\footnotesize\sffamily\bfseries\color{bookburgundy}
+    PE-EC702B \;\textbullet\; DIGITAL IMAGE AND VIDEO PROCESSING \;\textbullet\; VERSION 1.0}\\[6pt]
+  {\fontsize{20}{24}\selectfont\sffamily\bfseries\color{booknavy}
+    About This Open-Source Edition}\\[8pt]
+  {\color{bookteal}\rule{0.55\linewidth}{1.2pt}}
+\end{center}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tcolorbox}[
+  enhanced, unbreakable, width=0.90\linewidth,
+  colback=tintgray, colframe=bookborder, boxrule=0.65pt, arc=4pt,
+  left=12pt, right=12pt, top=9pt, bottom=9pt
+]
+  {\small\color{bookcharcoal}
+  \textbf{MAKAUT ReOrganizer} replaces outdated, cramped university question banks with a clean, memorization-first book series covering post-pandemic MAKAUT papers (\textbf{2022--23 to 2025--26}). Every solution models exact exam-hall structure: \textbf{ANSWER} segregation, a 1--2 line \textbf{Opening}, question-dependent lead-in stems, stacked step-by-step calculations, honest paper-typo alerts, and \textbf{Exam-Drawable} schematics.}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{10pt}
+\begin{center}
+\begin{tcolorbox}[
+  enhanced, unbreakable, width=0.90\linewidth,
+  colback=tintnavy, colframe=booknavy, boxrule=0.75pt, arc=4pt,
+  borderline west={3.2pt}{0pt}{booknavy},
+  colbacktitle=booknavy, coltitle=white,
+  fonttitle=\small\sffamily\bfseries,
+  title={Explore the Complete Open-Source MAKAUT ECE Suite},
+  left=11pt, right=11pt, top=8pt, bottom=8pt
+]
+  {\small\color{bookcharcoal}
+  \begin{itemize}[leftmargin=1.4em, itemsep=3pt, topsep=1pt]
+    \item \textbf{MAKAUT ReOrganizer (Question Banks):}\newline
+          \href{https://github.com/Biraj2004/ECE_Makaut_ReOrganizer}{\texttt{https://github.com/Biraj2004/ECE\_Makaut\_ReOrganizer}}
+    \item \textbf{ECE MAKAUT Short Notes \& Web Portal:}\newline
+          \href{https://biraj2004.github.io/ECE_MAKAUT_Short-Notes/}{\texttt{https://biraj2004.github.io/ECE\_MAKAUT\_Short-Notes/}} \;|\;
+          \href{https://github.com/Biraj2004/ECE_MAKAUT_Short-Notes}{\texttt{GitHub Repo}}
+    \item \textbf{Author Portfolio \& Academic Projects:}\newline
+          \href{https://iambiraj.vercel.app}{\texttt{https://iambiraj.vercel.app}}
+  \end{itemize}}
+\end{tcolorbox}
+\end{center}
+
+\vspace{8pt}
+\begin{center}
+\begin{tcolorbox}[
+  enhanced, unbreakable, width=0.90\linewidth,
+  colback=tintteal, colframe=bookteal, boxrule=0.65pt, arc=4pt,
+  borderline west={3.2pt}{0pt}{bookteal},
+  left=11pt, right=11pt, top=8pt, bottom=8pt
+]
+  {\sffamily\small\bfseries\color{bookteal}CREDITS, ATTRIBUTION \& OPEN-SOURCE COMMUNITY}\\[4pt]
+  {\footnotesize\color{bookcharcoal}
+  \begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=0pt]
+    \item \textbf{Authored, Engineered \& Maintained by:} \textbf{Biraj Sarkar}, Dept.\ of Electronics \& Communication Engineering, Cooch Behar Government Engineering College (CGEC), MAKAUT Batch 2023--27.
+    \item \textbf{Typesetting \& Visuals:} 100\% Open-Source \textbf{XeLaTeX} stack (\textit{Libertinus Serif}, \textit{IBM Plex Sans/Mono}, SIL OFL), Wikimedia Commons figures (CC BY-SA / CC0 / PD), and 300-DPI Python schematics (\texttt{assets/ATTRIBUTION.md}).
+    \item \textbf{Contribute or Share:} Found a typo or want to add a subject? Open an Issue/PR on GitHub—and share this PDF freely with juniors and batchmates!
+    \item \textbf{Non-Affiliation Notice:} Independent student-authored study guide; not affiliated with or endorsed by MAKAUT (WB), CGEC, or any commercial publisher.
+  \end{itemize}}
+\end{tcolorbox}
+\end{center}
+
+\vfill
+\begin{center}
+  \tcbox[on line, arc=3pt, colback=tintburgundy, colframe=bookburgundy, boxrule=0.7pt,
+         left=10pt, right=10pt, top=4pt, bottom=4pt,
+         fontupper=\footnotesize\sffamily\bfseries\color{bookburgundy}]
+         {FREE ACADEMIC RESOURCE \;\textbullet\; CC BY-NC-SA 4.0 \;\textbullet\; NOT FOR COMMERCIAL RESALE}\\[8pt]
+  {\footnotesize\sffamily\color{bookslate}
+    \textbf{PE-EC702B --- Digital Image and Video Processing} \;\textbullet\; Version 1.0 (2027 Exam Edition) \;\textbullet\; Biraj Sarkar (CGEC)}
+\end{center}
+\vspace{0.35in}

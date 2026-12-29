@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module3/}{../assets/common/}{assets/module3/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 3: Color Image Processing}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 3: Color Image Processing | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 3}{Color Image Processing}
+  {4-Year PYQ Weightage: 19.0 Marks/Paper Avg. (4M / 21M / 20M / 31M --- Rapidly Rising Trend)}
+  {HIGH PRIORITY}{4}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Color models---RGB, YUV, HSI; Color transformations---formulation, color complements, color slicing, tone and color corrections; Color image smoothing and sharpening; Color segmentation.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} RGB/HSI/YUV comparison, HSI $\to$ RGB three-sector equations, color-to-grayscale luminance weighting, complements on the color circle, color slicing, and HSI Intensity-only histogram equalization.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(III)}
+  {A full-color image is represented by how many bits per pixel?}
+  {\textbf{24 bits per pixel} ($8\text{ bits}$ each for Red, Green, and Blue channels).}
+  {Gives $2^{24} = 16{,}777{,}216$ distinct colors in standard 24-bit RGB.}
+
+\VSAItem{A2}{2023--24 Q1(VII)}
+  {Which two characteristics are taken together in chromaticity?}
+  {\textbf{Hue ($H$) and Saturation ($S$)} together define chromaticity.}
+  {In the HSI model, $(H, S)$ describe pure color quality while Intensity ($I$) carries brightness.}
+
+\VSAItem{A3}{2025--26 Q1(VI)}
+  {Which color models are used for color printing?}
+  {\textbf{CMY} (Cyan, Magenta, Yellow) and \textbf{CMYK} (Cyan, Magenta, Yellow, Key/Black).}
+  {Printers use subtractive pigments: $C = 1 - R$, $M = 1 - G$, $Y = 1 - B$; pure black ($K$) is added for sharp dark text and ink economy.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (3 TO 5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{3--5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{3 Marks}{MAKAUT 2022--23 Q5 (Part 2)}
+  {Suggest one way of generating a color histogram in an RGB frame. What will be the number of histogram components in this case?}
+
+\QuickIntro{An RGB color histogram can be generated either as \textbf{three independent 1D channel histograms} concatenated together, or as a \textbf{quantized 3D joint color histogram} across RGB cubes.}
+
+\par\noindent The two standard generation approaches are:
+\begin{itemize}
+  \item \textbf{Method 1 (Separate / Marginal Channel Histograms):} Compute three 1D histograms independently for the $R$, $G$, and $B$ planes (each having $L = 256$ bins for an 8-bit image) and concatenate them into one feature vector.
+    \begin{itemize}
+      \item \textit{Total Components:} $3 \times 256 = \mathbf{768}$ histogram components (compact, though it ignores cross-channel correlation).
+    \end{itemize}
+  \item \textbf{Method 2 (Joint 3D RGB Cube Histogram):} Quantize each $R, G, B$ axis into $B_{\text{bins}}$ uniform intervals (e.g., $B_{\text{bins}} = 8$ or $16$) and count pixels falling into each 3D $(r,g,b)$ voxel.
+    \begin{itemize}
+      \item \textit{Total Components:} $B_{\text{bins}}^3$ components (e.g., $8^3 = 512$ bins; full unquantized 8-bit requires $256^3 = 16{,}777{,}216$ bins).
+    \end{itemize}
+\end{itemize}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks / 4 Marks}{MAKAUT 2023--24 Q4, 2025--26 Q11(b)}
+  {Briefly discuss about complements on the color circle.}
+\QLabel{q:m3_q2}
+
+\QuickIntro{On the standard color wheel, \textbf{complementary colors} sit directly opposite ($180^\circ$ apart) from each other; replacing each color with its complement works like a color photographic negative.}
+
+\par\noindent The complementary pairs, transformation equations, and practical application (\FigRef[a]{Fig. 3.1}) are:
+\begin{itemize}
+  \item \textbf{Complementary Pairs ($180^\circ$ Opposite):}
+    \begin{itemize}
+      \item \textbf{Red ($0^\circ$) $\longleftrightarrow$ Cyan ($180^\circ$)}
+      \item \textbf{Yellow ($60^\circ$) $\longleftrightarrow$ Blue ($240^\circ$)}
+      \item \textbf{Green ($120^\circ$) $\longleftrightarrow$ Magenta ($300^\circ$)}
+    \end{itemize}
+  \item \textbf{Transformation Equations (Normalized $[0, 1]$):}
+    \begin{align*}
+      s_i &= 1 - r_i \quad \text{for } i \in \{R, G, B\} \quad (\text{or } 255 - r_i \text{ in 8-bit}) \\
+      H_{\text{comp}} &= (H + 180^\circ) \bmod 360^\circ, \qquad I_{\text{comp}} = 1 - I, \qquad S_{\text{comp}} = S
+    \end{align*}
+  \item \textbf{Application:} Enhances subtle details embedded inside dark image regions (similar to grayscale image negatives).
+\end{itemize}
+
+\PackedFigure[0.88\linewidth]{fig_m3_hsi_and_complements.png}{Fig. 3.1}
+  {(a) Color circle showing $180^\circ$ complementary pairs and the three $120^\circ$ HSI hue sectors; (b) HSI Intensity-only histogram equalization pipeline.\ExamDrawable}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2024--25 Q6}
+  {Explain any one method of color image segmentation.}
+
+\QuickIntro{Color image segmentation partitions an image into regions matching a target prototype color $\mathbf{a}$, either by \textbf{HSI Hue-Saturation thresholding} (lighting-invariant) or \textbf{RGB Euclidean vector distance}.}
+
+\par\noindent The distance-based RGB segmentation method operates as follows:
+\begin{itemize}
+  \item \textbf{Method: Segmentation in RGB Vector Space (Euclidean Distance Sphere):}
+    \begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+      \item \textbf{Compute Prototype Vector:} Sample pixels from a Region of Interest (ROI) containing the target object color and compute the average RGB vector $\mathbf{a} = (a_R, a_G, a_B)^T$.
+      \item \textbf{Compute Distance:} For every pixel $\mathbf{z} = (z_R, z_G, z_B)^T$ in the image, measure the Euclidean distance to $\mathbf{a}$:
+        \[
+          D(\mathbf{z}, \mathbf{a}) = \|\mathbf{z} - \mathbf{a}\|_2 = \sqrt{(z_R - a_R)^2 + (z_G - a_G)^2 + (z_B - a_B)^2}
+        \]
+      \item \textbf{Classify Pixel:} Assign $\mathbf{z}$ to the target object if $D(\mathbf{z}, \mathbf{a}) \le D_0$ (inside a sphere of radius $D_0$ centered at $\mathbf{a}$); otherwise classify as background.
+    \end{enumerate}
+  \item \textbf{HSI Alternative Note:} Under uneven shadows/lighting, thresholding \textbf{Hue ($H$)} with a minimum \textbf{Saturation ($S > S_{\min}$)} mask outperforms RGB because illumination changes only affect $I$.
+\end{itemize}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{9+6 = 15 Marks}{MAKAUT 2023--24 Q8}
+  {(a) Discuss about RGB, HSI, YUV color models.\\
+   (b) Explain about color image sharpening.}
+
+\SubPart{(a)}{RGB, HSI, and YUV Color Models}{9 Marks}
+\QuickIntro{A \textbf{color model} defines a 3D coordinate subspace where every visible color is represented uniquely as a single point suited for displays (RGB), human perception (HSI), or broadcast video (YUV).}
+
+\begin{tcolorbox}[figurecard]
+  \FigAnchor{Fig. 3.2}
+  \centering
+  \includegraphics[width=0.95\linewidth, keepaspectratio]{fig_m3_rgb_hsi_models.png}\par\vspace{4pt}
+  {\footnotesize\sffamily\color{booknavy}\textbf{Fig. 3.2:}\;\color{bookcharcoal}(a) Exam-ready RGB unit color cube showing primary/secondary corners and gray axis; (b) HSI double-cone model showing Intensity ($I$), Hue ($H$), and Saturation ($S$).\ExamDrawable}
+\end{tcolorbox}
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.14\tblavail}%
+\setlength{\wB}{0.26\tblavail}%
+\setlength{\wC}{0.30\tblavail}%
+\setlength{\wD}{0.30\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Model} &
+\multicolumn{1}{M{\wB}|}{Components \& Nature} &
+\multicolumn{1}{M{\wC}|}{Key Mathematical Relation} &
+\multicolumn{1}{M{\wD}|}{Primary Use \& Advantage} \\
+\hline
+RGB & Red, Green, Blue \newline (Hardware / Additive) & Unit cube $[0,1]^3$; $24\text{-bit}$ true color $= (2^8)^3 \approx 16.7\text{M}$ & Monitors, cameras, scanners; components are highly correlated \\
+\hline
+HSI & Hue ($H$: color angle), Saturation ($S$: purity), Intensity ($I$) & $I = \dfrac{R+G+B}{3}$, \quad $S = 1 - \dfrac{3\min(R,G,B)}{R+G+B}$ \tallstrut & \textbf{Decouples intensity $I$} from color $(H,S)$; ideal for enhancement \\
+\hline
+YUV & Luminance ($Y$), Chrominance ($U, V$) & $Y = 0.299R + 0.587G + 0.114B$, \newline $U = 0.492(B-Y)$, $V = 0.877(R-Y)$ & PAL/NTSC TV \& video compression (chroma subsampling $4{:}2{:}0$) \\
+\hline
+\end{tabular}
+\endgroup
+
+\SubPart{(b)}{Color Image Sharpening}{6 Marks}
+\QuickIntro{Color image sharpening enhances fine edge transitions using the second-order \textbf{Laplacian} operator, applied either independently across all three RGB components or strictly to Intensity ($I$) in HSI.}
+
+\par\noindent The mathematical formulation and perceptual impact are:
+\begin{itemize}
+  \item \textbf{Vector Laplacian in RGB Space:} Because the Laplacian is a linear operator, the vector Laplacian of color vector $\mathbf{c}(x,y) = [R(x,y),\; G(x,y),\; B(x,y)]^T$ simplifies to taking the 2D Laplacian of each channel separately:
+    \[
+      \nabla^2 \mathbf{c}(x,y) = \begin{bmatrix} \nabla^2 R(x,y) \\ \nabla^2 G(x,y) \\ \nabla^2 B(x,y) \end{bmatrix}, \qquad \mathbf{g}(x,y) = \mathbf{c}(x,y) - \nabla^2 \mathbf{c}(x,y)
+    \]
+    (using the standard $3\times 3$ Laplacian mask with $-4$ or $-8$ at the center).
+  \item \textbf{Intensity-Only Sharpening in HSI Space:} Convert RGB $\to$ HSI, sharpen \textit{only} the Intensity component ($I_{\text{sharp}} = I - \nabla^2 I$) while keeping Hue ($H$) and Saturation ($S$) unchanged, and convert back to RGB.
+  \item \textbf{Comparison:} RGB vector sharpening is fast and direct, whereas HSI $I$-only sharpening guarantees \textbf{zero hue distortion} at high-contrast edges.
+\end{itemize}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{5+5+5 = 15 Marks}{MAKAUT 2024--25 Q9}
+  {(a) Explain HUV and HIS colour model.\\
+   (b) How can we convert colour image to grey scale image?\\
+   (c) Explain colour slicing.}
+
+\SubPart{(a)}{YUV (Printed ``HUV'') and HSI (Printed ``HIS'') Color Models}{5 Marks}
+\PrintNote{In the official 2024--25 paper, Q9(a) printed ``HUV and HIS'' as typographical errors for \textbf{YUV} and \textbf{HSI}. Always mention the correction briefly in your opening sentence so the examiner knows both the intended models and the standard nomenclature.}
+
+\QuickIntro{The \textbf{YUV} model separates perceptual luminance ($Y$) from two color-difference chrominance channels ($U, V$) for video broadcast, while the \textbf{HSI} model decouples brightness ($I$) from Hue ($H$) and Saturation ($S$) to match human vision.}
+
+\par\noindent The defining properties and equations of both color models are:
+\begin{itemize}
+  \item \textbf{YUV Model:} Designed for analog TV compatibility and video compression. Since the human eye is far sharper for brightness than color, $U$ and $V$ can be subsampled ($4{:}2{:}0$) to save bandwidth without noticeable visual loss:
+    \[
+      Y = 0.299R + 0.587G + 0.114B, \qquad U = B - Y\text{ (scaled)}, \qquad V = R - Y\text{ (scaled)}
+    \]
+  \item \textbf{HSI Model:} Represents color intuitively via \textbf{Hue} ($H \in [0^\circ, 360^\circ]$: dominant wavelength), \textbf{Saturation} ($S \in [0, 1]$: absence of white dilution), and \textbf{Intensity} ($I \in [0, 1]$: achromatic brightness).
+\end{itemize}
+
+\SubPart{(b)}{Converting a Color Image to Grayscale}{5 Marks}
+\QuickIntro{Converting a 3-channel $(R,G,B)$ color image into a single-channel grayscale image maps 3D RGB vectors into 1D scalar intensities using either uniform averaging or human-eye luminance weights.}
+
+\par\noindent The two standard RGB-to-grayscale conversion methods are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Simple Average (Lightness) Method:} Treats all three channels equally:
+    \[
+      I_{\text{avg}}(x,y) = \frac{R(x,y) + G(x,y) + B(x,y)}{3}
+    \]
+    \textit{Limitation:} Ignores the human retina's uneven sensitivity to green vs.\ blue light.
+  \item \textbf{Perceptual Luminance (Weighted ITU-R BT.601) Method (Preferred):} Weights Green highest ($58.7\%$) because human cones peak in the green-yellow band, Red next ($29.9\%$), and Blue lowest ($11.4\%$):
+    \[
+      Y(x,y) = 0.299\,R(x,y) + 0.587\,G(x,y) + 0.114\,B(x,y)
+    \]
+\end{enumerate}
+
+\SubPart{(c)}{Color Slicing}{5 Marks}
+\QuickIntro{\textbf{Color slicing} highlights a specific target range of colors in an image (useful for separating foreground objects of a known hue) while suppressing all other pixels to a neutral mid-gray.}
+
+\par\noindent Its mathematical formulation and decision boundaries are:
+\begin{itemize}
+  \item \textbf{Prototypical Color Vector:} Let $\mathbf{a} = (a_1, a_2, a_3)^T$ be the average prototype color of interest and $\mathbf{r} = (r_1, r_2, r_3)^T$ be an arbitrary pixel's color vector.
+  \item \textbf{Method 1 --- Hypercube Slicing (width $W$):}
+    \[
+      s_i = \begin{cases} 0.5, & \text{if } |r_j - a_j| > \dfrac{W}{2} \text{ for any } j \in \{1,2,3\} \\ r_i, & \text{otherwise} \end{cases}
+    \]
+  \item \textbf{Method 2 --- Hypersphere Slicing (radius $R_0$):} Uses Euclidean distance $\sum_{j=1}^3 (r_j - a_j)^2 > R_0^2$ to map outside pixels to neutral gray ($0.5$).
+\end{itemize}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{4+8+3 = 15 Marks}{MAKAUT 2025--26 Q10}
+  {(a) Discuss about color slicing.\\
+   (b) How can one convert a color image from HSI to RGB?\\
+   (c) Discuss some applications of color image segmentation.}
+
+\SubPart{(a)}{Color Slicing}{4 Marks}
+\QuickIntro{Color slicing isolates pixels whose RGB values lie inside a hypercube of width $W$ or sphere of radius $R_0$ around prototype color $\mathbf{a}$, setting all outside colors to neutral gray ($0.5$).}
+
+\par\noindent The two geometric slicing decision rules are:
+\begin{itemize}
+  \item \textbf{Cube rule:} Keep $s_i = r_i$ if $|r_j - a_j| \le W/2\;\forall j$; else set $s_i = 0.5$.
+  \item \textbf{Sphere rule:} Keep $s_i = r_i$ if $\sum_{j=1}^3 (r_j - a_j)^2 \le R_0^2$; else set $s_i = 0.5$.
+  \item \textbf{Purpose:} Rapidly masks out background clutter in industrial sorting, satellite land-cover maps, and medical staining.
+\end{itemize}
+
+\SubPart{(b)}{HSI to RGB Conversion Across All Three $120^\circ$ Sectors}{8 Marks}
+\QuickIntro{Converting normalized HSI $(H \in [0^\circ, 360^\circ],\; S \in [0,1],\; I \in [0,1])$ back to RGB splits the $360^\circ$ hue circle into three $120^\circ$ sectors: \textbf{RG}, \textbf{GB}, and \textbf{BR} (\FigRef[a]{Fig. 3.1}).}
+
+\par\noindent The sector-wise inverse conversion equations are:
+\begin{enumerate}[label=\textbf{Case \arabic*:}, leftmargin=4.2em]
+  \item \textbf{RG Sector ($0^\circ \le H < 120^\circ$):}
+    \begin{align*}
+      B &= I(1 - S) \\
+      R &= I\left[1 + \frac{S\cos H}{\cos(60^\circ - H)}\right] \\
+      G &= 3I - (R + B)
+    \end{align*}
+  \item \textbf{GB Sector ($120^\circ \le H < 240^\circ$):} First subtract $120^\circ$: $H \leftarrow H - 120^\circ$, then:
+    \begin{align*}
+      R &= I(1 - S) \\
+      G &= I\left[1 + \frac{S\cos H}{\cos(60^\circ - H)}\right] \\
+      B &= 3I - (R + G)
+    \end{align*}
+  \item \textbf{BR Sector ($240^\circ \le H \le 360^\circ$):} First subtract $240^\circ$: $H \leftarrow H - 240^\circ$, then:
+    \begin{align*}
+      G &= I(1 - S) \\
+      B &= I\left[1 + \frac{S\cos H}{\cos(60^\circ - H)}\right] \\
+      R &= 3I - (G + B)
+    \end{align*}
+\end{enumerate}
+
+\SubPart{(c)}{Applications of Color Image Segmentation}{3 Marks}
+\begin{itemize}
+  \item \textbf{Automated Agriculture \& Food Grading:} Sorting ripe vs.\ unripe fruits and detecting surface defects by Hue thresholding.
+  \item \textbf{Medical Diagnostics:} Isolating stained cell nuclei, skin lesions, or retinal blood vessels in biopsy and fundus images.
+  \item \textbf{Traffic Sign \& Lane Detection:} Extracting red stop signs, yellow road markings, and traffic lights under varying daylight.
+  \item \textbf{Biometrics \& Human-Computer Interaction:} Skin-tone detection for face tracking and hand-gesture recognition.
+\end{itemize}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{6+4+5 = 15 Marks}{MAKAUT 2025--26 Q11}
+  {(a) Explain about histogram processing of color images.\\
+   (b) Briefly discuss about complements on the color circle.\\
+   (c) What is color image smoothing? Explain how smoothing will be done by neighborhood averaging.}
+
+\SubPart{(a)}{Histogram Processing (Equalization) of Color Images}{6 Marks}
+\QuickIntro{Unlike grayscale images, \textbf{equalizing R, G, and B histograms independently causes severe color shifts}; instead, color histogram equalization must be performed strictly on the \textbf{Intensity ($I$) component in HSI space}.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Convert RGB $\to$ HSI:} Separate chromaticity ($H, S$) from brightness ($I$) (see \FigRef[b]{Fig. 3.1}).
+  \item \textbf{Equalize Intensity Only:} Apply standard discrete histogram equalization strictly to $I$ to obtain $I_{\text{eq}}$, spreading dynamic range uniformly.
+  \item \textbf{Keep $H$ and $S$ Fixed (Optional $S$ Boost):} Preserve true Hue ($H$) and Saturation ($S$) so object colors remain natural.
+  \item \textbf{Convert HSI $\to$ RGB:} Reconstruct the contrast-enhanced color image without hue artifacts.
+\end{enumerate}
+
+\SubPart{(b)}{Complements on the Color Circle}{4 Marks}
+\QuickIntro{Complements lie $180^\circ$ apart on the color wheel (R$\leftrightarrow$C, G$\leftrightarrow$M, B$\leftrightarrow$Y) and are computed via $s_i = 1 - r_i$ to expose fine details hidden in dark regions (see \QRef{q:m3_q2}{Q.2} \& \FigRef[a]{Fig. 3.1}).}
+
+\SubPart{(c)}{Color Image Smoothing by Neighborhood Averaging}{5 Marks}
+\QuickIntro{Color image smoothing suppresses high-frequency spatial noise by averaging pixel vectors over an $m \times n$ neighborhood $S_{xy}$---either component-wise in RGB or on Intensity $I$ alone in HSI.}
+
+\par\noindent The mathematical formulation and comparison of both approaches are:
+\begin{itemize}
+  \item \textbf{RGB Vector Neighborhood Averaging:} Let $\mathbf{c}(x,y) = [c_R, c_G, c_B]^T$ be the pixel color vector and $K = m \times n$ be the neighborhood size:
+    \[
+      \bar{\mathbf{c}}(x,y) = \frac{1}{K}\sum_{(s,t)\in S_{xy}} \mathbf{c}(s,t) = \begin{bmatrix} \frac{1}{K}\sum R(s,t) \\[3pt] \frac{1}{K}\sum G(s,t) \\[3pt] \frac{1}{K}\sum B(s,t) \end{bmatrix}
+    \]
+    Averaging each R, G, B plane with the exact same spatial mask ensures linear vector smoothing.
+  \item \textbf{HSI Intensity-Only Smoothing:} Smoothing only $I(x,y)$ while leaving $H$ and $S$ untouched preserves sharp hue boundaries, though RGB vector averaging is required if chrominance noise itself is present.
+\end{itemize}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Write the forward RGB $\to$ HSI conversion equations and explain Pseudo-Color Intensity Slicing.}
+
+\QuickIntro{Converting normalized RGB $\in [0,1]$ to HSI computes Hue via inverse cosine of color differences, while pseudo-color slicing assigns distinct colors to grayscale ranges to aid human visual interpretation.}
+
+\par\noindent The forward conversion equations and pseudo-color slicing mechanism are:
+\begin{itemize}
+  \item \textbf{Forward RGB $\to$ HSI Equations:}
+    \begin{align*}
+      \theta &= \cos^{-1}\!\left\{\frac{\tfrac{1}{2}[(R-G)+(R-B)]}{\sqrt{(R-G)^2 + (R-B)(G-B)}}\right\}, \qquad H = \begin{cases} \theta, & B \le G \\ 360^\circ - \theta, & B > G \end{cases} \\
+      S &= 1 - \frac{3\min(R,G,B)}{R+G+B}, \qquad I = \frac{R+G+B}{3}
+    \end{align*}
+  \item \textbf{Pseudo-Color Intensity Slicing:} Partitions a grayscale image ($0\dots L-1$) using $P$ intensity planes into distinct bands, assigning each band a vivid color (e.g., thermal imaging, X-ray baggage scans, rainfall radar maps) since humans distinguish thousands of colors versus only $\sim 30$ gray shades.
+\end{itemize}
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 3}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.30\tblavail}%
+\setlength{\wB}{0.70\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept / Formula} &
+\multicolumn{1}{M{\wB}|}{Exam-Hall Key Fact} \\
+\hline
+RGB \& CMYK & Full-color RGB $= 24\text{ bits}$; CMY printing: $C=1-R,\; M=1-G,\; Y=1-B$ \\
+\hline
+Chromaticity & Hue ($H$) + Saturation ($S$) together \\
+\hline
+Color $\to$ Grayscale & $I = (R+G+B)/3$ \quad or \quad Perceptual $Y = 0.299R + 0.587G + 0.114B$ \\
+\hline
+Color Complements & $180^\circ$ opposite pairs: R$\leftrightarrow$C, G$\leftrightarrow$M, B$\leftrightarrow$Y; $s_i = 1 - r_i$ \\
+\hline
+Color Hist.\ Eq. & Convert RGB $\to$ HSI, equalize \textbf{Intensity ($I$) only}, keep $H, S$ fixed, convert back \\
+\hline
+HSI $\to$ RGB (RG) & $B = I(1-S)$, \quad $R = I\left[1 + \dfrac{S\cos H}{\cos(60^\circ-H)}\right]$, \quad $G = 3I - (R+B)$ \tallstrut \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

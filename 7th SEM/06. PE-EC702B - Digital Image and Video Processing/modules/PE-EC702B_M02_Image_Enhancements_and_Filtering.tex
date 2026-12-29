@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module2/}{../assets/common/}{assets/module2/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 2: Enhancements \& Filtering}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 2: Image Enhancements and Filtering | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 2}{Image Enhancements and Filtering}
+  {4-Year PYQ Weightage: 26.3 Marks/Paper Avg. (42M / 41M / 15M / 7M --- Major 2027 Rebound Expected)}
+  {CRITICAL PRIORITY}{5}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Gray-level transformations, histogram equalization and specifications, pixel-domain smoothing filters (linear and order-statistics), pixel-domain sharpening filters (1st/2nd derivative), 2D DFT and inverse, frequency-domain filters---low-pass and high-pass \textit{(+ Homomorphic filtering in PYQ)}.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} Why discrete histogram equalization is non-flat, histogram stretching numericals, 1D/2D Laplacian derivatives, ILPF vs.\ BLPF vs.\ GLPF, Homomorphic filtering derivation, and Unsharp/Highboost masking.
+  }
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(I)}
+  {For what purpose is the Wiener filter used?}
+  {\textbf{Image restoration} --- specifically minimizing the Mean Square Error (MSE) between the restored and original image under both blur and additive noise.}
+  {Unlike a plain inverse filter that blows up noise, the Wiener filter provides an optimal MMSE trade-off between inverse deblurring and noise smoothing.}
+
+\VSAItem{A2}{2022--23 Q1(VIII)}
+  {Why do we use the histogram technique in digital image processing?}
+  {\textbf{For contrast analysis and contrast enhancement} (such as histogram equalization, stretching, and matching), as well as global thresholding.}
+  {An image histogram $h(r_k) = n_k$ plots pixel frequency per gray level, revealing dark, bright, or low-contrast distributions immediately.}
+
+\VSAItem{A3}{2023--24 Q1(II)}
+  {Sudden changes in intensity produce a peak in \rule{1.8cm}{0.4pt} derivative.}
+  {\textbf{First-order} derivative (while the second-order derivative produces a \textbf{zero-crossing} flanked by positive and negative spikes).}
+  {Gradient magnitude $|\nabla f|$ peaks right at a step edge, making 1st derivatives ideal for edge magnitude detection.}
+
+\VSAItem{A4}{2024--25 Q1(III)}
+  {Name one spatial averaging filter in which all the coefficients are equal.}
+  {\textbf{Box filter} (or standard unweighted averaging filter), where every mask weight equals $\dfrac{1}{m \times n}$.}
+  {A $3 \times 3$ box filter sets all $9$ coefficients to $1/9$, replacing the center pixel by the plain arithmetic mean.}
+
+\VSAItem{A5}{2024--25 Q1(V), 2025--26 Q1(V)}
+  {Using which filter can salt-and-pepper noise be removed? \QuestionOR Replacing a pixel by the median of its neighborhood is called \rule{1.8cm}{0.4pt}.}
+  {\textbf{Median filter} (a non-linear order-statistic filter).}
+  {Extreme black ($0$) and white ($255$) impulse spikes fall at the sorted ends and are discarded when picking the middle value.}
+
+\VSAItem{A6}{2024--25 Q1(VII)}
+  {A low-contrast image will have what kind of histogram?}
+  {\textbf{A narrow histogram} clustered tightly near the middle of the gray scale.}
+  {Low dynamic range means almost all pixels occupy a narrow band of similar mid-gray intensities.}
+
+\VSAItem{A7}{2024--25 Q1(VIII)}
+  {What is the general form of representation of power-law transformation?}
+  {\textbf{$s = c\,r^{\gamma}$} (where $r \ge 0$ is input intensity, $s$ is output intensity, and $c, \gamma$ are positive constants).}
+  {Also called \textbf{gamma correction}: $\gamma < 1$ brightens dark regions; $\gamma > 1$ darkens washed-out images.}
+
+\VSAItem{A8}{2024--25 Q1(XII)}
+  {In a dark image, the components of the histogram are concentrated on which side of the gray scale?}
+  {\textbf{Left (low-intensity) side} of the gray scale, near $0$.}
+  {Dark pixels have small intensity values ($r \approx 0$), stacking histogram bars on the left.}
+
+\VSAItem{A9}{2025--26 Q1(IX)}
+  {In bit-plane slicing, most of the visually significant information of an image is contained by \rule{1.8cm}{0.4pt} order planes.}
+  {\textbf{Higher-order (MSB)} bit planes (planes $7, 6, 5,$ and $4$ in an 8-bit image).}
+  {Lower-order LSB planes ($3, 2, 1, 0$) hold fine subtle variations and random noise.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2022--23 Q2}
+  {Explain why the discrete histogram equalization technique will not in general yield a flat histogram.}
+
+\QuickIntro{Although continuous histogram equalization guarantees a strictly uniform PDF, \textbf{discrete} histogram equalization maps finite integer gray levels via rounding, which merges adjacent bins and leaves intermediate bins empty.}
+
+\par\noindent The mathematical contrast between continuous and discrete equalization explains this behavior:
+\begin{itemize}
+  \item \textbf{Continuous Theory:} For a continuous PDF $p_r(r)$, the cumulative distribution transformation
+    \[
+      s = T(r) = (L-1)\int_0^r p_r(w)\,dw
+    \]
+    produces a perfectly flat output PDF $p_s(s) = \dfrac{1}{L-1}$ because $s$ can take any real value.
+  \item \textbf{Discrete Implementation:} In a digital $M \times N$ image with $L$ integer gray levels, the transformation uses discrete summation followed by integer rounding:
+    \[
+      s_k = \operatorname{round}\!\left((L-1)\sum_{j=0}^{k}\frac{n_j}{MN}\right)
+    \]
+  \item \textbf{Why Flatness Fails in Practice:}
+    \begin{enumerate}[label=(\alph*)]
+      \item \textbf{Bin Merging (No Splitting):} All $n_k$ pixels at input level $r_k$ must map together to one integer output $s_k$---a deterministic point-to-point mapping cannot split a tall spike across multiple output bins.
+      \item \textbf{Rounding Collisions:} When two neighboring levels $r_k$ and $r_{k+1}$ round to the \textit{same} integer $s$, their pixel counts add up into a taller bar while adjacent output levels stay at zero.
+      \item \textbf{Finite Discrete Levels:} Because only $L$ discrete bins exist, zero-count gaps appear between stretched high-density spikes, giving a spread-out (enhanced) rather than strictly flat histogram (see \FigRef{Fig. 2.1}).
+    \end{enumerate}
+\end{itemize}
+
+\PackedFigure[0.82\linewidth]{fig_m2_hist_equalization_wiki.png}{Fig. 2.1}
+  {Real-world histogram equalization: (a) low-contrast image, (b) equalized output, (c) narrow input histogram + steep CDF, and (d) spread discrete output histogram showing non-flat spiked bars with gaps. \textit{(Source: Wikimedia Commons, CC0)}\VisualRef}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2022--23 Q3}
+  {Find second order derivatives of the given image strip: \texttt{5 5 3 2 0 0 6 0 8 10}.}
+
+\QuickIntro{In discrete 1D image processing, the second-order derivative at coordinate $x$ is computed using the central finite-difference stencil $f''(x) = f(x+1) + f(x-1) - 2f(x)$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Write the 10-pixel strip} indexed from $x = 0$ to $x = 9$:
+    \[
+      f = [\,5,\; 5,\; 3,\; 2,\; 0,\; 0,\; 6,\; 0,\; 8,\; 10\,]
+    \]
+  \item \textbf{Compute interior points ($x = 1$ to $8$)} using $f''(x) = f(x+1) + f(x-1) - 2f(x)$:
+    \begin{align*}
+      x=1:\quad f''(1) &= 3 + 5 - 2(5) = -2 \\
+      x=2:\quad f''(2) &= 2 + 5 - 2(3) = +1 \\
+      x=3:\quad f''(3) &= 0 + 3 - 2(2) = -1 \\
+      x=4:\quad f''(4) &= 0 + 2 - 2(0) = +2 \\
+      x=5:\quad f''(5) &= 6 + 0 - 2(0) = +6 \\
+      x=6:\quad f''(6) &= 0 + 0 - 2(6) = -12 \\
+      x=7:\quad f''(7) &= 8 + 6 - 2(0) = +14 \\
+      x=8:\quad f''(8) &= 10 + 0 - 2(8) = -6
+    \end{align*}
+  \item \textbf{Boundary Note:} At endpoints $x=0$ and $x=9$, one neighbor falls outside the strip; standard zero-padding gives $f''(0) = 5+0-10 = -5$ and $f''(9) = 0+8-20 = -12$ (while replicate padding gives $0$ and $-2$).
+\end{enumerate}
+
+\FinalAnswer{Interior 2nd-order derivatives ($x=1 \dots 8$): $\mathbf{[\,-2,\; +1,\; -1,\; +2,\; +6,\; -12,\; +14,\; -6\,]}$.}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{2 Marks}{MAKAUT 2022--23 Q5 (Part 1)}
+  {Find the DC component of the following $3\times 3$ image: $\begin{bmatrix} 1 & 3 & 6 \\ 8 & 2 & 4 \\ 11 & 3 & 7 \end{bmatrix}$.}
+
+\QuickIntro{The DC component $F(0,0)$ of an $M \times N$ 2D Discrete Fourier Transform equals the sum of all pixel intensities (proportional to the image's average brightness).}
+
+\par\noindent The mathematical proof follows directly from setting $u=0, v=0$:
+\begin{itemize}
+  \item \textbf{Unnormalized 2D DFT DC Formula} ($u=0, v=0$):
+    \begin{align*}
+      F(0,0) &= \sum_{x=0}^{M-1}\sum_{y=0}^{N-1} f(x,y) \\
+             &= (1 + 3 + 6) + (8 + 2 + 4) + (11 + 3 + 7) \\
+             &= 10 + 14 + 21 = \mathbf{45}
+    \end{align*}
+  \item \textbf{Normalized Mean Value} ($\bar{f}$): Under the $\frac{1}{MN}$ convention, $F_{\text{norm}}(0,0) = \bar{f} = \dfrac{45}{9} = \mathbf{5}$ (and under the unitary $\frac{1}{\sqrt{MN}}$ convention, $45/3 = 15$).
+\end{itemize}
+
+\FinalAnswer{$F(0,0) = \mathbf{45}$ (sum convention) and average intensity $\bar{f} = \mathbf{5}$.}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5 Marks}{MAKAUT 2023--24 Q3}
+  {Explain histogram of an image. Explain dark image, bright image, low contrast image, and high contrast image.}
+
+\QuickIntro{The \textbf{histogram} of a digital image with gray levels $[0, L-1]$ is a discrete function $h(r_k) = n_k$ (or normalized PDF $p(r_k) = n_k / MN$) showing how many pixels possess each intensity level $r_k$.}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.40\tblavail}%
+\setlength{\wC}{0.38\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Image Type} &
+\multicolumn{1}{M{\wB}|}{Histogram Shape \& Location} &
+\multicolumn{1}{M{\wC}|}{Visual Appearance \& Fix} \\
+\hline
+Dark Image & Components concentrated heavily on the \textbf{left (low) side} near $0$ & Underexposed, muddy shadows; fix with $\gamma < 1$ or log transform \\
+\hline
+Bright Image & Components clustered on the \textbf{right (high) side} near $L-1$ & Overexposed, washed-out highlights; fix with $\gamma > 1$ \\
+\hline
+Low Contrast & \textbf{Narrow peak} bunched in the middle of the gray scale & Flat, hazy look lacking bright whites or deep blacks; fix via stretching / HE \\
+\hline
+High Contrast & Components spread \textbf{broadly and nearly uniformly} across $[0, L-1]$ & Crisp detail, rich tonal separation; ideal visual quality \\
+\hline
+\end{tabular}
+\endgroup
+
+\PackedFigure[0.96\linewidth]{fig_m2_histograms.png}{Fig. 2.2}
+  {Four canonical image histogram shapes (Dark, Bright, Low Contrast, High Contrast) plus the solved histogram stretching bar map for MAKAUT 2022--23 Q10(c).\ExamDrawable}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{5 Marks}{MAKAUT 2023--24 Q6}
+  {Discuss about 2D DFT and also explain its properties.}
+
+\QuickIntro{The \textbf{2D Discrete Fourier Transform (DFT)} decomposes an $M \times N$ spatial image $f(x,y)$ into a sum of complex 2D sinusoids $F(u,v)$, enabling fast frequency-domain filtering.}
+
+\begin{tcolorbox}[formulabox, title={Forward and Inverse 2D DFT Pair}]
+\begin{align*}
+  F(u,v) &= \sum_{x=0}^{M-1}\sum_{y=0}^{N-1} f(x,y)\,e^{-j2\pi\left(\frac{ux}{M} + \frac{vy}{N}\right)}, && u=0\dots M-1,\; v=0\dots N-1 \\
+  f(x,y) &= \frac{1}{MN}\sum_{u=0}^{M-1}\sum_{v=0}^{N-1} F(u,v)\,e^{+j2\pi\left(\frac{ux}{M} + \frac{vy}{N}\right)}, && x=0\dots M-1,\; y=0\dots N-1
+\end{align*}
+\end{tcolorbox}
+
+\textbf{Five Essential Properties of the 2D DFT:}
+\begin{enumerate}[label=\textbf{(\alph*)}, leftmargin=1.8em]
+  \item \textbf{Separability:} A 2D DFT can be computed as two sequential 1D DFTs (rows first, then columns), cutting computation via 1D FFTs to $O(MN\log_2 MN)$.
+  \item \textbf{Translation \& Centering:} Multiplying $f(x,y)$ by $(-1)^{x+y}$ shifts the DC origin $F(0,0)$ to the center $(M/2, N/2)$ for symmetric filter visualization.
+  \item \textbf{Periodicity:} Both $F(u,v)$ and $f(x,y)$ are periodic with period $(M, N)$: $F(u,v) = F(u+M, v) = F(u, v+N)$.
+  \item \textbf{Conjugate Symmetry:} For real images $f(x,y)$, $F^*(u,v) = F(-u,-v)$, so the magnitude spectrum $|F(u,v)|$ is symmetric about the origin.
+  \item \textbf{Convolution Theorem:} Spatial circular convolution equals pointwise frequency multiplication: $f(x,y) * h(x,y) \Longleftrightarrow F(u,v) \cdot H(u,v)$.
+\end{enumerate}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{5 Marks}{MAKAUT 2025--26 Q4}
+  {Discuss about different order statistic filters.}
+
+\QuickIntro{\textbf{Order-statistic filters} are non-linear spatial filters whose output depends on sorting (ranking) the pixel intensities inside the neighborhood $S_{xy}$ rather than multiplying by fixed mask weights.}
+
+\par\noindent The principal order-statistic filters used in spatial restoration are:
+\begin{itemize}
+  \item \textbf{Median Filter:} Replaces center pixel with the $50^{\text{th}}$ percentile (median) of sorted neighborhood values: $\hat{f}(x,y) = \operatorname{median}_{(s,t)\in S_{xy}}\{g(s,t)\}$. Best for \textbf{salt-and-pepper (impulse) noise} while preserving sharp edges (\FigRef{Fig. 2.3}).
+  \item \textbf{Max Filter:} $\hat{f}(x,y) = \max_{(s,t)\in S_{xy}}\{g(s,t)\}$ ($100^{\text{th}}$ percentile). Finds the brightest points and eliminates \textbf{pepper (black) noise} spots.
+  \item \textbf{Min Filter:} $\hat{f}(x,y) = \min_{(s,t)\in S_{xy}}\{g(s,t)\}$ ($0^{\text{th}}$ percentile). Finds the darkest points and eliminates \textbf{salt (white) noise} spikes.
+  \item \textbf{Midpoint Filter:} $\hat{f}(x,y) = \frac{1}{2}\left[\max\{g\} + \min\{g\}\right]$. Combines order statistics with averaging; best suited for randomly distributed \textbf{Gaussian or uniform noise}.
+  \item \textbf{Alpha-Trimmed Mean Filter:} Deletes the $d/2$ lowest and $d/2$ highest ranked pixels inside $S_{xy}$ and averages the remaining $mn - d$ pixels. Ideal for mixed \textbf{salt-and-pepper + Gaussian noise}.
+\end{itemize}
+
+\PackedFigure[0.86\linewidth]{fig_m2_median_filter_wiki.png}{Fig. 2.3}
+  {Order-statistic denoising: (left) image corrupted by bipolar salt-and-pepper impulse noise; (right) clean edge-preserving output after median filtering. \textit{(Source: Wikimedia Commons, CC BY-SA 4.0)}\VisualRef}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{5+5+5 = 15 Marks}{MAKAUT 2022--23 Q8}
+  {(a) Explain the operation of median filtering.\\
+   (b) Compare the basic frequency domain filters: (i) Ideal low pass, (ii) Butterworth low pass, (iii) Gaussian low pass.\\
+   (c) Explain the homomorphic filter.}
+
+\SubPart{(a)}{Operation of Median Filtering}{5 Marks}
+\QuickIntro{Median filtering removes impulse spikes without edge blurring by sorting the $n \times n$ neighborhood intensities and choosing the middle element.}
+
+\par\noindent Its step-by-step spatial filtering algorithm is:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Window Placement:} Slide an $n \times n$ window (commonly $3 \times 3$ or $5 \times 5$) centered at $(x,y)$ containing $N = n^2$ pixels.
+  \item \textbf{Sorting:} Arrange all $N$ gray values in ascending order: $I_{(1)} \le I_{(2)} \le \dots \le I_{(N)}$.
+  \item \textbf{Middle Selection:} Output the $\left(\dfrac{N+1}{2}\right)^{\text{th}}$ value (e.g., the $5^{\text{th}}$ value out of $9$ for a $3 \times 3$ mask).
+  \item \textbf{Why It Beats Linear Mean Filtering:} Isolated $0$ (pepper) or $255$ (salt) outliers sit at the sorted extremes and are discarded, whereas a linear averaging filter smears those spikes into the center pixel and blurs edges.
+\end{enumerate}
+
+\SubPart{(b)}{Comparison of Ideal, Butterworth, and Gaussian Low-Pass Filters}{5 Marks}
+\QuickIntro{Frequency-domain low-pass filters attenuate high-frequency edges/noise above cutoff radius $D_0$, differing sharply in their cutoff transition and ringing behavior (\FigRef{Fig. 2.4}).}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.19\tblavail}%
+\setlength{\wB}{0.27\tblavail}%
+\setlength{\wC}{0.27\tblavail}%
+\setlength{\wD}{0.27\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Property} &
+\multicolumn{1}{M{\wB}|}{Ideal LPF (ILPF)} &
+\multicolumn{1}{M{\wC}|}{Butterworth LPF (BLPF)} &
+\multicolumn{1}{M{\wD}|}{Gaussian LPF (GLPF)} \\
+\hline
+Transfer Function $H(u,v)$ & $\begin{cases} 1, & D(u,v)\le D_0 \\ 0, & D(u,v)> D_0 \end{cases}$ \tallstrut & $\dfrac{1}{1 + \left[D(u,v)/D_0\right]^{2n}}$ \tallstrut & $\exp\!\left(-\dfrac{D^2(u,v)}{2D_0^2}\right)$ \tallstrut \\
+\hline
+Transition at $D_0$ & Discontinuous vertical drop & Smooth; steepness controlled by order $n$ & Smooth exponential roll-off ($H(D_0)=0.607$) \\
+\hline
+Ringing Artifact & \textbf{Severe ringing} (spatial impulse is a $\operatorname{sinc}$ function) & Minimal for $n=1,2$; visible ringing for high $n$ & \textbf{Zero ringing} (IFT of Gaussian is Gaussian) \\
+\hline
+\end{tabular}
+\endgroup
+
+\PackedFigure[0.95\linewidth]{fig_m2_freq_filters.png}{Fig. 2.4}
+  {(a) Radial profiles of ILPF, BLPF, and GLPF; (b) corresponding High-Pass filters; (c) 5-stage Homomorphic Filtering pipeline.\ExamDrawable}
+
+\SubPart{(c)}{Homomorphic Filtering}{5 Marks}
+\QuickIntro{Homomorphic filtering separates multiplicative \textbf{illumination} and \textbf{reflectance} using a logarithm, enabling simultaneous dynamic-range compression and local contrast enhancement.}
+
+\par\noindent The physical model and filtering mechanism operate as follows:
+\begin{itemize}
+  \item \textbf{Problem:} In $f(x,y) = i(x,y)\cdot r(x,y)$, multiplication cannot be separated directly by the linear Fourier transform.
+  \item \textbf{Mechanism:} Applying $\ln f = \ln i + \ln r$ converts the product into a sum of low-frequency illumination $\ln i$ and high-frequency reflectance $\ln r$. Filtering in the DFT domain with $\gamma_L < 1$ (attenuating uneven lighting) and $\gamma_H > 1$ (boosting edge reflectance), followed by IDFT and $\exp(\cdot)$, yields a balanced, crisp output. \textit{(Full equations derived in \QRef{q:m2_q9b}{Q.9(b)}.)}
+\end{itemize}
+
+% ── Q.8 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.8}{5+8 = 13 Marks}{MAKAUT 2022--23 Q10(b,c)}
+  {(b) Explain the following noise: (i) Salt \& Pepper noise, (ii) Gaussian noise.\\
+   (c) Perform histogram stretching for the image distributions shown below so that the new image has dynamic range of $[0, 7]$:
+   $r = [0,1,2,3,4,5,6,7]$, $n(r) = [0,0,50,60,50,20,10,0]$.}
+
+\SubPart{(b)}{Salt \& Pepper Noise vs.\ Gaussian Noise}{5 Marks}
+\QuickIntro{Noise models describe unwanted intensity corruptions introduced during image sensing or transmission.}
+
+\par\noindent The defining characteristics and PDFs of both noise models are:
+\begin{enumerate}[label=\textbf{(\roman*)}, leftmargin=1.8em]
+  \item \textbf{Salt \& Pepper (Impulse) Noise:} Caused by sharp, sudden disturbances such as faulty sensor pixels, switching transients, or bit errors during transmission. Its PDF contains two isolated impulses at minimum (black ``pepper'', $a$) and maximum (white ``salt'', $b$) gray values:
+    \[
+      p(z) = \begin{cases} P_a, & z = a\text{ (pepper)} \\ P_b, & z = b\text{ (salt)} \\ 0, & \text{otherwise} \end{cases}
+    \]
+    Best removed by a non-linear \textbf{Median filter}.
+  \item \textbf{Gaussian (Normal) Noise:} Caused by thermal agitation in electronic sensor circuitry and poor illumination. Its bell-shaped PDF depends on mean $\mu$ and standard deviation $\sigma$:
+    \[
+      p(z) = \frac{1}{\sqrt{2\pi}\,\sigma}\exp\!\left(-\frac{(z-\mu)^2}{2\sigma^2}\right)
+    \]
+    Best suppressed by \textbf{Mean / Gaussian smoothing} or multi-frame \textbf{image averaging}.
+\end{enumerate}
+
+\SubPart{(c)}{Histogram Stretching Numerical ($[2,6] \to [0,7]$)}{8 Marks}
+\QuickIntro{Linear contrast stretching maps the active input range $[r_{\min}, r_{\max}]$ linearly across the full target dynamic range $[s_{\min}, s_{\max}] = [0, 7]$ using integer rounding.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Identify active bounds:} Non-zero pixel counts lie between $r_{\min} = 2$ and $r_{\max} = 6$ (total pixels $N = 50+60+50+20+10 = 190$). Target bounds are $s_{\min} = 0$, $s_{\max} = 7$.
+  \item \textbf{Write stretching formula:}
+    \begin{align*}
+      s &= \operatorname{round}\!\left[\frac{s_{\max} - s_{\min}}{r_{\max} - r_{\min}}\,(r - r_{\min}) + s_{\min}\right] \\
+        &= \operatorname{round}\!\left[\frac{7 - 0}{6 - 2}\,(r - 2)\right] = \operatorname{round}\!\left[\,1.75\,(r - 2)\,\right]
+    \end{align*}
+  \item \textbf{Compute transformed gray levels ($r \to s$):}
+\end{enumerate}
+
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.20\tblavail}%
+\setlength{\wB}{0.20\tblavail}%
+\setlength{\wC}{0.36\tblavail}%
+\setlength{\wD}{0.24\tblavail}%
+\noindent\begin{tabular}{|C{\wA}|C{\wB}|C{\wC}|C{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Input $r$} &
+\multicolumn{1}{M{\wB}|}{Pixel Count $n(r)$} &
+\multicolumn{1}{M{\wC}|}{$1.75\,(r - 2)$} &
+\multicolumn{1}{M{\wD}|}{Output $s = \operatorname{round}(\cdot)$} \\
+\hline
+$2$ & $50$ & $1.75 \times 0 = 0.00$ & $\mathbf{0}$ \\
+\hline
+$3$ & $60$ & $1.75 \times 1 = 1.75$ & $\mathbf{2}$ \\
+\hline
+$4$ & $50$ & $1.75 \times 2 = 3.50$ & $\mathbf{4}$ \\
+\hline
+$5$ & $20$ & $1.75 \times 3 = 5.25$ & $\mathbf{5}$ \\
+\hline
+$6$ & $10$ & $1.75 \times 4 = 7.00$ & $\mathbf{7}$ \\
+\hline
+\end{tabular}
+\endgroup
+
+\FinalAnswer{Stretched distribution across $[0,7]$: $s = [0,1,2,3,4,5,6,7] \implies n(s) = \mathbf{[50,\; 0,\; 60,\; 0,\; 50,\; 20,\; 0,\; 10]}$ (plotted in \FigRef{Fig. 2.2}).}
+
+% ── Q.9 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.9}{5+7+3 = 15 Marks}{MAKAUT 2023--24 Q7}
+  {(a) Explain image sharpening using Laplacian operator.\\
+   (b) With necessary equations explain about Homomorphic filtering.\\
+   (c) Discuss about image averaging.}
+
+\SubPart{(a)}{Image Sharpening Using the Laplacian Operator}{5 Marks}
+\QuickIntro{The \textbf{Laplacian} $\nabla^2 f$ is an isotropic (rotation-invariant) second-order derivative operator that highlights fine edges and discontinuities, which are added back to or subtracted from $f(x,y)$ to sharpen the image.}
+
+\par\noindent Its discrete formulation, standard convolution masks, and sharpening rule are:
+\begin{itemize}
+  \item \textbf{Discrete 2D Formulation:}
+    \begin{align*}
+      \nabla^2 f(x,y) &= \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} \\
+                      &= f(x+1,y) + f(x-1,y) + f(x,y+1) + f(x,y-1) - 4f(x,y)
+    \end{align*}
+  \item \textbf{Standard $3 \times 3$ Masks:}
+    \[
+      \begin{bmatrix} 0 & 1 & 0 \\ 1 & -4 & 1 \\ 0 & 1 & 0 \end{bmatrix} \quad (\text{4-neighbor, } c=-1)
+      \qquad\text{or}\qquad
+      \begin{bmatrix} 1 & 1 & 1 \\ 1 & -8 & 1 \\ 1 & 1 & 1 \end{bmatrix} \quad (\text{8-neighbor diagonal, } c=-1)
+    \]
+  \item \textbf{Sharpening Equation:} $g(x,y) = f(x,y) + c\,\nabla^2 f(x,y)$, where $c = -1$ if the mask center is negative (and $c = +1$ if the mask signs are flipped with a positive center).
+\end{itemize}
+
+\SubPart[q:m2_q9b]{(b)}{Homomorphic Filtering Derivation \& Transfer Function}{7 Marks}
+\QuickIntro{Homomorphic filtering transforms the multiplicative illumination-reflectance model into the additive log-frequency domain so uneven lighting can be compressed while sharpening object edges.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Image Model:} $f(x,y) = i(x,y)\cdot r(x,y)$, where illumination $i(x,y)$ varies slowly (low frequency) and reflectance $r(x,y)$ varies rapidly at edges (high frequency).
+  \item \textbf{Natural Logarithm:} Separate the product into a sum:
+    \[
+      z(x,y) = \ln f(x,y) = \ln i(x,y) + \ln r(x,y)
+    \]
+  \item \textbf{2D DFT:} By linearity of the Fourier Transform:
+    \[
+      Z(u,v) = \mathcal{F}\{z(x,y)\} = F_i(u,v) + F_r(u,v)
+    \]
+  \item \textbf{Frequency Filtering:} Multiply by a modified Gaussian-HPF-shaped filter $H(u,v)$:
+    \[
+      S(u,v) = H(u,v)\,F_i(u,v) + H(u,v)\,F_r(u,v)
+    \]
+    where:
+    \[
+      H(u,v) = (\gamma_H - \gamma_L)\left[1 - \exp\!\left(-c\,\frac{D^2(u,v)}{D_0^2}\right)\right] + \gamma_L
+    \]
+    Choosing $\gamma_L < 1$ (e.g., $0.25$) compresses low-frequency illumination dynamic range, while $\gamma_H > 1$ (e.g., $2.0$) boosts high-frequency reflectance contrast.
+  \item \textbf{Inverse DFT \& Exponential:}
+    \begin{align*}
+      s(x,y) &= \mathcal{F}^{-1}\{S(u,v)\} \\
+      g(x,y) &= \exp\!\left[s(x,y)\right] = i_0(x,y)\cdot r_0(x,y)
+    \end{align*}
+\end{enumerate}
+
+\SubPart{(c)}{Image Averaging for Noise Reduction}{3 Marks}
+\QuickIntro{Averaging $K$ independent noisy frames of the same stationary scene suppresses zero-mean random noise variance by a factor of $K$ without blurring true edges.}
+
+\begin{itemize}
+  \item Given $g_i(x,y) = f(x,y) + \eta_i(x,y)$ where noise $\eta_i$ is uncorrelated with zero mean and variance $\sigma_{\eta}^2$:
+    \[
+      \bar{g}(x,y) = \frac{1}{K}\sum_{i=1}^{K} g_i(x,y) \implies E[\bar{g}] = f(x,y), \qquad \sigma_{\bar{g}}^2 = \frac{1}{K}\,\sigma_{\eta}^2
+    \]
+  \item Thus the noise standard deviation drops by $\sqrt{K}$ (e.g., averaging $K=16$ astronomy/microscopy frames improves SNR by $4\times$).
+\end{itemize}
+
+% ── Q.10 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.10}{7+8 = 15 Marks}{MAKAUT 2023--24 Q11}
+  {(a) Explain the concept of Unsharp masking and Highboost filtering.\\
+   (b) Explain image sharpening using Butterworth highpass and Gaussian highpass filters.}
+
+\SubPart{(a)}{Unsharp Masking and Highboost Filtering}{7 Marks}
+\QuickIntro{Unsharp masking sharpens edges by subtracting a blurred (``unsharp'') version of the image to extract a high-frequency detail mask, then adding a weighted copy of that mask back to the original.}
+
+\PackedFigure[0.95\linewidth]{fig_m2_spatial_derivatives.png}{Fig. 2.5}
+  {(a) 1st vs.\ 2nd-order derivative behavior along ramp and step transitions; (b) Unsharp masking ($k=1$) and Highboost ($k>1$) signal flow.\ExamDrawable}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Blur the original image:} Obtain a smoothed version $\bar{f}(x,y)$ using a low-pass spatial filter (e.g., $3 \times 3$ box or Gaussian kernel).
+  \item \textbf{Create the unsharp mask:} Subtract the blurred image from the original to isolate high-frequency edges:
+    \[
+      g_{\text{mask}}(x,y) = f(x,y) - \bar{f}(x,y)
+    \]
+  \item \textbf{Add weighted mask to original:}
+    \[
+      g(x,y) = f(x,y) + k \cdot g_{\text{mask}}(x,y)
+    \]
+    \begin{itemize}
+      \item When $\mathbf{k = 1}$: Standard \textbf{Unsharp Masking}.
+      \item When $\mathbf{k > 1}$: \textbf{Highboost Filtering} (strongly amplifies high-frequency details; often used for dark images).
+      \item When $k < 1$: De-emphasizes the unsharp mask contribution.
+    \end{itemize}
+\end{enumerate}
+
+\SubPart{(b)}{Butterworth Highpass (BHPF) and Gaussian Highpass (GHPF) Sharpening}{8 Marks}
+\QuickIntro{High-pass filters are obtained directly as $H_{\text{HP}}(u,v) = 1 - H_{\text{LP}}(u,v)$, attenuating low-frequency background averages while preserving sharp edges.}
+
+\par\noindent The transfer functions and frequency-domain characteristics of both filters are:
+\begin{itemize}
+  \item \textbf{Butterworth High-Pass Filter (BHPF of order $n$, cutoff $D_0$):}
+    \[
+      H_{\text{BHPF}}(u,v) = \frac{1}{1 + \left[D_0 / D(u,v)\right]^{2n}}
+    \]
+    Smooth transition around $D_0$; $n=1$ or $2$ gives clean sharpening with negligible ringing, whereas very large $n$ approaches IHPF and causes ringing.
+  \item \textbf{Gaussian High-Pass Filter (GHPF):}
+    \[
+      H_{\text{GHPF}}(u,v) = 1 - \exp\!\left(-\frac{D^2(u,v)}{2D_0^2}\right)
+    \]
+    Produces \textbf{zero ringing artifacts} across edges because the inverse Fourier transform of a Gaussian remains smooth and non-oscillatory.
+  \item \textbf{High-Frequency Emphasis (Practical Enhancement):} Pure HPFs set DC $H(0,0) = 0$, turning flat backgrounds black. Adding a DC offset $a$ and high-frequency gain $b$ restores overall tone: $H_{\text{hfe}}(u,v) = a + b\,H_{\text{HP}}(u,v)$ ($a \ge 0,\; b > a$).
+\end{itemize}
+
+% ── Q.11 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.11}{5 Marks}{MAKAUT 2024--25 Q7(c)}
+  {Describe smoothing linear spatial filtering. What is bit-plane slicing method?}
+
+\QuickIntro{Linear spatial smoothing replaces each pixel with a weighted average of its neighborhood to suppress noise, while bit-plane slicing decomposes an image into $k$ binary layers to reveal bit-level significance.}
+
+\par\noindent Both spatial enhancement techniques are detailed below:
+\begin{itemize}
+  \item \textbf{Smoothing Linear Spatial Filtering:} Convolves/correlates $f(x,y)$ with an $m \times n$ positive kernel $w(s,t)$ normalized by the sum of its weights:
+    \[
+      g(x,y) = \frac{\sum_{s=-a}^{a}\sum_{t=-b}^{b} w(s,t)\,f(x+s,y+t)}{\sum_{s=-a}^{a}\sum_{t=-b}^{b} w(s,t)}
+    \]
+    \begin{itemize}
+      \item \textit{Box Filter:} All weights equal ($1/9$ for $3 \times 3$).
+      \item \textit{Weighted Average Filter:} Gives higher weight to the center pixel (e.g., $\frac{1}{16}[1,2,1;\; 2,4,2;\; 1,2,1]$) to reduce edge blurring.
+    \end{itemize}
+  \item \textbf{Bit-Plane Slicing:} An 8-bit image is viewed as 8 stacked 1-bit binary planes ($b_0$ LSB to $b_7$ MSB), where pixel intensity is $f = \sum_{i=0}^7 b_i 2^i$ (\FigRef[a/b]{Fig. 2.6}). MSB planes ($7, 6, 5, 4$) hold major visual structures for compression, while LSB planes ($3$--$0$) are used in steganography.
+\end{itemize}
+
+\PackedFigure[0.95\linewidth]{fig_m2_gray_transforms.png}{Fig. 2.6}
+  {(a) Gray-level intensity transformation curves (Negative, Log, Gamma); (b) 8-bit image decomposition into MSB and LSB bit planes.\ExamDrawable}
+
+% ── Q.12 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.12}{5 Marks}{MAKAUT 2024--25 Q11(b)}
+  {Why do we need Log Transformation in dynamic compression?}
+
+\QuickIntro{The \textbf{Log transformation} $s = c \log(1 + r)$ compresses images whose dynamic range exceeds the display device's 8-bit capacity while expanding dark low-intensity details.}
+
+\par\noindent Its mathematical form and reasons for dynamic-range compression are:
+\begin{itemize}
+  \item \textbf{Mathematical Form:} $s = c\,\log(1 + r)$, where $r \ge 0$ and scaling constant $c = \dfrac{L-1}{\log(1 + r_{\max})}$.
+  \item \textbf{Why Dynamic-Range Compression Is Needed:}
+    \begin{enumerate}[label=(\alph*)]
+      \item \textbf{Displaying Fourier Spectra:} The 2D DFT magnitude $|F(u,v)|$ often spans $0$ to $10^6$ or higher. On a linear $0$--$255$ monitor, the bright DC spike forces almost all high-frequency components to round down to black ($0$) and become invisible.
+      \item \textbf{Compressing Peaks \& Expanding Shadows:} Taking $\log(1 + r)$ shrinks the huge peak from $10^6 \to \sim 13.8$ while stretching low-intensity dark values ($0$--$10$) upward so fine high-frequency patterns become clearly visible (see \FigRef[a]{Fig. 2.6}).
+    \end{enumerate}
+\end{itemize}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Explain Histogram Specification (Histogram Matching) step by step.}
+
+\QuickIntro{Unlike histogram equalization (which forces one fixed flat shape), \textbf{histogram specification} transforms an image so its output histogram matches a user-defined target PDF $p_z(z)$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Equalize input histogram:} Compute $s_k = T(r_k) = \operatorname{round}\!\left((L-1)\sum_{j=0}^k p_r(r_j)\right)$.
+  \item \textbf{Equalize target histogram:} Compute $v_q = G(z_q) = \operatorname{round}\!\left((L-1)\sum_{i=0}^q p_z(z_i)\right)$.
+  \item \textbf{Inverse mapping ($r_k \to z_q$):} For every input level $r_k$, select the target level $z_q$ whose equalized value $v_q$ is closest to $s_k$ (minimizing $|v_q - s_k|$; choose smallest $z_q$ on ties).
+\end{enumerate}
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 2}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.32\tblavail}%
+\setlength{\wB}{0.68\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept / Archetype} &
+\multicolumn{1}{M{\wB}|}{Must-Memorize Formula / Key Exam Fact} \\
+\hline
+Gray Transforms & Negative: $L-1-r$; Log: $c\log(1+r)$; Gamma: $cr^\gamma$ ($\gamma<1$ brightens) \\
+\hline
+Hist.\ Equalization & $s_k = \operatorname{round}\!\left((L-1)\sum_{j=0}^k n_j / MN\right)$ (non-flat due to discrete rounding) \tallstrut \\
+\hline
+Hist.\ Stretching & $s = \operatorname{round}\!\left(\dfrac{s_{\max}-s_{\min}}{r_{\max}-r_{\min}}(r - r_{\min}) + s_{\min}\right)$ \tallstrut \\
+\hline
+1st vs.\ 2nd Deriv. & 1st ($f(x+1)-f(x)$): thick edges; 2nd ($f(x+1)+f(x-1)-2f(x)$): zero-crossing \\
+\hline
+Laplacian & $g = f + c\nabla^2 f$ ($c=-1$ for $[0,1,0;\; 1,-4,1;\; 0,1,0]$) \\
+\hline
+Highboost & $g_{\text{mask}} = f - \bar{f}$, \quad $g = f + k\,g_{\text{mask}}$ ($k=1$: Unsharp; $k>1$: Highboost) \\
+\hline
+Freq.\ Filters & ILPF (rings!), BLPF ($[1+(D/D_0)^{2n}]^{-1}$), GLPF ($e^{-D^2/2D_0^2}$, no ringing); $H_{\text{HP}} = 1 - H_{\text{LP}}$ \tallstrut \\
+\hline
+Homomorphic & $f = i\cdot r \xrightarrow{\ln} \text{DFT} \xrightarrow{H(u,v)} \text{IDFT} \xrightarrow{\exp} g$ ($\gamma_L<1,\; \gamma_H>1$) \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

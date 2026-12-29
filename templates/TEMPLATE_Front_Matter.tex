@@ -1,0 +1,194 @@
+% ==============================================================================
+%  TEMPLATE_Front_Matter.tex — Reusable Cover, Edition Notice & Blueprint
+%  Copy to <SEM>/<NN>. <CODE> - <Subject>/front_back_page/<CODE>_Front_Matter.tex
+%  and replace all [PLACEHOLDER] fields.
+% ==============================================================================
+
+% ── PAGE 1: BOOK COVER PAGE ───────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[booknavy]
+    (current page.north west) rectangle ($(current page.north east) + (0, -3.4cm)$);
+  \fill[bookburgundy]
+    ($(current page.north west) + (0, -3.4cm)$) rectangle ($(current page.north east) + (0, -3.62cm)$);
+  \draw[color=bookborder, line width=1.1pt]
+    ($(current page.north west) + (0.55in, -4.15cm)$) rectangle
+    ($(current page.south east) + (-0.55in, 0.55in)$);
+  \draw[color=booknavy, line width=0.55pt]
+    ($(current page.north west) + (0.61in, -4.30cm)$) rectangle
+    ($(current page.south east) + (-0.61in, 0.61in)$);
+  \node[anchor=west, text=white, font=\sffamily\bfseries\large]
+    at ($(current page.north west) + (0.75in, -1.25cm)$)
+    {ECE MAKAUT ReORGANIZER SERIES};
+  \node[anchor=west, text=tintnavy, font=\sffamily\normalsize]
+    at ($(current page.north west) + (0.75in, -2.05cm)$)
+    {Reimagined Exam-Ready Solved Question Bank \;\textbullet\; Post-Pandemic Archive (2022--23 to 2025--26)};
+  \node[anchor=east, text=white, font=\sffamily\bfseries\small]
+    at ($(current page.north east) + (-0.75in, -1.25cm)$)
+    {VERSION 1.0 \;\textbullet\; 2027 EXAM EDITION};
+\end{tikzpicture}
+
+\vspace*{3.5cm}
+\begin{center}
+  \tcbox[on line, arc=3pt, colback=tintburgundy, colframe=bookburgundy, boxrule=0.8pt,
+         left=10pt, right=10pt, top=4pt, bottom=4pt,
+         fontupper=\sffamily\bfseries\large\color{bookburgundy}]{PAPER CODE: [CODE]}\\[16pt]
+  {\fontsize{28}{34}\selectfont\sffamily\bfseries\color{booknavy}
+    [Subject Line 1]\\[2pt]{}[Subject Line 2]}\\[14pt]
+  {\color{bookburgundy}\rule{0.62\linewidth}{1.6pt}}\\[14pt]
+  {\Large\sffamily\bfseries\color{bookteal}
+    Chapter-Wise \& Marks-Wise Solved Question Bank}\\[6pt]
+  {\normalsize\color{bookslate}
+    Group A (1 Mark) \;\textbullet\; Group B (5 Marks) \;\textbullet\; Group C (15 Marks) \;\textbullet\; 2027 Reserves}\\[24pt]
+  {\normalsize\sffamily\color{bookcharcoal}
+    \textbf{B.Tech ECE} \quad$|$\quad \textbf{Semester [ROMAN]} \quad$|$\quad \textbf{3L : 0T : 0P (3 Credits)} \quad$|$\quad \textbf{MAKAUT (WB)}}
+\end{center}
+
+\vspace{0.5cm}
+\begin{center}
+  \begin{tcolorbox}[
+    enhanced, unbreakable, width=0.88\linewidth,
+    colback=tintnavy, colframe=booknavy, boxrule=0.7pt, arc=4pt,
+    borderline west={3.5pt}{0pt}{bookteal},
+    left=12pt, right=12pt, top=9pt, bottom=9pt
+  ]
+    \sffamily\small\bfseries\color{booknavy}WHAT MAKES THIS REORGANIZER DIFFERENT:\\[4pt]
+    \normalfont\small\color{bookcharcoal}
+    \begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=0pt]
+      \item \textbf{Post-Pandemic Focus Only:} Complete 4-year coverage (\textbf{2022--23 to 2025--26}) with zero outdated pre-2019 clutter.
+      \item \textbf{Exam-Hall Answer Blueprint:} Every answer starts with a clear \textbf{ANSWER} banner and \textbf{1--2 line Opening}, followed by lead-in stems, \textbf{scannable bullets}, derivations, and \textbf{boxed final results}.
+      \item \textbf{Verified Two-Tier Diagrams:} High-resolution \textbf{[Exam-Drawable]} schematics and \textbf{[Visual Reference]} illustrations—never sloppy guesswork.
+      \item \textbf{Print-Alert Transparency:} Explicitly flags real MAKAUT paper typos and truncated grids so you never lose marks to misprints.
+    \end{itemize}
+  \end{tcolorbox}
+\end{center}
+
+\vfill
+\begin{center}
+  {\small\sffamily\color{bookslate}\textbf{AUTHORED \& CURATED BY}}\\[4pt]
+  {\Large\bfseries\color{booknavy} Biraj Sarkar}\\[4pt]
+  {\normalsize\sffamily\color{bookteal}\textbf{Department of Electronics \& Communication Engineering}}\\[2pt]
+  {\normalsize\color{bookcharcoal} Cooch Behar Government Engineering College (CGEC) \;\textbullet\; Batch 2023--27}\\[12pt]
+  {\footnotesize\sffamily\color{bookmuted}
+    Open-Source Academic Edition (CC BY-NC-SA 4.0) \;\textbullet\; Typeset in XeLaTeX (Libertinus Serif \& IBM Plex Sans)}
+\end{center}
+\vspace{0.35in}
+\clearpage
+
+% ── PAGE 2: EDITION NOTICE & HOW TO USE THIS BOOK ─────────────────────────────
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\section*{About This Edition \& How to Use This Question Bank}
+\addcontentsline{toc}{section}{About This Edition \& How to Use This Question Bank}
+{\small This volume (\textbf{Version 1.0 --- 2027 Exam Edition}) belongs to the \textbf{ECE MAKAUT ReOrganizer} series—a modern, open-source reimagining of university exam question banks. It presents verified post-pandemic MAKAUT papers (\textbf{2022--23 through 2025--26}) in a crisp, memorization-friendly format designed for fast recall and structured exam writing.}
+
+\begin{tcolorbox}[defbox, title={The 4-Part Answer Architecture Used in Every Question}, top=2pt, bottom=2pt, before skip=3pt, after skip=3pt]
+{\small\begin{enumerate}[leftmargin=1.6em, itemsep=0.5pt, topsep=0pt]
+  \item \textbf{Question Card \& Year/Marks Badge:} Quotes the exact MAKAUT question(s) verbatim with year tags and mark weightage.
+  \item \textbf{Answer Marker \& Opening (1--2 Lines):} An explicit \textbf{ANSWER} badge visually segregates the solution from the question prompt, starting with a concise \textbf{Opening} sentence to write first.
+  \item \textbf{Lead-In Stem, Bullets \& Two-Tier Visuals:} Question-dependent signposting lines introduce point-wise bullets, tables, stacked algebra ($\le 2$ equals/line), boxed answers, and figures tagged \textbf{[Exam-Drawable]} or \textbf{[Visual Reference]}.
+  \item \textbf{Memory Hook \& Examiner's Edge:} Mnemonics, common exam traps, and MAKAUT print-typo alerts.
+\end{enumerate}}
+\end{tcolorbox}
+
+\subsection*{MAKAUT 70-Mark Question Paper Structure ([CODE])}
+{\small Every Semester MAKAUT B.Tech paper offers \textbf{112 total marks} across three groups, out of which students attempt \textbf{70 marks in 3 hours}:}
+
+\par\vspace{2pt}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.10}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.16\tblavail}%
+\setlength{\wB}{0.30\tblavail}%
+\setlength{\wC}{0.22\tblavail}%
+\setlength{\wD}{0.32\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|C{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Group} &
+\multicolumn{1}{M{\wB}|}{Question Range \& Choice Rule} &
+\multicolumn{1}{M{\wC}|}{Scoring (Max / Offered)} &
+\multicolumn{1}{M{\wD}|}{Recommended Time Budget} \\
+\hline
+Group A & Q.1(I) to Q.1(XII): Attempt any \textbf{10 of 12} very short questions & $10 \times 1 = \mathbf{10\text{M}}$ (12M offered) & \textbf{15--20 minutes} (1--2 lines per answer) \\
+\hline
+Group B & Q.2 to Q.6: Attempt any \textbf{3 of 5} short answer questions & $3 \times 5 = \mathbf{15\text{M}}$ (25M offered) & \textbf{40 minutes} ($\approx 13\text{ min}$ per 5M question) \\
+\hline
+Group C & Q.7 to Q.11: Attempt any \textbf{3 of 5} long / multi-part questions & $3 \times 15 = \mathbf{45\text{M}}$ (75M offered) & \textbf{105 minutes} ($\approx 35\text{ min}$ per 15M question) \\
+\hline
+\end{tabular}
+\endgroup
+\par\vspace{2pt}\noindent
+{\footnotesize\textit{Remaining 15 minutes:} Reserve strictly for unit verification, rounding checks on numericals, and underlining key technical terms.}
+
+\begin{tcolorbox}[defbox, title={Independent Student Initiative \& Legal Disclaimer (CC BY-NC-SA 4.0)}, top=2pt, bottom=2pt, before skip=4pt, after skip=2pt]
+{\footnotesize\textbf{Non-Affiliation Notice:} This is an independent, student-authored open-source study resource and is \textbf{not} affiliated with, sponsored by, or an official publication of MAKAUT (WB), CGEC, or any commercial publisher. University paper codes and syllabus references are used solely to identify curriculum alignment; past-year questions are reproduced strictly for non-commercial educational commentary and exam preparation. \textbf{Free for students — commercial sale is strictly prohibited.}}
+\end{tcolorbox}
+\clearpage
+
+% ── PAGE 3: MAKAUT SYLLABUS & ROLLING WEIGHTAGE MATRIX (MAX 5 LATEST YEARS) ──
+% Note: Include up to the latest 5 available years (currently 4: 2022-23..2025-26; shift window as newer papers release).
+\section*{MAKAUT Syllabus \& PYQ Weightage Blueprint}
+\addcontentsline{toc}{section}{MAKAUT Syllabus \& PYQ Weightage Blueprint}
+
+\textbf{Course Outcomes (MAKAUT [CODE]):} [Insert 2-line course outcomes summary].
+
+\par\vspace{1pt}
+\begingroup
+\renewcommand{\arraystretch}{1.05}%
+\setlength{\tabcolsep}{4pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 16\tabcolsep - 9\arrayrulewidth\relax}%
+\setlength{\wA}{0.08\tblavail}%
+\setlength{\wB}{0.32\tblavail}%
+\setlength{\wC}{0.075\tblavail}%
+\setlength{\wD}{0.075\tblavail}%
+\setlength{\wE}{0.075\tblavail}%
+\setlength{\wF}{0.075\tblavail}%
+\newlength{\wG}\setlength{\wG}{0.095\tblavail}%
+\newlength{\wH}\setlength{\wH}{0.205\tblavail}%
+\noindent\begin{tabular}{|C{\wA}|L{\wB}|C{\wC}|C{\wD}|C{\wE}|C{\wF}|C{\wG}|C{\wH}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Mod.} &
+\multicolumn{1}{M{\wB}|}{MAKAUT Syllabus Module Title} &
+\multicolumn{1}{M{\wC}|}{22--23} &
+\multicolumn{1}{M{\wD}|}{23--24} &
+\multicolumn{1}{M{\wE}|}{24--25} &
+\multicolumn{1}{M{\wF}|}{25--26} &
+\multicolumn{1}{M{\wG}|}{4-Yr Avg} &
+\multicolumn{1}{M{\wH}|}{Rating (out of 5)} \\
+\hline
+\textbf{M1} & [Module 1 Title] & 0M & 0M & 0M & 0M & \textbf{0.0M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline
+% Add M2..MN rows similarly — every year column MUST sum cleanly to 112M offered marks
+\hline\hline
+\textbf{\color{booknavy}Total} & \textbf{\color{booknavy}Full Paper Offered Marks Audit} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112.0M} & {\scriptsize\sffamily\bfseries\color{bookteal}100\% Audited} \\
+\hline
+\end{tabular}
+\endgroup
+
+\par\vspace{4pt}\noindent
+{\scriptsize\color{bookcharcoal}\textbf{Transparent Star Formula (Audit-Verified):} Stars are derived mathematically from the Avg marks above: \stars{5} Critical ($\ge 22\text{M}$), \stars{4} High ($12\text{--}21.9\text{M}$), \stars{3} Medium ($6\text{--}11.9\text{M}$), \stars{2} Selective ($2\text{--}5.9\text{M}$), \stars{1} Rare ($< 2\text{M}$). Every module lists verbatim \textbf{Official MAKAUT Syllabus} topics alongside PYQ-tested adjacent topics, with unasked syllabus topics preserved in \textbf{Part D Reserves}.}
+
+\begin{tcolorbox}[examinertipbox, title={80/20 Exam Strategy for the 2027 Examination}, top=2.5pt, bottom=2.5pt, before skip=3pt, after skip=3pt]
+{\small\begin{itemize}[leftmargin=1.4em, itemsep=0pt, topsep=0pt]
+  \item \textbf{Core Modules:} [List top-priority modules and cumulative marks].
+  \item \textbf{Rebound / Rising Alerts:} [Highlight recent 2025--26 weightage shifts].
+\end{itemize}}
+\end{tcolorbox}
+
+\vspace{-6pt}
+\subsection*{Analyzed University Question Papers Inventory}
+\vspace{-4pt}
+{\footnotesize
+\begin{itemize}[leftmargin=1.4em, itemsep=0pt, topsep=0pt, parsep=0pt]
+  \item \textbf{2022--23:} \texttt{[PAPER-CODE]} (Full Marks: 70)
+  \item \textbf{2023--24:} \texttt{[PAPER-CODE]}
+  \item \textbf{2024--25:} \texttt{[PAPER-CODE]}
+  \item \textbf{2025--26:} \texttt{[PAPER-CODE]}
+\end{itemize}
+}
+\clearpage

@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+
+\graphicspath{{../assets/module8/}{../assets/common/}{assets/module8/}{assets/common/}}
+\SetupBookHeaders{PE-EC702B}{Digital Image and Video Processing}{Module 8: Video Seg. \& Recognition}
+
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC702B --- Module 8: Video Segmentation and Object Recognition | MAKAUT ReOrganizer}
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC702B}{Digital Image and Video Processing}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 8}{Video Segmentation \& Object Recognition}
+  {4-Year PYQ Weightage: 3.8 Marks/Paper Avg. (0M / 0M / 15M / 0M --- Group-C Recognition Staple)}
+  {SELECTIVE PRIORITY}{2}
+  {%
+    \textbf{Official MAKAUT Syllabus:} Temporal segmentation (shot boundary detection, hard/soft cuts), spatial motion-based segmentation, video object detection \& tracking \textit{(+ Image Recognition \& Classification in PYQ)}.\\[4pt]
+    \textbf{Guaranteed Exam Focus:} Image recognition vs.\ classification, recognition techniques (Minimum-Distance, Bayes, CNN), and Temporal Shot Boundary Detection (Hard vs.\ Soft cuts).
+  }
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5+5+5 = 15 Marks}{MAKAUT 2024--25 Q8}
+  {(a) What do you mean by image recognition?\\
+   (b) What is meant by classification of image?\\
+   (c) Describe any image recognition technique.}
+
+\SubPart{(a)}{Image Recognition}{5 Marks}
+\QuickIntro{\textbf{Image recognition} (object/pattern recognition) is the automated high-level process of detecting, identifying, and assigning semantic meaning or identity labels to specific objects, patterns, or scenes inside a digital image.}
+
+\par\noindent Its processing stages and practical role in vision systems are:
+\begin{itemize}
+  \item \textbf{Core Workflow (\FigRef[b]{Fig. 8.1}):} Preprocessing \& segmentation isolate a region $\to$ feature extraction converts raw pixels into a compact quantitative feature vector $\mathbf{x} = [x_1, x_2, \dots, x_n]^T$ (e.g., area, eccentricity, HOG, deep embeddings) $\to$ matching/inference assigns a meaningful label (e.g., ``tumor'', ``stop sign'', ``character A'').
+  \item \textbf{Role of Knowledge Base:} Recognition relies on stored domain prototypes, training datasets, or learned model parameters to match unseen test objects.
+  \item \textbf{Key Challenge:} Robust recognition must remain invariant to changes in illumination, scale, rotation, viewpoint, and partial occlusion.
+\end{itemize}
+
+\PackedFigure[0.95\linewidth]{fig_m8_shot_recognition.png}{Fig. 8.1}
+  {(a) Temporal shot boundary detection using dual thresholds for abrupt hard cuts vs.\ gradual soft cuts; (b) End-to-end Pattern Recognition \& Classification pipeline.\ExamDrawable}
+
+\SubPart{(b)}{Image Classification}{5 Marks}
+\QuickIntro{\textbf{Image classification} is the supervised pattern-recognition task of partitioning feature space into $W$ predefined discrete classes $\{\omega_1, \omega_2, \dots, \omega_W\}$ and assigning an entire image (or segmented region) to its single best-matching class.}
+
+\par\noindent Its mathematical formulation and key differences from recognition are:
+\begin{itemize}
+  \item \textbf{Decision Boundary Formulation:} Uses a set of discriminant functions $d_1(\mathbf{x}), d_2(\mathbf{x}), \dots, d_W(\mathbf{x})$; pattern $\mathbf{x}$ is assigned to class $\omega_i$ if $d_i(\mathbf{x}) > d_j(\mathbf{x})$ for all $j \neq i$.
+  \item \textbf{Recognition vs.\ Classification:} \textit{Classification} assigns a global category label (e.g., ``healthy'' vs.\ ``diseased''), whereas \textit{recognition} encompasses localization, identification, and scene interpretation (including object detection and instance labeling).
+  \item \textbf{Common Classifiers:} Minimum-Distance Classifier, Bayes Optimal Statistical Classifier, Support Vector Machines (SVM), and Deep Convolutional Neural Networks (CNNs).
+\end{itemize}
+
+\SubPart{(c)}{Minimum-Distance Image Recognition Technique (Plus Statistical \& Deep Alternatives)}{5 Marks}
+\QuickIntro{The \textbf{Minimum-Distance Classifier} represents each object class $\omega_j$ by its mean prototype feature vector $\mathbf{m}_j$ and assigns an unknown test object $\mathbf{x}$ to whichever class prototype lies closest in Euclidean distance.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Training (Prototype Computation):} For each known class $\omega_j$ ($j = 1 \dots W$) having training feature vectors $\{\mathbf{x}_1, \dots, \mathbf{x}_{N_j}\}$, compute the class mean vector:
+    \[
+      \mathbf{m}_j = \frac{1}{N_j}\sum_{\mathbf{x} \in \omega_j} \mathbf{x}
+    \]
+  \item \textbf{Distance Evaluation:} Given an unknown test object's feature vector $\mathbf{x}$, compute its Euclidean distance to every prototype $\mathbf{m}_j$:
+    \[
+      D_j(\mathbf{x}) = \|\mathbf{x} - \mathbf{m}_j\|_2 = \sqrt{(\mathbf{x} - \mathbf{m}_j)^T(\mathbf{x} - \mathbf{m}_j)}
+    \]
+  \item \textbf{Decision Rule:} Assign $\mathbf{x}$ to class $\omega_k$ if $D_k(\mathbf{x}) < D_j(\mathbf{x})$ for all $j \neq k$ (equivalently maximizing the linear discriminant $d_j(\mathbf{x}) = \mathbf{x}^T\mathbf{m}_j - \frac{1}{2}\mathbf{m}_j^T\mathbf{m}_j$).
+\end{enumerate}
+
+\ExaminerTip{%
+  \textbf{Bonus Alternatives for Full Marks:} Mention that when class covariances differ, the \textbf{Bayes Classifier} maximizes posterior probability $P(\omega_j|\mathbf{x})$, while modern \textbf{Deep CNNs} (ResNet, YOLO) learn hierarchical spatial features directly from raw pixels without manual feature engineering.
+}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — HIGH-YIELD SYLLABUS RESERVES
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{High-Yield Unasked Topics}
+
+\QuestionHeader{R.1}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Explain Temporal Shot Boundary Detection (Hard Cuts vs.\ Soft Cuts).}
+
+\QuickIntro{\textbf{Temporal video segmentation} partitions a continuous video stream into constituent camera shots by detecting abrupt transitions (\textbf{hard cuts}) and gradual transitions (\textbf{soft cuts}) between consecutive frames (\FigRef[a]{Fig. 8.1}).}
+
+\par\noindent The two primary transition categories and detection rules are:
+\begin{itemize}
+  \item \textbf{Hard Cut (Abrupt Transition):} Instantaneous switch from the last frame of shot $A$ to the first frame of shot $B$. Detected when frame-to-frame pixel or color-histogram difference exceeds a high threshold: $D(t) > T_H$.
+  \item \textbf{Soft Cut (Gradual Transition --- Fade, Dissolve, Wipe):} Spans multiple frames so single-step differences stay modest. Detected via \textbf{twin-comparison (dual-thresholding)}: consecutive frames exceeding lower threshold $T_L$ are accumulated until cumulative difference crosses $T_H$.
+\end{itemize}
+
+\QuestionHeader{R.2}{5 Marks Reserve}{MAKAUT Syllabus Core}
+  {Discuss Spatial Motion-Based Segmentation and Video Object Tracking.}
+
+\QuickIntro{Motion-based segmentation separates moving foreground objects from static backgrounds using pixel change cues, while object tracking links those detected regions consistently across frames.}
+
+\par\noindent Standard motion-segmentation and tracking approaches include:
+\begin{itemize}
+  \item \textbf{Background Subtraction (GMM):} Builds a statistical model of the static background $B(x,y)$ and labels pixels with $|I_t(x,y) - B(x,y)| > T$ as moving foreground.
+  \item \textbf{Optical Flow:} Computes dense per-pixel velocity vectors $(u,v)$ under brightness constancy ($I_x u + I_y v + I_t = 0$) and clusters regions sharing coherent motion.
+  \item \textbf{Tracking Algorithms:} \textit{Kalman Filter} (linear Gaussian state prediction), \textit{Mean-Shift / CamShift} (color histogram tracking), and \textit{SORT / DeepSORT} (detection + Hungarian data association).
+\end{itemize}
+
+% ── NIGHT-BEFORE-EXAM QUICK RECAP ─────────────────────────────────────────────
+\begin{tcolorbox}[recapbox, title={Night-Before-Exam Flash Sheet --- Module 8}]
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.30\tblavail}%
+\setlength{\wB}{0.70\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Concept} &
+\multicolumn{1}{M{\wB}|}{Must-Memorize Key Fact} \\
+\hline
+Recognition vs.\ Class. & Classification assigns predefined class labels via $d_j(\mathbf{x})$; Recognition detects + identifies objects \\
+\hline
+Minimum-Distance Rule & Assign $\mathbf{x}$ to $\omega_k$ minimizing $\|\mathbf{x} - \mathbf{m}_k\|_2$ ($\mathbf{m}_k$ = class mean prototype) \\
+\hline
+Hard Cut vs.\ Soft Cut & Hard cut: abrupt single-frame jump ($D > T_H$); Soft cut: gradual fade/dissolve (twin-threshold $T_L, T_H$) \\
+\hline
+Motion Segmentation & Background subtraction ($|I_t - B| > T$) and Optical Flow ($I_x u + I_y v + I_t = 0$) \\
+\hline
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

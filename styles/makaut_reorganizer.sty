@@ -1,0 +1,563 @@
+% ==============================================================================
+%  makaut_reorganizer.sty — Master Book & Module Style Package
+%  Project : ECE MAKAUT ReOrganizer (Reimagined Exam-Ready Question Bank)
+%  Engine  : XeLaTeX ONLY
+%  Fonts   : Libertinus Serif + IBM Plex Sans + IBM Plex Mono + Libertinus Math
+%  License : CC BY-NC-SA 4.0 | Biraj Sarkar (CGEC)
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{makaut_reorganizer}[2026/12/29 v1.4 MAKAUT ReOrganizer Book Style]
+
+% ── Core Layout & Typography ──────────────────────────────────────────────────
+\RequirePackage[a4paper, left=0.75in, right=0.75in, top=0.85in, bottom=0.82in, headheight=24pt, headsep=25pt, footskip=30pt]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{libertinus-otf}
+\setsansfont{IBM Plex Sans}[Scale=0.95]
+\setmonofont{IBM Plex Mono}[Scale=0.86]
+
+\RequirePackage{microtype}
+\RequirePackage{setspace}
+\setstretch{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+% ── Essential Packages (Do NOT load amssymb — conflicts with unicode-math) ────
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{amsmath}
+\allowdisplaybreaks
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{multirow}
+\RequirePackage{enumitem}
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{tocloft}
+\RequirePackage{needspace}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\RequirePackage{pifont}
+\RequirePackage{etoolbox}
+\RequirePackage{hyperref}
+
+% ── Book Color Palette (High-Contrast Print & Screen Friendly) ────────────────
+\definecolor{booknavy}{RGB}{20, 44, 84}         % Primary structural ink (Oxford Navy)
+\definecolor{bookburgundy}{RGB}{165, 28, 48}    % Marks, Question IDs, Traps (Scholarly Crimson)
+\definecolor{bookteal}{RGB}{13, 110, 122}       % Formulas, Quick Intro, Year tags
+\definecolor{bookochre}{RGB}{175, 105, 10}      % Examiner Tips, Memory Hooks, Stars
+\definecolor{bookcharcoal}{RGB}{32, 34, 42}     % Primary body text
+\definecolor{bookslate}{RGB}{82, 92, 108}       % Subtitles, metadata captions
+\definecolor{bookmuted}{RGB}{120, 128, 142}     % Watermarks, subtle captions
+\definecolor{bookborder}{RGB}{176, 188, 204}    % Card & figure borders
+\definecolor{tableborder}{RGB}{92, 106, 126}    % Darker crisp slate border for all tables
+
+% Light Editorial Tints
+\definecolor{tintnavy}{RGB}{240, 244, 251}
+\definecolor{tintteal}{RGB}{236, 247, 248}
+\definecolor{tintburgundy}{RGB}{253, 241, 243}
+\definecolor{tintochre}{RGB}{254, 247, 236}
+\definecolor{tintgray}{RGB}{246, 248, 251}
+
+\color{bookcharcoal}
+
+% ── Hyperref Defaults ─────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=booknavy,
+  urlcolor=bookteal,
+  citecolor=bookteal
+}
+
+% ── List Formatting (Fixed 3-Level Hierarchy) ─────────────────────────────────
+\setlist[itemize,1]{label=\textcolor{booknavy}{\textbullet}, leftmargin=1.65em, itemsep=2.5pt, topsep=2pt, parsep=0pt}
+\setlist[itemize,2]{label=\textcolor{bookteal}{$\circ$}, leftmargin=1.45em, itemsep=1.5pt, topsep=1pt}
+\setlist[itemize,3]{label=\textcolor{bookslate}{--}, leftmargin=1.35em, itemsep=1pt, topsep=1pt}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=2.5pt, topsep=2pt, parsep=0pt}
+
+% ── Rule-Based Typography Scale (Bottom-Up from Body = 11pt) ──────────────────
+% Body: 11pt | L3/SubPart: 12pt | L2/Part: 13.5pt | L1/Section: 15pt | Module: 18pt | Standalone Title: 20pt | Cover: 28pt
+\titleformat{\section}
+  {\fontsize{15}{19}\selectfont\sffamily\bfseries\color{booknavy}}{\thesection.}{0.55em}{}
+  [\vspace{3pt}{\color{booknavy}\titlerule[0.9pt]}]
+\titleformat{\subsection}
+  {\fontsize{13.5}{17}\selectfont\sffamily\bfseries\color{bookteal}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\fontsize{12}{15.5}\selectfont\sffamily\bfseries\color{bookcharcoal}}{\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% ── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\fontsize{16}{20}\selectfont\sffamily\bfseries\color{booknavy}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{3pt}\nointerlineskip{\color{booknavy}\hrule height 0.9pt}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\renewcommand{\cftsecfont}{\normalsize\sffamily\bfseries\color{bookcharcoal}}
+\renewcommand{\cftsecpagefont}{\normalsize\sffamily\bfseries\color{booknavy}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{5pt}
+\renewcommand{\cftsubsecfont}{\small\color{bookcharcoal}}
+\renewcommand{\cftsubsecpagefont}{\small\sffamily\color{bookslate}}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+% ── Strict Table System (Darker Thicker Borders, Header Tint, Zero Overfull) ───
+\renewcommand{\arraystretch}{1.42}
+\setlength{\tabcolsep}{7pt}
+\setlength{\arrayrulewidth}{0.75pt}
+\arrayrulecolor{tableborder}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{B}[1]{>{\raggedright\arraybackslash\bfseries}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash\sffamily\bfseries\color{booknavy}}m{#1}}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tallstrut}{\rule[-1.6ex]{0pt}{4.6ex}}
+
+% Adobe-proof colortbl z-order fix: redraw vertical & top rules strictly AFTER cell fills
+\makeatletter
+\newbox\reorg@tblbox
+\newif\ifreorg@hasrowcolor
+
+\def\CT@@do@color{%
+  \global\let\CT@do@color\relax
+  \global\reorg@hasrowcolortrue
+  \@tempdima\wd\z@
+  \advance\@tempdima\@tempdimb
+  \advance\@tempdima\@tempdimc
+  \kern-\@tempdimb
+  \leaders\vrule\hskip\@tempdima\@plus 1fill
+  {\CT@arc@\vrule\@width\arrayrulewidth}\kern-\arrayrulewidth
+  \kern-\@tempdimc
+  \hskip-\wd\z@\@plus -1fill
+  \kern-\@tempdimb\kern-\arrayrulewidth
+  {\CT@arc@\vrule\@width\arrayrulewidth}%
+  \kern\@tempdimb}
+
+\def\@tabular{%
+  \leavevmode
+  \global\reorg@hasrowcolorfalse
+  \UseTaggingSocket{tbl/hmode/begin}%
+  \setbox\reorg@tblbox\hbox\bgroup
+    \UseMathForPositioningText $%
+    \col@sep\tabcolsep
+    \let\d@llarbegin\begingroup
+    \let\d@llarend\endgroup
+   \@kernel@tabular@init
+  \@tabarray}
+
+\def\endtabular{\endarray\m@th $\egroup
+  \UseTaggingSocket{tbl/hmode/end}%
+  \dimen@\wd\reorg@tblbox
+  \dimen@ii\ht\reorg@tblbox
+  \box\reorg@tblbox
+  \ifreorg@hasrowcolor
+    \kern-\dimen@
+    \raise\dimen@ii\hbox to 0pt{%
+      \vbox to 0pt{\ifx\CT@arc@\relax\color{tableborder}\else\CT@arc@\fi
+        \hrule width \dimen@ height \arrayrulewidth \vss}\hss}%
+    \kern\dimen@
+  \fi}
+\expandafter\let\csname endtabular*\endcsname=\endtabular
+\makeatother
+
+\newlength{\tblavail}
+\newlength{\wA}
+\newlength{\wB}
+\newlength{\wC}
+\newlength{\wD}
+\newlength{\wE}
+\newlength{\wF}
+
+% ── Running Header & Footer (Clean Separation Rules on Both Top & Bottom) ──────
+\newcommand{\SetupBookHeaders}[3]{%
+  % #1 = Code (e.g. PE-EC702B), #2 = Subject Title, #3 = Right Header Label
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\bfseries\color{booknavy}#1\;\textcolor{bookmuted}{|}\;\textnormal{\color{bookcharcoal}#2}}
+  \fancyhead[R]{\small\sffamily\bfseries\color{bookburgundy}#3}
+  \fancyfoot[L]{\footnotesize\sffamily\color{bookmuted}B.Tech ECE \;\textbullet\; MAKAUT (WB)}
+  \fancyfoot[C]{\small\sffamily\bfseries\color{booknavy}\thepage}
+  \fancyfoot[R]{\footnotesize\sffamily\color{bookmuted}\textit{MAKAUT ReOrganizer}\;\textbullet\;Biraj Sarkar}
+  \renewcommand{\headrulewidth}{0.55pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{tableborder}\leaders\hrule height \headrulewidth\hfill}}
+  \renewcommand{\footrulewidth}{0.55pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{tableborder}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+% ── Priority Star Rating (Out of 5 Stars) ─────────────────────────────────────
+\newcommand{\stars}[1]{%
+  \ifcase#1
+  \or {\color{bookochre}\ding{72}}{\color{bookborder}\ding{73}\ding{73}\ding{73}\ding{73}}%
+  \or {\color{bookochre}\ding{72}\ding{72}}{\color{bookborder}\ding{73}\ding{73}\ding{73}}%
+  \or {\color{bookochre}\ding{72}\ding{72}\ding{72}}{\color{bookborder}\ding{73}\ding{73}}%
+  \or {\color{bookochre}\ding{72}\ding{72}\ding{72}\ding{72}}{\color{bookborder}\ding{73}}%
+  \or {\color{bookochre}\ding{72}\ding{72}\ding{72}\ding{72}\ding{72}}%
+  \fi}
+
+% ── Core tcolorbox Environments ───────────────────────────────────────────────
+\tcbset{
+  reorgbase/.style={
+    enhanced,
+    breakable,
+    coltext=bookcharcoal,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    arc=3pt,
+    before skip=7pt, after skip=7pt
+  },
+  defbox/.style={
+    reorgbase,
+    colback=tintnavy, colframe=booknavy,
+    boxrule=0.7pt, borderline west={3.2pt}{0pt}{booknavy},
+    colbacktitle=booknavy, coltitle=white,
+    fonttitle=\small\sffamily\bfseries
+  },
+  formulabox/.style={
+    reorgbase,
+    colback=tintteal, colframe=bookteal,
+    boxrule=0.7pt, borderline west={3.2pt}{0pt}{bookteal},
+    colbacktitle=bookteal, coltitle=white,
+    fonttitle=\small\sffamily\bfseries
+  },
+  examinertipbox/.style={
+    reorgbase,
+    colback=tintochre, colframe=bookochre,
+    boxrule=0.7pt, borderline west={3.2pt}{0pt}{bookochre},
+    colbacktitle=tintochre, coltitle=bookochre,
+    fonttitle=\small\sffamily\bfseries
+  },
+  trapbox/.style={
+    reorgbase,
+    colback=tintburgundy, colframe=bookburgundy,
+    boxrule=0.7pt, borderline west={3.2pt}{0pt}{bookburgundy},
+    colbacktitle=bookburgundy, coltitle=white,
+    fonttitle=\small\sffamily\bfseries
+  },
+  figurecard/.style={
+    enhanced,
+    unbreakable,
+    colback=white, colframe=tableborder,
+    boxrule=0.7pt, arc=4pt,
+    left=8pt, right=8pt, top=7pt, bottom=7pt,
+    before skip=7pt, after skip=7pt
+  },
+  recapbox/.style={
+    reorgbase,
+    colback=tintgray, colframe=booknavy,
+    boxrule=0.9pt, arc=4pt,
+    colbacktitle=booknavy, coltitle=white,
+    fonttitle=\normalsize\sffamily\bfseries
+  }
+}
+
+% ── Question Bank Pedagogical Macros ──────────────────────────────────────────
+
+% Module / Chapter Opener Banner (with 5-Star Priority Rating)
+\newcommand{\ModuleOpener}[6]{%
+  % #1 = Module Number (e.g. Module 1)
+  % #2 = Module Title (e.g. Digital Image Fundamentals)
+  % #3 = Marks/Trend Badge (e.g. 4-Yr Avg: 28.3 Marks/Paper)
+  % #4 = Priority Badge (e.g. CRITICAL PRIORITY)
+  % #5 = Star Count 1..5 (e.g. 5)
+  % #6 = Checklist content
+  \phantomsection
+  \addcontentsline{toc}{section}{#1: #2}
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    colback=tintnavy, colframe=booknavy, boxrule=1.0pt, arc=4pt,
+    borderline north={3.5pt}{0pt}{booknavy},
+    left=12pt, right=12pt, top=10pt, bottom=10pt,
+    before skip=4pt, after skip=10pt
+  ]
+    {\sffamily\small\bfseries\color{bookburgundy}\MakeUppercase{#1} \hfill
+     \stars{#5}\;\;%
+     \tcbox[on line, arc=2pt, colback=bookburgundy, colframe=bookburgundy,
+            boxsep=2pt, left=5pt, right=5pt, top=1.5pt, bottom=1.5pt,
+            fontupper=\scriptsize\sffamily\bfseries\color{white}]{#4}}\\[3pt]
+    {\fontsize{18}{22}\selectfont\sffamily\bfseries\color{booknavy}#2}\\[5pt]
+    {\small\sffamily\color{bookteal}\textbf{#3}}\\[6pt]
+    {\color{tableborder}\rule{\linewidth}{0.65pt}}\\[4pt]
+    {\small\color{bookcharcoal}#6}
+  \end{tcolorbox}
+}
+
+% Part Section Header (Part A, Part B, Part C, Part D)
+\newcommand{\PartHeader}[3]{%
+  % #1 = Tag (e.g. PART A)
+  % #2 = Title (e.g. Very Short Answer Questions)
+  % #3 = Subtitle (e.g. 1 Mark Each | MAKAUT Group-A Archive)
+  \Needspace{8.5cm}
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1 --- #2}
+  \vspace{6pt}
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    colback=booknavy, colframe=booknavy, arc=3pt,
+    left=10pt, right=10pt, top=6pt, bottom=6pt,
+    before skip=4pt, after skip=7pt
+  ]
+    \sffamily\bfseries\color{white}
+    \tcbox[on line, arc=2pt, colback=bookburgundy, colframe=bookburgundy,
+           boxsep=1.5pt, left=5pt, right=5pt, top=1.5pt, bottom=1.5pt,
+           fontupper=\footnotesize\sffamily\bfseries\color{white}]{#1}%
+    \hspace{0.6em}{\fontsize{13.5}{17}\selectfont #2}%
+    \hfill{\footnotesize\textnormal{\color{tintnavy}#3}}
+  \end{tcolorbox}
+  \nopagebreak
+}
+
+% Very Short Answer Item (1 Mark) with Color-Coded Year Pill & Marks Pill
+\newcommand{\VSAItem}[5]{%
+  % #1 = Q label (e.g. A1)
+  % #2 = Year tag(s) (e.g. 2022-23 Q1(II))
+  % #3 = Question text
+  % #4 = Direct answer
+  % #5 = 1-line concept anchor
+  \Needspace{2.6cm}
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    colback=white, colframe=tableborder, boxrule=0.65pt, arc=3pt,
+    borderline west={2.8pt}{0pt}{bookteal},
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=4.5pt, after skip=5.5pt
+  ]
+    {\sffamily\small
+      \tcbox[on line, arc=2pt, colback=booknavy, colframe=booknavy,
+             boxsep=1pt, left=4pt, right=4pt, top=1pt, bottom=1pt,
+             fontupper=\scriptsize\sffamily\bfseries\color{white}]{#1}%
+      \hspace{0.45em}%
+      \tcbox[on line, arc=2pt, colback=tintteal, colframe=bookteal, boxrule=0.45pt,
+             boxsep=1pt, left=4.5pt, right=4.5pt, top=0.8pt, bottom=0.8pt,
+             fontupper=\scriptsize\sffamily\bfseries\color{bookteal}]{#2}%
+      \hfill%
+      \tcbox[on line, arc=2pt, colback=bookburgundy, colframe=bookburgundy,
+             boxsep=1pt, left=4pt, right=4pt, top=1pt, bottom=1pt,
+             fontupper=\scriptsize\sffamily\bfseries\color{white}]{1M}%
+    }\\[4pt]
+    {\bfseries\color{bookcharcoal}#3}\\[3pt]
+    {\sffamily\bfseries\color{bookteal}Ans: }#4\\[2.5pt]
+    {\footnotesize\color{bookslate}\textit{\textbf{Concept Anchor:} #5}}
+  \end{tcolorbox}
+}
+
+% Short / Long Question Header Card (Color-Coded ID, Year Badge & Marks Pill)
+\newcommand{\QuestionHeader}[4]{%
+  % #1 = Q number (e.g. Q.1)
+  % #2 = Marks pill (e.g. 5 Marks)
+  % #3 = Year tag(s) (e.g. MAKAUT 2022-23 Q4)
+  % #4 = Exact Question Statement
+  \Needspace{7.0cm}
+  \phantomsection
+  \addcontentsline{toc}{subsubsection}{#1 (#3) --- #2}
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    colback=tintnavy, colframe=booknavy, boxrule=0.8pt, arc=3pt,
+    borderline west={3.5pt}{0pt}{bookburgundy},
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before skip=10pt, after skip=7pt
+  ]
+    {\sffamily\small
+      \tcbox[on line, arc=2pt, colback=bookburgundy, colframe=bookburgundy,
+             boxsep=1.5pt, left=5pt, right=5pt, top=1pt, bottom=1pt,
+             fontupper=\footnotesize\sffamily\bfseries\color{white}]{#1}%
+      \hspace{0.5em}%
+      \tcbox[on line, arc=2pt, colback=white, colframe=bookteal, boxrule=0.5pt,
+             boxsep=1pt, left=5pt, right=5pt, top=1pt, bottom=1pt,
+             fontupper=\footnotesize\sffamily\bfseries\color{bookteal}]{#3}%
+      \hfill%
+      \tcbox[on line, arc=2pt, colback=booknavy, colframe=booknavy,
+             boxsep=1.5pt, left=5pt, right=5pt, top=1pt, bottom=1pt,
+             fontupper=\footnotesize\sffamily\bfseries\color{white}]{#2}%
+    }\\[5pt]
+    {\bfseries\color{bookcharcoal}#4}
+  \end{tcolorbox}
+  \par\nopagebreak
+}
+
+% Visual OR Separator between Consolidated Question Variants (Rule-Based 1.4em Indent, No hrule)
+\newcommand{\QuestionOR}{%
+  \par\vspace{3pt}\noindent
+  \hspace*{1.4em}%
+  \tcbox[on line, arc=2pt, colback=bookburgundy, colframe=bookburgundy, boxrule=0pt,
+    boxsep=0.8pt, left=5pt, right=5pt, top=0.5pt, bottom=0.5pt,
+    fontupper=\scriptsize\sffamily\bfseries\color{white}]{OR}%
+  \par\vspace{2.5pt}\noindent
+}
+
+% Explicit Target Label Anchor (for Question / SubPart cross-references)
+\newcommand{\QLabel}[1]{%
+  \phantomsection\label{#1}%
+}
+
+% Sub-part heading for Group C multi-part questions (Level 3 = 12pt)
+% Trailing \par\nopagebreak ONLY (no \noindent!) avoids phantom empty-paragraph \parskip inflation above \AnswerDivider
+\newcommand{\SubPart}[4][]{%
+  % [#1] = optional \label id (e.g. q:m2_q9b)
+  % #2 = (a) / (b) / (c)
+  % #3 = Short topic title
+  % #4 = Marks
+  \Needspace{3.8cm}%
+  \if\relax\detokenize{#1}\relax\else\phantomsection\label{#1}\fi
+  \par\vspace{5pt}\noindent
+  {\fontsize{12}{15.5}\selectfont\sffamily\bfseries\color{booknavy}#2~#3\strut}%
+  \hfill{\footnotesize\sffamily\bfseries\color{bookburgundy}[#4]}%
+  \par\nopagebreak
+}
+
+% Answer Visual Segregation Banner (normalized ~5.5pt top / ~5.5pt bottom gap, unbreakable from next line)
+\newcommand{\AnswerDivider}{%
+  \par\nopagebreak\nointerlineskip\vskip-\parskip\vskip 3.0pt\noindent
+  \tcbox[on line, arc=2pt, colback=bookteal, colframe=bookteal,
+         boxsep=1pt, left=4.5pt, right=4.5pt, top=0.8pt, bottom=0.8pt,
+         fontupper=\scriptsize\sffamily\bfseries\color{white}]{ANSWER}%
+  \hspace{5pt}{\color{bookteal!55!bookborder}\leaders\vrule height 3.1pt depth -2.45pt\hfill}\kern0pt%
+  \par\nopagebreak\vskip-\parskip\vskip 4.5pt\nobreak
+}
+
+% 1-2 Line Quick Answer Opening Strip (under open ANSWER divider — normalized 4.5pt gap below rule, 5pt below box)
+\newcommand{\QuickIntro}[1]{%
+  \AnswerDivider
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=tintteal, colframe=tintteal, boxrule=0pt, arc=0pt,
+    borderline west={2.6pt}{0pt}{bookteal},
+    left=8pt, right=8pt, top=4.5pt, bottom=4.5pt,
+    before=\par\nopagebreak\noindent,
+    after=\par\vspace{2pt}
+  ]
+    {\small\sffamily\bfseries\color{bookteal}Opening: }%
+    {\color{bookcharcoal}#1}
+  \end{tcolorbox}
+}
+
+% Two-Tier Diagram Classification Pills (Always Centered on Dedicated New Line)
+\newcommand{\ExamDrawable}{%
+  \par\vspace{4pt}\noindent
+  \makebox[\linewidth]{\tcbox[on line, arc=2.5pt, colback=tintteal, colframe=bookteal, boxrule=0.55pt,
+           boxsep=1.2pt, left=6pt, right=6pt, top=1pt, bottom=1pt,
+           fontupper=\scriptsize\sffamily\bfseries\color{bookteal}]{EXAM-DRAWABLE (Draw in Exam)}}%
+}
+\newcommand{\VisualRef}{%
+  \par\vspace{4pt}\noindent
+  \makebox[\linewidth]{\tcbox[on line, arc=2.5pt, colback=tintnavy, colframe=booknavy, boxrule=0.55pt,
+           boxsep=1.2pt, left=6pt, right=6pt, top=1pt, bottom=1pt,
+           fontupper=\scriptsize\sffamily\bfseries\color{booknavy}]{VISUAL REFERENCE ONLY (For Understanding)}}%
+}
+
+% Examiner's Tip / Memory Hook Callout
+\newcommand{\ExaminerTip}[2][Memory Hook \& Examiner's Edge]{%
+  \begin{tcolorbox}[examinertipbox, title={#1}]
+    {\small #2}
+  \end{tcolorbox}
+}
+
+% MAKAUT Print / Typo Notice Callout
+\newcommand{\PrintNote}[1]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=tintburgundy, colframe=bookburgundy, boxrule=0.6pt, arc=3pt,
+    left=8pt, right=8pt, top=4.5pt, bottom=4.5pt,
+    before skip=4pt, after skip=5.5pt
+  ]
+    {\small\sffamily\bfseries\color{bookburgundy}MAKAUT Paper Verification Note: }%
+    {\small\color{bookcharcoal}#1}
+  \end{tcolorbox}
+}
+
+% Boxed Final Numerical Answer
+\newcommand{\FinalAnswer}[1]{%
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    colback=tintburgundy, colframe=bookburgundy, boxrule=0.85pt, arc=3pt,
+    left=9pt, right=9pt, top=5.5pt, bottom=5.5pt,
+    before skip=5.5pt, after skip=6.5pt
+  ]
+    {\sffamily\bfseries\color{bookburgundy}Final Answer: }%
+    {\bfseries\color{bookcharcoal}#1}
+  \end{tcolorbox}
+}
+
+% Figure Anchor (auto-invoked by \PackedFigure, or manually inside custom figurecard blocks)
+\newcommand{\FigAnchor}[1]{%
+  \phantomsection\label{fig:#1}%
+}
+
+% Dynamic Clickable Figure Cross-Reference with Auto Page Number (e.g. \FigRef[a]{Fig. 2.6} -> Fig. 2.6a (p. 35))
+\newcommand{\FigRef}[2][]{%
+  \ifcsdef{r@fig:#2}{\hyperref[fig:#2]{#2#1~(p.~\pageref*{fig:#2})}}{#2#1~(Book Edition)}%
+}
+
+% Packed High-Res Figure Wrapper (auto-emits dynamic \FigAnchor{#3})
+\newcommand{\PackedFigure}[4][0.92\linewidth]{%
+  % #1 = width (optional, default 0.92\linewidth)
+  % #2 = relative image path
+  % #3 = Figure label e.g. Fig. 1.1
+  % #4 = Caption text
+  \begin{tcolorbox}[figurecard]
+    \FigAnchor{#3}%
+    \centering
+    \includegraphics[width=#1, keepaspectratio]{#2}\par\vspace{4pt}
+    {\footnotesize\sffamily\color{booknavy}\textbf{#3:}\;\color{bookcharcoal}#4}
+  \end{tcolorbox}
+}
+
+% Standalone Module Header Banner (Rule-Based Typography & Vertical Rhythm)
+\newcommand{\StandaloneModuleHeader}[4]{%
+  % #1 = Paper Code (e.g. PE-EC702B)
+  % #2 = Subject Title
+  % #3 = Semester (e.g. Semester VII)
+  % #4 = Edition (e.g. 2027 Exam Edition)
+  \begin{center}
+    \tcbox[on line, arc=2.5pt, colback=bookburgundy, colframe=bookburgundy,
+           boxsep=1.5pt, left=6pt, right=6pt, top=1.5pt, bottom=1.5pt,
+           fontupper=\small\sffamily\bfseries\color{white}]{ECE MAKAUT ReORGANIZER}%
+    \hspace{0.55em}%
+    {\small\sffamily\bfseries\color{bookslate}SOLVED QUESTION BANK (2022--23 TO 2025--26)}%
+    \par\vspace{10pt}
+    {\fontsize{20}{25}\selectfont\sffamily\bfseries\color{booknavy}#1\;\textcolor{bookburgundy}{\textbar}\;#2}%
+    \par\vspace{8pt}
+    {\normalsize\sffamily\bfseries\color{bookteal}#3 \quad\textbar\quad B.Tech ECE \quad\textbar\quad #4}%
+    \par\vspace{5pt}
+    {\small\color{bookslate}Curated by \textbf{Biraj Sarkar} (CGEC) \;\textbullet\; Version 1.0 \;\textbullet\; CC BY-NC-SA 4.0}%
+  \end{center}
+  \par\vspace{6pt}
+  {\color{bookburgundy}\rule{\linewidth}{1.3pt}}
+  \par\vspace{6pt}
+}
+
+% Inline Dynamic Clickable Question/Sub-Part Reference (e.g. \QRef{q:m2_q9b}{Q.9(b)} -> Q.9(b) (p. 34))
+% Safely falls back to (Book Edition) when target resides in another module during standalone builds
+\newcommand{\QRef}[2]{%
+  \ifcsdef{r@#1}{\hyperref[#1]{#2~(p.~\pageref*{#1})}}{#2~(Book Edition)}%
+}
+
+% Clickable Question Cross-Reference Pill (Case 3 Sub-Part Overlaps)
+\newcommand{\QuestionRef}[2]{%
+  % #1 = TeX label e.g. q:m3_complements
+  % #2 = Display label e.g. Q.2
+  \ifcsdef{r@#1}{%
+    \hyperref[#1]{\tcbox[on line, arc=2pt, colback=tintnavy, colframe=booknavy, boxrule=0.45pt,
+      boxsep=1pt, left=4.5pt, right=4.5pt, top=0.8pt, bottom=0.8pt,
+      fontupper=\footnotesize\sffamily\bfseries\color{booknavy}]{Full Answer Covered in #2 (p.~\pageref*{#1})}}%
+  }{%
+    \tcbox[on line, arc=2pt, colback=tintnavy, colframe=booknavy, boxrule=0.45pt,
+      boxsep=1pt, left=4.5pt, right=4.5pt, top=0.8pt, bottom=0.8pt,
+      fontupper=\footnotesize\sffamily\bfseries\color{booknavy}]{Full Answer Covered in #2 (Book Edition)}%
+  }%
+}
+
+% Inline Code Badge
+\definecolor{inlinecodebg}{RGB}{228, 232, 240}
+\newcommand{\code}[1]{\colorbox{inlinecodebg}{\texttt{\textbf{\detokenize{#1}}}}}
+
+\endinput
