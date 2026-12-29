@@ -1,0 +1,274 @@
+% ==============================================================================
+%  PE-EC701B_M06_Modulation_and_Multiple_Access.tex
+%  Module 6: Modulation (FM) & Multiple Access (FDMA, TDMA, CDMA)
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\03. PE-EC701B - Satellite Communication\modules\PE-EC701B_M06_Modulation_and_Multiple_Access.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module6/}{../assets/common/}}
+\SetupBookHeaders{PE-EC701B}{Satellite Communication}{Module 6}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC701B Module 6: Modulation \& Multiple Access --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC701B}{Satellite Communication}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 6}{Modulation (FM) \& Multiple Access (FDMA, TDMA, CDMA)}
+  {4-Yr PYQ Weightage: 10.8 Marks/Paper Avg. (36M / 1M / 6M / 0M)}
+  {MEDIUM PRIORITY}{3}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} Analog and Digital Modulation in satellite link: FM and its applications in satellite communication, PSK/QPSK; Multiple Access Techniques: FDMA, TDMA, CDMA/SDMA, Frame efficiency \& SCPC.\\[4pt]
+  \textbf{2027 Rebound Alert:} Spiked to $36\text{M}$ in 2022--23, then dipped to $0\text{M}$ in 2025--26—prime rotation target! Master: (1) FM Tx/Rx \& deviation numerical, (2) FDMA vs.\ TDMA trade-offs, (3) TDMA frame efficiency $\eta_F$ ($95.62\%$), and (4) DS-CDMA.
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(VI)}
+  {Which Multiple access technique is suitable only for digital transmission ?}
+  {\textbf{TDMA (Time Division Multiple Access)} (and \textbf{CDMA} in modern digital spread-spectrum systems).}
+  {TDMA compresses buffered bits into short high-rate time bursts, impossible with continuous analog signals.}
+
+\VSAItem{A2}{2023--24 Q1(II) \QuestionOR 2024--25 Q1(III)}
+  {A method of multiple accessing where a given RF channel bandwidth is divided in to smaller frequency band is \rule{1.8cm}{0.4pt}. \QuestionOR In which Multiple access techniques each earth station is able to access only a small part of the transponder band width?}
+  {\textbf{FDMA (Frequency Division Multiple Access)}.}
+  {Allocates distinct, non-overlapping carrier slots separated by guard bands inside one $36\text{ MHz}$ transponder.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2022--23 Q6}
+  {What are the advantages and disadvantages of FDMA system?}
+
+\QuickIntro{\textbf{Frequency Division Multiple Access (FDMA)} partitions a satellite transponder's bandwidth into fixed frequency slots assigned permanently or on demand to Earth stations, offering hardware simplicity at the cost of \textbf{TWTA nonlinear intermodulation loss}.}
+
+\par\noindent Key operational advantages and major engineering drawbacks (\FigRef[b]{Fig. 6.1}):
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 4\tabcolsep - 3\arrayrulewidth\relax}%
+\setlength{\wA}{0.50\tblavail}%
+\setlength{\wB}{0.50\tblavail}%
+\noindent\begin{tabular}{|L{\wA}|L{\wB}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Advantages of FDMA} &
+\multicolumn{1}{M{\wB}|}{Disadvantages of FDMA} \\
+\hline
+\textbf{Simple Earth-Station Hardware:} No burst timing, precision network synchronization, or digital compression buffers required. &
+\textbf{TWTA Back-Off \& Power Loss:} Multiple simultaneous carriers drive TWTA nonlinearity, creating Intermodulation (IM) products and forcing $3\text{--}6\text{ dB}$ Output Back-Off! \\
+\hline
+\textbf{Supports Analog \& Digital:} Carries FM/FDM voice, SCPC, and PSK signals transparently side by side. &
+\textbf{Guard-Band Bandwidth Waste:} Dead buffer spectrum between adjacent carriers cuts spectral efficiency. \\
+\hline
+\textbf{Low Uplink Burst Rate:} Each station transmits continuously at modest RF power matched only to its own narrow slot. &
+\textbf{Rigid Traffic Reconfiguration:} Reallocating capacity among stations requires retuning RF/IF frequency oscillators \& crystal filters. \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2024--25 Q5}
+  {What is the purpose of pre-emphasis and de-emphasis in FM transmission?}
+
+\QuickIntro{In an FM receiver, demodulated thermal noise Power Spectral Density (PSD) rises quadratically with baseband frequency ($S_n(f) \propto f^2$), degrading top-end voice/video channels; \textbf{Pre-Emphasis} boosts high baseband frequencies at the transmitter while \textbf{De-Emphasis} restores flat amplitude while suppressing this $f^2$ noise.}
+
+\par\noindent Step-by-step noise shaping mechanism across the FM satellite link:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Parabolic FM Noise Problem:} While signal energy concentrates below $1\text{--}4\text{ kHz}$, FM discriminator output noise scales as $S_n(f) = \frac{N_0 f^2}{A_c^2 k_f^2}$, yielding poor SNR at upper modulating frequencies.
+  \item \textbf{Pre-Emphasis at Transmitter (High-Pass Network):} Placed \textit{before} the FM modulator, an RC filter ($H_{\text{pre}}(f) = 1 + j(f/f_1)$) amplifies high modulating frequencies above break frequency $f_1$, artificially boosting high-frequency SNR.
+  \item \textbf{De-Emphasis at Receiver (Complementary Low-Pass):} Placed \textit{after} the FM discriminator, the inverse network ($H_{\text{de}}(f) = \frac{1}{1 + j(f/f_1)}$) restores the desired message back to flat amplitude while heavily attenuating all $f > f_1$ parabolic noise---delivering a net \textbf{$8\text{--}12\text{ dB}$ SNR improvement}!
+\end{enumerate}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{10+5 = 15 Marks}{MAKAUT 2022--23 Q9}
+  {(a) Why Frequency Modulation was the preferred modulation technique in satellite communication. Draw and explain the block diagram of FM transmitter and FM receiver. Explain how FM modulator can be used for PM modulator and vice-versa.\\
+   (b) A 5 MHz carrier is frequency modulated by a sinusoidal signal $v_m(t)= 15 \sin(2\pi\cdot 1000t)$. The modulator has frequency deviation sensitivity of 10 KHz/volt. Find the instantaneous frequency of the FM carrier at $t=T/4$, where $T$ is the period of the modulating signal.}
+
+\SubPart{(a)}{Why FM Over AM, Block Diagrams \& FM $\leftrightarrow$ PM Conversion}{10 Marks}
+\QuickIntro{\textbf{Frequency Modulation (FM)} became the universal analog satellite workhorse because its \textbf{constant-envelope waveform} prevents nonlinear TWTA amplitude distortion while trading excess transponder bandwidth ($36\text{ MHz}$) for huge post-detection \textbf{SNR processing gain}.}
+
+\begin{enumerate}[label=\textbf{1.}, leftmargin=1.6em]
+  \item \textbf{Why FM is Preferred Over AM in Satellite Links:}
+    \begin{itemize}
+      \item \textit{Constant Amplitude Envelope:} Allows satellite TWTAs to run cleanly at full saturation ($0\text{ dB}$ back-off) for maximum DC-to-RF power efficiency without AM-to-AM clipping.
+      \item \textit{Wideband SNR Gain ($\propto \beta^2$):} Satellite transponders are power-limited yet wideband ($36\text{ MHz}$); FM trades bandwidth for up to $15\text{--}25\text{ dB}$ demodulated output SNR boost.
+      \item \textit{Capture Effect \& Noise Immunity:} Amplitude limiters clip atmospheric/rain static amplitude spikes cleanly before discrimination.
+    \end{itemize}
+  \item \textbf{FM Transmitter \& Receiver Block Chains:}
+    \begin{itemize}
+      \item \textit{FM Transmitter:} Message $m(t) \to$ \textbf{Pre-Emphasis HPF} $\to$ \textbf{Voltage-Controlled Oscillator (VCO)} (varies instantaneous frequency linearly with $m(t)$) $\to$ Upconverter $\to$ Saturation HPA $\to$ Dish.
+      \item \textit{FM Receiver:} LNB $\to$ IF Bandpass Filter $\to$ \textbf{Hard Amplitude Limiter} (strips AM noise spikes) $\to$ \textbf{Frequency Discriminator} (converts $\Delta f(t) \to \Delta V$) $\to$ \textbf{De-Emphasis LPF} $\to$ Baseband $\hat{m}(t)$.
+    \end{itemize}
+  \item \textbf{FM $\leftrightarrow$ PM Modulator Equivalence (Calculus Link):}
+    Since instantaneous frequency $\omega_i(t) = \omega_c + k_f m(t)$ is the time derivative of instantaneous phase $\theta_i(t) = \omega_c t + k_p m(t)$:
+    \begin{itemize}
+      \item \textbf{FM using PM Modulator:} Integrate $m(t)$ first ($\int m(\tau)\,d\tau$) $\to$ feed into a Phase Modulator!
+      \item \textbf{PM using FM Modulator:} Differentiate $m(t)$ first ($\frac{dm}{dt}$) $\to$ feed into a Frequency Modulator!
+    \end{itemize}
+\end{enumerate}
+
+\SubPart{(b)}{Numerical: Instantaneous FM Carrier Frequency at $t = T/4$}{5 Marks}
+\QuickIntro{Evaluating modulating voltage $v_m(t) = 15\sin(2\pi \cdot 1000 t)$ at quarter-period $t = T/4$ yields peak positive voltage ($+15\text{ V}$), driving maximum positive carrier deviation $\Delta f = +150\text{ kHz}$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Identify Modulator Parameters:}
+    \begin{itemize}
+      \item Unmodulated carrier: $f_c = 5\text{ MHz} = 5000\text{ kHz}$
+      \item Deviation sensitivity: $k_f = 10\text{ kHz/V}$
+      \item Modulating frequency: $f_m = 1000\text{ Hz} = 1\text{ kHz} \implies T = \frac{1}{f_m} = 1\text{ ms}$
+    \end{itemize}
+  \item \textbf{Evaluate $v_m(t)$ at $t = T/4$:}
+    At $t = T/4$, argument $2\pi f_m t = 2\pi \left(\frac{1}{T}\right)\left(\frac{T}{4}\right) = \frac{\pi}{2}\text{ rad}$:
+    \begin{align*}
+      v_m\!\left(\frac{T}{4}\right) &= 15\sin\!\left(\frac{\pi}{2}\right) = \mathbf{15\text{ V}}
+    \end{align*}
+  \item \textbf{Compute Instantaneous Frequency $f_i(T/4)$:}
+    \begin{align*}
+      \Delta f &= k_f \cdot v_m\!\left(\frac{T}{4}\right) \\
+               &= (10\text{ kHz/V}) \times 15\text{ V} = \mathbf{150\text{ kHz}} \\
+      f_i\!\left(\frac{T}{4}\right) &= f_c + \Delta f \\
+                                    &= 5.00\text{ MHz} + 0.15\text{ MHz} = \mathbf{5.150\text{ MHz}}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Instantaneous FM frequency at $t = T/4$:\quad $f_i = \mathbf{5.150\text{ MHz}}$ ($5150\text{ kHz}$).}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5+4+6 = 15 Marks}{MAKAUT 2022--23 Q10}
+  {(a) Describe the principle of TDMA?\\
+   (b) Discuss about a frame structure in TDMA system.\\
+   (c) A TDMA network has ten users each transmitting a T! carrier PCM multiplexed data of 24 channels at 1.536Mb/s. The TDMA frame is 2 ms long and each data burst has a preamble of 128 bits including the guard time. a reference station transmits just the preamble. Find the compression ratio for the data for transmission in TDMA frame and the transmit data rate. What is the frame efficiency of the system?}
+
+\SubPart{(a)}{Principle of Time Division Multiple Access (TDMA)}{5 Marks}
+\QuickIntro{\textbf{TDMA} lets multiple Earth stations share the \textbf{entire transponder bandwidth ($36\text{ MHz}$)} sequentially in non-overlapping synchronized time slots, avoiding multi-carrier TWTA intermodulation completely (\FigRef[b]{Fig. 6.1}).}
+
+\par\noindent Key operating principles of TDMA:
+\begin{itemize}
+  \item \textbf{Time Compression Buffering:} Each station buffers continuous incoming baseband bits ($R_b$, e.g., $1.536\text{ Mb/s}$) across a full frame duration $T_f$, then transmits them in a single compressed high-speed RF burst ($R_T \gg R_b$) during its assigned microsecond time slot.
+  \item \textbf{Single-Carrier Saturation Advantage:} Only \textbf{one station transmits at any instant}, allowing the satellite TWTA to operate near full saturation ($0\text{--}1\text{ dB}$ back-off) with zero intermodulation distortion!
+  \item \textbf{Network Time Synchronization:} A Master Reference Station broadcasts periodic timing markers so every station compensates its individual GEO slant-range delay and hits the transponder without slot collisions.
+\end{itemize}
+
+\SubPart{(b)}{TDMA Frame Structure}{4 Marks}
+\QuickIntro{One cyclic \textbf{TDMA Frame ($T_f$, typically $2\text{ ms}$)} packs a \textbf{Reference Burst} from the timing master followed sequentially by $N$ traffic \textbf{Data Bursts}, all separated by zero-energy \textbf{Guard Times} (\FigRef[a]{Fig. 6.1}).}
+
+\par\noindent Standard structural elements inside a single TDMA frame (\FigRef[a]{Fig. 6.1}):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Reference Burst (RB1 / RB2):} Contains Carrier \& Bit-Timing Recovery (CBR), Unique Word (UW) frame-start marker, and Station Identification Code (SIC).
+  \item \textbf{Traffic Data Burst Preamble:} Short synchronization header (CBR + UW + housekeeping signaling) preceding every user's payload block so the receiver locks onto that burst cleanly.
+  \item \textbf{Traffic Information Payload:} Compressed user PCM/digital data bits carrying actual communication traffic.
+  \item \textbf{Guard Time ($T_g$):} Silent buffer gap between consecutive bursts preventing adjacent-burst overlap due to satellite range drift.
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m6_fm_tdma_cdma.png}{Fig. 6.1}
+  {(a) TDMA frame \& traffic burst timing structure (Reference Burst, Guard Times \& Preambles); (b) FDMA, TDMA \& CDMA multiple-access resource partitioning.\ExamDrawable}
+
+\SubPart{(c)}{Numerical: TDMA Compression Ratio, Transmit Rate \& Frame Efficiency}{6 Marks}
+\PrintNote{The 2022--23 paper contains an OCR/typesetting typo printing ``T! carrier'' instead of ``\textbf{T1 carrier}'' (24 PCM channels at $1.536\text{ Mb/s}$ payload rate).}
+
+\QuickIntro{First compute the payload bits buffered per user over $T_f = 2\text{ ms}$, sum all 10 traffic bursts plus the reference preamble for total frame bits ($32{,}128\text{ bits}$), divide by $T_f$ to get burst transmit rate ($16.064\text{ Mb/s}$), and compute frame efficiency $\eta_F = \mathbf{95.62\%}$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Information Bits per User per Frame ($B_u$):}
+    Each user inputs continuous T1 data at $R_b = 1.536\text{ Mb/s}$ over frame $T_f = 2\text{ ms} = 2 \times 10^{-3}\text{ s}$:
+    \begin{align*}
+      B_u &= R_b \times T_f \\
+          &= (1.536 \times 10^6) \times (2 \times 10^{-3}) = \mathbf{3072\text{ bits/user}}
+    \end{align*}
+  \item \textbf{Total Payload Bits \& Overhead Bits Across Entire Frame:}
+    \begin{itemize}
+      \item Total traffic payload ($10$ users): $B_{\text{info}} = 10 \times 3072 = \mathbf{30{,}720\text{ bits}}$
+      \item Traffic burst preambles ($10$ users $\times 128\text{ bits}$): $10 \times 128 = 1280\text{ bits}$
+      \item Reference station burst (preamble only): $1 \times 128 = 128\text{ bits}$
+      \item Total overhead bits ($B_{\text{oh}}$): $1280 + 128 = \mathbf{1408\text{ bits}}$
+    \end{itemize}
+    \[
+      B_{\text{total}} = B_{\text{info}} + B_{\text{oh}} = 30{,}720 + 1408 = \mathbf{32{,}128\text{ bits/frame}}
+    \]
+  \item \textbf{Transmit Burst Data Rate ($R_T$) \& Compression Ratio ($C_R$):}
+    \begin{align*}
+      R_T &= \frac{B_{\text{total}}}{T_f} \\
+          &= \frac{32{,}128\text{ bits}}{2 \times 10^{-3}\text{ s}} = \mathbf{16.064\text{ Mb/s}} \\
+      C_R &= \frac{R_T}{R_b} \\
+          &= \frac{16.064\text{ Mb/s}}{1.536\text{ Mb/s}} = \mathbf{10.46} \quad (10.458)
+    \end{align*}
+  \item \textbf{TDMA Frame Efficiency ($\eta_F$):}
+    \begin{align*}
+      \eta_F &= \frac{B_{\text{info}}}{B_{\text{total}}} \times 100\% \\
+             &= \frac{30{,}720}{32{,}128} \times 100\% = \mathbf{95.62\%}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Compression Ratio $= \mathbf{10.46}$;\quad Transmit Rate $R_T = \mathbf{16.064\text{ Mb/s}}$;\quad Frame Efficiency $\eta_F = \mathbf{95.62\%}$.}
+
+% ==============================================================================
+% PART D: HIGH-YIELD SYLLABUS RESERVES (0M ARCHIVE GAP)
+% ==============================================================================
+\PartHeader{PART D}{0M Syllabus Reserves}{Exact Unasked MAKAUT Syllabus Topics}
+
+% ── R.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{R.1}{0M Reserve (High-Probability Topic)}{MAKAUT Module 6 Syllabus Topic}
+  {Explain Direct-Sequence CDMA (DS-CDMA), Processing Gain, and compare FDMA, TDMA, and CDMA in satellite links.}
+
+\QuickIntro{\textbf{Code Division Multiple Access (CDMA)} allows all Earth stations to transmit simultaneously across the \textbf{entire frequency band and entire time frame} by tagging each user's bits with a unique high-rate orthogonal \textbf{Pseudorandom Noise (PN) spreading code} (\FigRef[b]{Fig. 6.1}).}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{DS-CDMA Working \& Processing Gain ($G_p$):}
+    Each user data stream of bit rate $R_b$ (bandwidth $B_{\text{info}}$) is XOR-multiplied by a wideband PN chip sequence at chip rate $R_c \gg R_b$, spreading the spectrum across full transponder bandwidth $W$. At the receiver, multiplying by the exact synchronized PN code collapses only the desired signal back to $R_b$ while leaving other users spread as low-level white noise, yielding \textbf{Processing Gain}:
+    \[
+      G_p = \frac{W}{R_b} = \frac{R_c}{R_b}, \qquad [G_p]_{\text{dB}} = 10\log_{10}\!\left(\frac{R_c}{R_b}\right)
+    \]
+  \item \textbf{Core Trade-Offs (FDMA vs.\ TDMA vs.\ CDMA):}
+\end{enumerate}
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.19\tblavail}%
+\setlength{\wB}{0.27\tblavail}%
+\setlength{\wC}{0.27\tblavail}%
+\setlength{\wD}{0.27\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Basis} &
+\multicolumn{1}{M{\wB}|}{FDMA} &
+\multicolumn{1}{M{\wC}|}{TDMA} &
+\multicolumn{1}{M{\wD}|}{CDMA (DS-SS)} \\
+\hline
+Resource Sharing & Frequency slots; continuous time & Full bandwidth; timed bursts & Simultaneous full band \& full time \\
+\hline
+Synchronization & None required & Strict frame \& burst sync needed & PN chip acquisition \& tracking \\
+\hline
+TWTA Non-linearity & Severe IM distortion ($3\text{--}6\text{ dB}$ OBO) & Zero IM (1 carrier/instant) & Needs power control (near-far effect) \\
+\hline
+Capacity Limit & Hard (fixed frequency slots) & Hard (fixed frame slots) & \textbf{Soft} (graceful noise degradation) \\
+\hline
+\end{tabular}
+\endgroup
+
+\ExaminerTip[Module 6 Mastered — Complete PE-EC701B Checkpoint]
+  {FM preferred for constant envelope \& $C/N$ threshold gain; TDMA $\eta_F = 95.62\%$; CDMA $G_p = W/R_b$. All 6 MAKAUT modules \& 336M archived PYQs verified!}
+
+\end{document}

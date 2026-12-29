@@ -1,0 +1,345 @@
+% ==============================================================================
+%  PE-EC701B_M01_Introduction_Bands_and_Orbits.tex
+%  Module 1: Introduction, Frequency Bands & Orbits (PE-EC701B)
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\03. PE-EC701B - Satellite Communication\modules\PE-EC701B_M01_Introduction_Bands_and_Orbits.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module1/}{../assets/common/}}
+\SetupBookHeaders{PE-EC701B}{Satellite Communication}{Module 1}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC701B Module 1: Introduction, Frequency Bands \& Orbits --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC701B}{Satellite Communication}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 1}{Introduction, Frequency Bands \& Orbits Overview}
+  {4-Yr PYQ Weightage: 18.8 Marks/Paper Avg. (11M / 10M / 13M / 41M)}
+  {HIGH PRIORITY}{4}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} Introduction to Satellite Communication---Principles and architecture of satellite Communication, Brief history of Satellite systems, advantages, disadvantages, applications and frequency bands used for satellite communication (alongside LEO/MEO/GEO/HEO orbit overview).\\[4pt]
+  \textbf{Guaranteed Exam Focus:} Orbits (LEO vs.\ MEO vs.\ GEO), C/Ku/Ka frequency bands, why $6/4\text{ GHz}$ is preferred, Active vs.\ Passive satellites, Three-GEO Global Coverage, and System Architecture ($41\text{M}$ in 2025--26!).
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(I)}
+  {Which satellites provide time and location information for vehicles and ships.}
+  {\textbf{Navigation Satellites / GNSS} (e.g., GPS, GLONASS, NavIC, Galileo).}
+  {GNSS constellations broadcast precision atomic-clock ephemeris signals for 3D trilateration.}
+
+\VSAItem{A2}{2023--24 Q1(I)}
+  {INTELSAT stands for \rule{2.8cm}{0.4pt}.}
+  {\textbf{International Telecommunications Satellite Organization} (founded in 1964).}
+  {Global intergovernmental consortium that pioneered international GEO commercial relaying.}
+
+\VSAItem{A3}{2023--24 Q1(IV)}
+  {Which type of satellite amplifies the transmitted signals before re-transmitting them to Earth?}
+  {\textbf{Active Satellite} (equipped with onboard LNA + frequency translator + TWTA/HPA transponder).}
+  {Unlike passive reflectors (e.g., Echo-1 balloon), active satellites amplify and shift frequency.}
+
+\VSAItem{A4}{2023--24 Q1(VII)}
+  {India's first domestic geostationary satellite 1NSAT-IA was launched on 10th April 1982 from \rule{2.8cm}{0.4pt}.}
+  {\textbf{Cape Canaveral Air Force Station, Florida (USA)} aboard a Delta 3910 rocket. \textit{(Note: Paper misprints ``1NSAT-IA'' for INSAT-1A.)}}
+  {Built by Ford Aerospace; operated jointly for telecom, TV broadcasting, and meteorology.}
+
+\VSAItem{A5}{2023--24 Q1(IX)}
+  {Which is the first commercial satellite?}
+  {\textbf{Intelsat I (``Early Bird'')}, launched on 6 April 1965 into geostationary orbit.}
+  {Provided 240 simultaneous voice circuits (or 1 TV channel) across the Atlantic.}
+
+\VSAItem{A6}{2023--24 Q1(XI)}
+  {What is the delay time for satellite transmission from earth transmitter to earth receiver?}
+  {\textbf{$\approx 240\text{--}270\text{ ms}$} (typically $\approx 0.25\text{ s}$ one-way propagation delay via GEO; $\approx 0.5\text{ s}$ round-trip).}
+  {From $2d / c \approx 2(36{,}000\text{--}40{,}000\text{ km}) / (3 \times 10^8\text{ m/s}) \approx 240\text{--}270\text{ ms}$.}
+
+\VSAItem{A7}{2024--25 Q1(IV)}
+  {Russia launched most of its satellite in which orbit?}
+  {\textbf{Molniya Orbit} (Highly Elliptical Orbit / HEO, inclination $i \approx 63.4^\circ$, period $T \approx 12\text{ hr}$).}
+  {Apogee hovers slowly over high northern Russian latitudes unseen cleanly by equatorial GEO.}
+
+\VSAItem{A8}{2024--25 Q1(V)}
+  {The earth coverage is maximum in which orbit of the satellites ?}
+  {\textbf{Geostationary Earth Orbit (GEO)}---each GEO satellite views $\approx 42.4\%$ of Earth's surface.}
+  {Three GEO satellites spaced $120^\circ$ apart provide near-global coverage (except extreme poles).}
+
+\VSAItem{A9}{2024--25 Q1(X)}
+  {What is the coverage of a GEO satellite in degree?}
+  {\textbf{Earth subtended beamwidth $\approx 17.34^\circ$} (orbital arc coverage span $\approx 162.6^\circ$ longitude / $120^\circ$ spacing).}
+  {Calculated via $2\theta_E = 2\arcsin(R_E / r_{\text{GEO}}) = 2\arcsin(6378 / 42164) \approx 17.34^\circ$ global beamwidth.}
+
+\VSAItem{A10}{2025--26 Q1(I)}
+  {What band does VSAT first operate?}
+  {\textbf{C-Band ($6/4\text{ GHz}$)} (early 1980s commercial VSAT deployments; later shifted to $\text{Ku-Band}$ $14/12\text{ GHz}$).}
+  {C-band offered reliable rain immunity before high-EIRP Ku-band spot beams reduced dish sizes to $1\text{ m}$.}
+
+\VSAItem{A11}{2025--26 Q1(III)}
+  {A telephone user while talking to a person via a satellite has to wait for reply for about \rule{1.8cm}{0.4pt} millisecond.}
+  {\textbf{$\approx 500\text{ ms}$ ($480\text{--}540\text{ ms}$ round-trip reply delay)} via GEO ($\approx 240\text{--}270\text{ ms}$ one-way latency).}
+  {Speaker's voice travels Up+Down ($\sim 250\text{ ms}$) and listener's reply travels Up+Down ($\sim 250\text{ ms}$) $\approx 500\text{ ms}$.}
+
+\VSAItem{A12}{2025--26 Q1(IV)}
+  {How are satellite communication services classified?}
+  {\textbf{FSS (Fixed Satellite Service)}, \textbf{BSS (Broadcast Satellite Service)}, and \textbf{MSS (Mobile Satellite Service)}.}
+  {Standard International Telecommunication Union (ITU) functional service categories.}
+
+\VSAItem{A13}{2025--26 Q1(VIII)}
+  {In communication satellites, the up-link normally operates at a higher frequency than the down-link because it \rule{2.2cm}{0.4pt}}
+  {\textbf{Compensates greater path/rain loss at higher frequency using high ground-station HPA power} (saving satellite DC power for downlink).}
+  {Higher $f_{\text{up}}$ incurs higher $\text{FSL} \propto f^2$, easily offset by kW-level Earth-station transmitters (\QRef{q:m1_updown}{Q.1}).}
+
+\VSAItem{A14}{2025--26 Q1(IX)}
+  {What is the first passive satellite transponder?}
+  {\textbf{Echo-1} (NASA's $30\text{ m}$ aluminized Mylar balloon launched 12 Aug 1960; Moon served earlier as natural passive reflector).}
+  {Simply bounced RF waves off a conducting spherical shell with zero onboard amplification.}
+
+\VSAItem{A15}{2025--26 Q1(X)}
+  {The earth area covered by a satellite radio beam \rule{2.2cm}{0.4pt}}
+  {\textbf{Satellite Footprint} (illuminated surface area bounded by the antenna's $-3\text{ dB}$ beamwidth contour).}
+  {Global, regional/hemispheric, and narrow high-gain spot-beam footprints dictate ground dish size.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2023--24 Q2}
+  {What do you mean by uplink and downlink frequency in satellite communication? Why are they different?}
+\QLabel{q:m1_updown}
+
+\QuickIntro{The \textbf{uplink frequency ($f_{\text{up}}$)} carries signals from Earth station to satellite (e.g., $6\text{ GHz}$ or $14\text{ GHz}$), while the \textbf{downlink frequency ($f_{\text{down}}$)} carries re-transmitted signals back to Earth (e.g., $4\text{ GHz}$ or $12\text{ GHz}$); they differ to stop feedback oscillation and optimize RF link power.}
+
+\par\noindent Why $f_{\text{up}} \neq f_{\text{down}}$ and why higher frequency is always assigned to the \textbf{uplink}:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Prevents Transmitter-to-Receiver Self-Interference:} If a satellite received and transmitted on the same frequency simultaneously, its high-power TWTA output ($\sim 50\text{--}150\text{ W}$) would saturate its own ultra-sensitive LNA input ($\sim 10^{-13}\text{ W}$), causing catastrophic feedback oscillation.
+  \item \textbf{Why $f_{\text{up}} > f_{\text{down}}$ (Higher Frequency on Ground Uplink):}
+    \begin{itemize}
+      \item Free-space path loss ($L_{fs} \propto f^2$) and rain fade are significantly \textbf{higher at higher frequencies} ($6\text{ GHz} > 4\text{ GHz}$).
+      \item Ground stations enjoy unlimited grid electricity, heavy high-power amplifiers (kW-class Klystron/TWT HPAs), and large parabolic dishes---easily compensating higher uplink attenuation.
+      \item Assigning the \textit{lower} frequency to the downlink maximizes scarce onboard solar power efficiency and minimizes rain fade at small customer dishes.
+    \end{itemize}
+  \item \textbf{Standard Commercial Pairs:} \textbf{C-band} ($6\text{ GHz}$ Up / $4\text{ GHz}$ Down; $\Delta f = 2.225\text{ GHz}$), \textbf{Ku-band} ($14/12\text{ GHz}$), and \textbf{Ka-band} ($30/20\text{ GHz}$).
+\end{enumerate}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks Each}{MAKAUT 2024--25 Q3, 2025--26 Q5}
+  {Discuss about the frequency bands used for satellite communication with application of each frequency bands. \QuestionOR Mention difference frequency bands used for satellite communication with some applications?}
+\PrintNote{The 2025--26 paper prints ``difference frequency bands'' for ``different frequency bands''.}
+
+\QuickIntro{Satellite communications primarily utilize microwave frequency allocations from \textbf{L-band ($1\text{ GHz}$) up to Ka-band ($40\text{ GHz}$)} defined by IEEE/ITU standards, balancing antenna size, bandwidth capacity, and rain attenuation (\FigRef[b]{Fig. 1.1}).}
+
+\par\noindent Major satellite frequency bands, paired frequencies, and primary applications:
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.14\tblavail}%
+\setlength{\wB}{0.21\tblavail}%
+\setlength{\wC}{0.33\tblavail}%
+\setlength{\wD}{0.32\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Band} &
+\multicolumn{1}{M{\wB}|}{Frequency Range (Up / Down)} &
+\multicolumn{1}{M{\wC}|}{Propagation Characteristics} &
+\multicolumn{1}{M{\wD}|}{Key Applications} \\
+\hline
+\textbf{L-Band} & $1\text{--}2\text{ GHz}$ \newline ($1.6 / 1.5\text{ GHz}$) & Almost zero rain fade; wide beams; severe ionosphere scintillation & GPS / GNSS navigation, Inmarsat maritime/aero Mobile Satellite Service (MSS) \\
+\hline
+\textbf{S-Band} & $2\text{--}4\text{ GHz}$ & Low rain attenuation; compact omnidirectional/patch terminals & Satellite radio (S-DARS), NASA/ISRO TTC\&M, weather radar, S-band MSS \\
+\hline
+\textbf{C-Band} & $4\text{--}8\text{ GHz}$ \newline ($6 / 4\text{ GHz}$) & Reliable in heavy tropical rain; requires large $2.4\text{--}4\text{ m}$ dishes; shares terrestrial microwave links & Global telecom trunking, cable-TV distribution, tropical monsoon DTH feeds \\
+\hline
+\textbf{X-Band} & $8\text{--}12\text{ GHz}$ \newline ($8 / 7\text{ GHz}$) & Low rain loss; minimal commercial congestion & Military defense links, secure Gov.\ broadband, radar imaging \\
+\hline
+\textbf{Ku-Band} & $12\text{--}18\text{ GHz}$ \newline ($14 / 12\text{ GHz}$) & High bandwidth; permits small $60\text{ cm}$ dishes; moderate rain fade above $10\text{ GHz}$ & DTH Satellite TV (Tata Play, DishTV), VSAT banking/ATM networks, SNG \\
+\hline
+\textbf{Ka-Band} & $26\text{--}40\text{ GHz}$ \newline ($30 / 20\text{ GHz}$) & Massive multi-GHz capacity \& tight spot beams; severe rain attenuation & High-Throughput Satellites (HTS), Starlink/broadband internet \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2024--25 Q6}
+  {What are the advantages and disadvantages of satellites in GEO?}
+
+\QuickIntro{A \textbf{Geostationary Earth Orbit (GEO)} satellite sits $35{,}786\text{ km}$ above the Equator moving in sync with Earth's rotation, appearing permanently stationary to fixed ground antennas (\FigRef[a]{Fig. 1.1}).}
+
+\par\noindent The major merits and engineering limitations of GEO systems are:
+\begin{itemize}
+  \item \textbf{Advantages of GEO Satellites:}
+    \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+      \item \textit{Zero Antenna Tracking Needed:} Ground dishes remain permanently bolted in fixed azimuth/elevation, slashing consumer DTH/VSAT terminal cost.
+      \item \textit{Continuous 24/7 Visibility \& Coverage:} Three satellites separated by $120^\circ$ provide seamless global coverage (each sees $\approx 42.4\%$ of Earth's surface).
+      \item \textit{Negligible Doppler Shift:} Zero relative radial velocity keeps carrier frequency locks ultra-simple.
+      \item \textit{No Frequent Handovers:} Long-duration calls and TV broadcasts stay on one beam without complex LEO inter-satellite handoffs.
+    \end{enumerate}
+  \item \textbf{Disadvantages of GEO Satellites:}
+    \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+      \item \textit{High Propagation Latency ($\sim 250\text{--}270\text{ ms}$ one-way):} Noticeable half-second round-trip echo in voice/video calls and sluggish TCP throughput.
+      \item \textit{Massive Free-Space Path Loss ($\approx 196\text{--}200\text{ dB}$ at C/Ku-band):} Requires high-power transponders and directional high-gain parabolic dishes.
+      \item \textit{Blind Polar Coverage Gap:} Ground elevation drops below $5^\circ$ above $\pm 75^\circ$ latitude (useless at North/South poles).
+      \item \textit{High Launch Cost \& Crowded Orbital Slots:} Demands heavy multi-stage GSLV/Falcon rockets and tight $2^\circ$ ITU orbital spacing.
+    \end{enumerate}
+\end{itemize}
+
+% ── Q.4 (2025-26 Group B Overlap Pointer) ────────────────────────────────────
+\QuestionHeader{Q.4}{5 Marks}{MAKAUT 2025--26 Q2, 2025--26 Q7(c)}
+  {Write a note on a comparative study between LEO, MEO \& GEO.}
+
+\QuickIntro{Satellite orbit altitude directly dictates propagation latency, Earth-station dish tracking complexity, fleet size, and coverage: \textbf{LEO} minimizes delay, \textbf{MEO} balances navigation constellations, and \textbf{GEO} provides fixed 24/7 regional footprints (\FigRef[a]{Fig. 1.1}).}
+
+\par\noindent \QuestionRef{q:m1_orbits_short}{Q.5(a)} \;|\; \textit{Full detailed breakdown and comparative matrix covering LEO, MEO, GEO, Polar \& Molniya orbits are presented directly below in \QRef{q:m1_orbits_short}{Q.5(a)}.}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{10+5 = 15 Marks}{MAKAUT 2022--23 Q7, 2025--26 Q2, 2025--26 Q7(c)}
+  {(a) Discuss about the different possible orbits of satellite. \QuestionOR Write a note on a comparative study between LEO, MEO \& GEO.\\
+   (b) A satellite is in an elliptical orbit with a perigee of 1000 Km and an apogee of 4000 Km. Using mean radius of 6378.14 Km, find the period of orbit in hours, minutes and seconds and also find out the eccentricity of the orbit.}
+
+\SubPart{(a)}{Different Possible Orbits of a Satellite}{10 Marks}
+\QuickIntro{Satellite orbits are classified primarily by altitude and eccentricity into \textbf{LEO}, \textbf{MEO}, \textbf{GEO}, \textbf{Polar/Sun-Synchronous}, and \textbf{Highly Elliptical (Molniya/HEO)} trajectories (\FigRef[a]{Fig. 1.1}).}
+
+\par\noindent Overview of key orbital parameters across all major classes (\FigRef{Fig. 1.1}):
+\begin{itemize}
+  \item \textbf{LEO (Low Earth Orbit):} $500\text{--}2{,}000\text{ km}$ altitude, period $90\text{--}120\text{ min}$, tiny $10\text{--}25\text{ ms}$ latency, requires large mega-constellations ($50\text{--}4{,}000+$ sats) for continuous coverage (Starlink, Iridium, ISS).
+  \item \textbf{MEO (Medium Earth Orbit):} $5{,}000\text{--}20{,}000\text{ km}$ altitude, period $5\text{--}12\text{ hr}$, $50\text{--}90\text{ ms}$ delay, ideal for global navigation (GPS at $20{,}200\text{ km}$, O3b broadband).
+  \item \textbf{GEO (Geostationary Earth Orbit):} Circular equatorial ($e=0, i=0^\circ$) at $35{,}786\text{ km}$ matching sidereal day ($23\text{h } 56\text{m } 4\text{s}$), continuous fixed footprint (\QRef{q:m1_orbits_short}{Q.3}).
+  \item \textbf{Polar / Sun-Synchronous Orbit (SSO):} Inclination $i \approx 90^\circ\text{--}98^\circ$ passing over both poles as Earth spins underneath---scans the entire globe (earth observation, spy/weather satellites).
+  \item \textbf{HEO / Molniya Orbit:} Steep ellipse ($e \approx 0.74, i = 63.4^\circ$, $12\text{ hr}$ period) lingering for $\sim 8\text{ hr}$ near a high-latitude apogee ($\sim 40{,}000\text{ km}$) over Russia/Canada.
+\end{itemize}
+
+\PackedFigure[0.95\linewidth]{fig_m1_orbits_and_bands.png}{Fig. 1.1}
+  {(a) Concentric satellite orbit regimes (LEO, MEO, GEO, Molniya HEO); (b) Satellite microwave frequency bands with standard uplink/downlink pairs.\ExamDrawable}
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{4pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 10\tabcolsep - 6\arrayrulewidth\relax}%
+\setlength{\wA}{0.15\tblavail}%
+\setlength{\wB}{0.21\tblavail}%
+\setlength{\wC}{0.18\tblavail}%
+\setlength{\wD}{0.17\tblavail}%
+\setlength{\wE}{0.285\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|C{\wB}|C{\wC}|C{\wD}|L{\wE}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Orbit} &
+\multicolumn{1}{M{\wB}|}{Altitude (km)} &
+\multicolumn{1}{M{\wC}|}{Period $T$} &
+\multicolumn{1}{M{\wD}|}{1-Way Delay} &
+\multicolumn{1}{M{\wE}|}{Primary Use \& Key Trait} \\
+\hline
+\textbf{LEO} & $500\text{--}2{,}000$ & $90\text{--}120\text{ min}$ & $10\text{--}25\text{ ms}$ & Broadband, IoT, Earth imaging; fast handoffs \\
+\hline
+\textbf{MEO} & $5{,}000\text{--}20{,}200$ & $5\text{--}12\text{ hr}$ & $50\text{--}90\text{ ms}$ & GPS/GLONASS/Galileo navigation, O3b \\
+\hline
+\textbf{GEO} & $35{,}786$ & $23\text{h } 56\text{m } 4\text{s}$ & $240\text{--}270\text{ ms}$ & DTH TV, trunk telecom; fixed ground dishes \\
+\hline
+\textbf{Molniya} & $500\text{--}40{,}000$ & $12\text{ hr}$ & $\sim 130\text{ ms}$ avg & Arctic/Russian broadband ($i = 63.4^\circ$) \\
+\hline
+\end{tabular}%
+\endgroup%
+\QLabel{q:m1_orbits_short}%
+
+\SubPart{(b)}{Numerical: Elliptical Orbit Period \& Eccentricity}{5 Marks}
+\QuickIntro{Orbit period depends strictly on the semi-major axis $a$ measured from \textbf{Earth's center}, requiring Earth radius $R_E = 6378.14\text{ km}$ to be added to perigee and apogee altitudes.}
+
+\par\noindent \QuestionRef{q:m2_q7b}{Module 2 Q.6} \;|\; \textit{Note: Part (b) of MAKAUT 2022--23 Q7 belongs to Module 2 (Orbital Mechanics) and is solved step-by-step in \QRef{q:m2_q7b}{Module 2 Q.6}.}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{8+4+3 = 15 Marks}{MAKAUT 2025--26 Q8}
+  {(a) What are the basic elements of satellite communication system? Explain with a suitable block diagram.\\
+   (b) What are the advantages of using 6/4 GHz band for satellite frequency?\\
+   (c) What are active and passive satellites?}
+
+\SubPart{(a)}{Basic Elements of a Satellite Communication System}{8 Marks}
+\QuickIntro{A satellite communication system comprises three tightly integrated segments---\textbf{Space Segment} (orbiting transponder spacecraft), \textbf{Ground / Earth Segment} (transmitting/receiving VSAT \& hub terminals), and \textbf{Control Segment} (TTC\&M tracking stations)---interconnected over RF uplink and downlink paths (\FigRef[a]{Fig. 3.1}).}
+
+\par\noindent Core functional blocks of the end-to-end satellite architecture (\FigRef[a]{Fig. 3.1}):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em, itemsep=1pt]
+  \item \textbf{Transmitting Earth Station (Uplink Ground Segment):} Terrestrial voice/video/IP traffic enters a Baseband Multiplexer $\to$ Modulator ($70/140\text{ MHz IF}$) $\to$ RF Upconverter ($6/14\text{ GHz}$) $\to$ High-Power Amplifier (Klystron/TWTA HPA) $\to$ High-gain Cassegrain Parabolic Dish radiating toward the satellite.
+  \item \textbf{Space Segment (Satellite Transponder \& Bus):} Receives weak uplink waves via RX antenna $\to$ Bandpass Filter $\to$ Low-Noise Amplifier (LNA) $\to$ Frequency Translator Mixer ($-2.225\text{ GHz}$) $\to$ Channel TWTA power amplifier $\to$ Downlink TX dish, powered and pointed by the Solar/Battery Power, AOCS, and Thermal subsystems.
+  \item \textbf{Receiving Earth Station (Downlink Ground Segment):} Captures downlink RF beam via parabolic dish $\to$ Low-Noise Block Downconverter (LNB) $\to$ Downconverter ($\text{IF}$) $\to$ Demodulator/FEC Decoder $\to$ Terrestrial distribution.
+  \item \textbf{TTC\&M Control Segment:} Continuously tracks orbital slant range, receives spacecraft health telemetry, and uplinks encrypted thruster/switch commands.
+\end{enumerate}
+
+\SubPart{(b)}{Advantages of Using the 6/4~GHz (C-Band) Frequency Pair}{4 Marks}
+\QuickIntro{The \textbf{6/4~GHz C-band} pair ($5.925\text{--}6.425\text{ GHz}$ uplink, $3.7\text{--}4.2\text{ GHz}$ downlink) remains the global reliability standard for tropical telecom and cable distribution due to minimal monsoon rain fade and low sky noise (\FigRef[b]{Fig. 1.1}).}
+
+\par\noindent Four primary engineering advantages of $6/4\text{ GHz}$ over higher/lower bands:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Negligible Rain Attenuation:} Signal wavelengths ($5\text{--}7.5\text{ cm}$) far exceed raindrop diameters, limiting heavy tropical rain fade to $< 0.5\text{ dB}$ (vs.\ $8\text{--}15\text{ dB}$ at Ku/Ka-band).
+  \item \textbf{Quiet Cosmic \& Atmospheric Noise Window ($1\text{--}10\text{ GHz}$):} Sits directly inside Earth's minimum sky-noise trough ($T_A \approx 15\text{--}40\text{ K}$), maximizing downlink $C/N$.
+  \item \textbf{Wide $500\text{ MHz}$ Bandwidth \& High Uplink Power Match:} Easily accommodates twelve $36\text{ MHz}$ transponders, while putting $6\text{ GHz}$ (higher path loss) on the uplink leverages abundant ground station HPA power.
+  \item \textbf{Negligible Ionospheric Scintillation:} Frequencies well above $3\text{ GHz}$ experience virtually zero Faraday rotation or plasma fading.
+\end{itemize}
+
+\SubPart{(c)}{Active vs.\ Passive Satellites}{3 Marks}
+\QuickIntro{A \textbf{Passive Satellite} acts purely as a metallic radio-wave mirror without electronics, whereas an \textbf{Active Satellite} carries an onboard receiver, frequency translator, and power amplifier transponder.}
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Basis} &
+\multicolumn{1}{M{\wB}|}{Passive Satellite} &
+\multicolumn{1}{M{\wC}|}{Active Satellite} \\
+\hline
+Onboard Payload & None (metallic sphere/reflector simply reflects incident RF wave) & LNA + Frequency Translator Mixer + TWTA/SSPA transponder \\
+\hline
+Power \& Loss & Zero DC power; suffers huge $1/d^4$ two-way inverse spreading loss & Powered by solar arrays + batteries; amplifies signal cleanly by $+100\text{ dB}$ \\
+\hline
+Examples & Echo-1 (1960), Moon (natural reflector) & Telstar-1, INTELSAT, INSAT, Starlink \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{5 Marks (Part of Split 2025--26 Q10)}{MAKAUT 2025--26 Q10(b)}
+  {Show that three suitable located geostationary satellite could efficiently provide global communication.}
+
+\QuickIntro{Three geostationary satellites spaced symmetrically \textbf{$120^\circ$ apart in longitude} cover Earth's entire surface except the extreme polar caps ($\ge \pm 81.3^\circ$ latitude) with generous \textbf{$21.3^\circ$ dual-satellite mutual overlap} (\FigRef[a]{Fig. 1.1}).}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em, itemsep=1pt]
+  \item \textbf{Single-GEO Central Earth Coverage Angle ($2\psi$):}
+    From $r_{\text{GEO}} = 42{,}164\text{ km}$ and $R_E = 6378\text{ km}$ at $0^\circ$ elevation:
+    \begin{align*}
+      \cos\psi &= \frac{6378}{42{,}164} = 0.15127 \quad (\psi = \arccos 0.15127 = \mathbf{81.30^\circ}) \\
+      2\psi &= 2 \times 81.30^\circ = \mathbf{162.6^\circ} \quad (\approx 152.6^\circ \text{ at } E_{\min} = 5^\circ)
+    \end{align*}
+  \item \textbf{Proof for Three-Satellite Spacing ($120^\circ$ Apart):}
+    Since $\frac{360^\circ}{3} = \mathbf{120^\circ}$ geometric span per satellite is far smaller than GEO's visible arc ($162.6^\circ > 120^\circ$; even $152.6^\circ > 120^\circ$ at $5^\circ$ elevation), three $120^\circ$-spaced satellites leave an overlapping handoff corridor of $162.6^\circ - 120^\circ = \mathbf{42.6^\circ}$ total ($21.3^\circ$ per overlap edge)!
+\end{enumerate}
+
+\FinalAnswer{Three GEO satellites spaced $120^\circ$ apart have $162.6^\circ$ span $> 120^\circ$, providing continuous non-polar global coverage up to $\pm 81.3^\circ$ latitude.}
+
+\ExaminerTip[Module 1 Mastered — Quick Checkpoint]
+  {M1 surged to \textbf{41M} in 2025--26! Master LEO/MEO/GEO table, C/Ku/Ka bands, $6/4\text{ GHz}$ reasons, Satellite Bus + Earth Station architecture, and the $162.6^\circ$ three-GEO proof. Next: \textbf{Module 2 (Orbital Mechanics)}!}
+
+\end{document}

@@ -1,0 +1,165 @@
+% ==============================================================================
+%  PE-EC701B_M04_Typical_Phenomena.tex
+%  Module 4: Orbital & Propagation Phenomena (Eclipse, Sun Outage & Doppler)
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\03. PE-EC701B - Satellite Communication\modules\PE-EC701B_M04_Typical_Phenomena.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module4/}{../assets/common/}}
+\SetupBookHeaders{PE-EC701B}{Satellite Communication}{Module 4}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC701B Module 4: Orbital \& Propagation Phenomena --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC701B}{Satellite Communication}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 4}{Typical Phenomena (Eclipse, Sun Outage \& Doppler Shift)}
+  {4-Yr PYQ Weightage: 2.5 Marks/Paper Avg. (2M / 1M / 6M / 1M)}
+  {SELECTIVE}{2}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} Typical phenomena in satellite communication: Solar eclipse on satellite, its effects, remedies for it; Sun transit outage phenomena, its effects and remedies; Doppler frequency shift phenomena and expression for Doppler shift.\\[4pt]
+  \textbf{Exam Strategy:} Compact, high-accuracy module anchored by Equinox Eclipse ($69.4\text{ min}$) geometry, Sun Transit Outage thermal noise burst, and a standalone Doppler Shift derivation reserve.
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(IV)}
+  {When the duration of satellite eclipses is maximum?}
+  {During the \textbf{Vernal Equinox (March 21)} and \textbf{Autumnal Equinox (September 23)} ($\approx 69.4\text{ min}$ max).}
+  {Earth's equatorial plane tilts $0^\circ$ relative to the Sun--Earth line at equinoxes, maximizing shadow chord length.}
+
+\VSAItem{A2}{2022--23 Q1(V)}
+  {What is the equivalent temperature of SUN?}
+  {Approximately \textbf{$6000\text{ K}$ to $10{,}000\text{ K}$} at microwave downlink frequencies ($\approx 6000\text{ K}$ optical photosphere).}
+  {When aligned behind a GEO satellite, this intense broadband thermal noise swamps Earth-station LNB receivers.}
+
+\VSAItem{A3}{2023--24 Q1(VIII)}
+  {When a communication satellite passes into Earth's shadow, its temperature drops to about \rule{1.8cm}{0.4pt} ${}^\circ\text{K}$.}
+  {Approximately \textbf{$70\text{ K}$ to $100\text{ K}$} ($\approx -173^\circ\text{C}$ to $-203^\circ\text{C}$).}
+  {Loss of solar heating causes rapid external structural cooling, requiring thermostatic battery heaters.}
+
+\VSAItem{A4}{2024--25 Q1(I)}
+  {When Sun Transit Outage occurs for the satellite?}
+  {Twice yearly around the \textbf{Equinoxes (late Feb--early March \& late Sept--early Oct)} when Earth--Satellite--Sun align colinearly.}
+  {The Sun enters the Earth station's narrow main beamwidth for $\sim 5\text{--}10\text{ min/day}$ across $5\text{--}6$ consecutive days.}
+
+\VSAItem{A5}{2025--26 Q1(VII)}
+  {The number of days when Earth's shadow falls on a geosynchronous satellite is \rule{1.8cm}{0.4pt}}
+  {\textbf{$\approx 90\text{ days/year}$} ($\approx 45\text{ days}$ around each Equinox: $\pm 22\text{ days}$ centered on March 21 \& Sept 23).}
+  {Eclipse duration rises from a few minutes at season edges to a $69.4\text{ min}$ peak on exact Equinox dates.}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{Split Group-C Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks (Part of Split 2024--25 Q9)}{MAKAUT 2024--25 Q9(b)}
+  {Calculate the maximum duration of Eclipse for a Geostationary Satellite during Equinox.}
+\QLabel{q:m4_eclipse}
+
+\QuickIntro{During the \textbf{Vernal and Autumnal Equinoxes}, Earth's equatorial plane aligns directly with the Sun--Earth line, casting a cylindrical umbra cone through which a GEO satellite travels for a maximum duration of \textbf{$69.4\text{ minutes}$ (approx.\ $70\text{ min}$)} (\FigRef[a]{Fig. 4.1}).}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Standard Geostationary Geometry Constants:}
+    \begin{itemize}
+      \item Equatorial Earth radius: $R_E = 6378\text{ km}$
+      \item Geostationary orbital radius: $r_{\text{GEO}} = 42{,}164\text{ km}$
+      \item One Sidereal Day (exact GEO period): $T_s = 23\text{ hr } 56\text{ min } 4.1\text{ s} = 1436.07\text{ min}$
+    \end{itemize}
+  \item \textbf{Eclipse Half-Angle ($\theta_E$) \& Total Shadow Arc ($2\theta_E$):}
+    Neglecting the slight $0.26^\circ$ penumbral divergence of the distant Sun, Earth subtends a half-angle $\theta_E$ from GEO (\FigRef[a]{Fig. 4.1}):
+    \begin{align*}
+      \sin\theta_E &= \frac{R_E}{r_{\text{GEO}}} \\
+                   &= \frac{6378}{42{,}164} = 0.15127 \\
+      \theta_E &= \arcsin(0.15127) = \mathbf{8.70^\circ} \\
+      \text{Total Shadow Arc } (2\theta_E) &= 2 \times 8.70^\circ = \mathbf{17.40^\circ}
+    \end{align*}
+  \item \textbf{Maximum Eclipse Duration ($T_{\max}$):}
+    Since the GEO satellite moves uniformly around $360^\circ$ in $1436.07\text{ min}$:
+    \begin{align*}
+      T_{\max} &= \frac{2\theta_E}{360^\circ} \times T_s \\
+               &= \frac{17.40^\circ}{360^\circ} \times 1436.07\text{ min} = \mathbf{69.41\text{ min}} \quad (\approx 1\text{ hr } 9.4\text{ min})
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Maximum Equinox GEO Eclipse Duration $T_{\max} = \mathbf{69.4\text{ minutes}}$ ($2\theta_E = 17.40^\circ$, occurring $\sim 45\text{ days}$ around March 21 \& Sept 23).}
+
+\par\noindent Key physical effects and protective remedies during Solar Eclipse \& Sun Outage (\FigRef[a]{Fig. 4.1}):
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.20\tblavail}%
+\setlength{\wB}{0.40\tblavail}%
+\setlength{\wC}{0.40\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Aspect} &
+\multicolumn{1}{M{\wB}|}{Solar Eclipse (Earth Shadow)} &
+\multicolumn{1}{M{\wC}|}{Sun Transit Outage (Solar Interference)} \\
+\hline
+Physical Geometry & Earth blocks sunlight from reaching the GEO satellite ($\approx 00:00$ local satellite midnight) & Sun aligns directly behind the GEO satellite inside the Earth station's narrow antenna beam ($\approx$ local noon) \\
+\hline
+Occurrence Window & $\pm 22\text{ days}$ centered on Equinoxes ($\approx 45\text{ days/season}$); peaks at $69.4\text{ min/day}$ & $\pm 3\text{ days}$ centered near Equinoxes; lasts $5\text{--}10\text{ min/day}$ per Earth station \\
+\hline
+Primary Impact & Solar array output drops to zero; rapid cooling ($\sim 70\text{--}100\text{ K}$) causes thermal stress on structures & Intense solar microwave radiation ($T_{\text{Sun}} \approx 6000\text{--}10{,}000\text{ K}$) swamps $C/N$, severing downlink traffic \\
+\hline
+Engineering Remedies & Secondary $\text{Ni--H}_2$/Li-Ion batteries + thermostatic heaters; place GEO slots West of users so eclipse hits after midnight & Reroute critical traffic temporarily via diversity backup satellite or terrestrial fiber link during predicted outage window \\
+\hline
+\end{tabular}
+\endgroup
+
+\PackedFigure[0.95\linewidth]{fig_m4_eclipse_sun_outage_doppler.png}{Fig. 4.1}
+  {(a) Equinox Solar Eclipse ($2\theta_E = 17.4^\circ \implies 69.4\text{ min}$) vs.\ Sun Transit Outage alignment; (b) Characteristic Doppler shift S-curve over a LEO satellite pass.\ExamDrawable}
+
+\par\noindent \textit{(Part (a) of MAKAUT 2024--25 Q9 on Orbital Effects is solved in Module 2 Q.9(a).)}
+
+% ==============================================================================
+% PART D: HIGH-YIELD SYLLABUS RESERVES (0M ARCHIVE GAP)
+% ==============================================================================
+\PartHeader{PART D}{0M Syllabus Reserves}{Exact Unasked MAKAUT Syllabus Topics}
+
+% ── R.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{R.1}{0M Reserve (High-Probability Topic)}{MAKAUT Module 4 Syllabus Topic}
+  {Explain the Doppler frequency shift phenomenon in satellite communication and derive the mathematical expression for Doppler shift.}
+\QLabel{q:m4_doppler}
+
+\QuickIntro{Relative radial motion ($v_r$) between an orbiting satellite and a fixed Earth station compresses approaching RF wavefronts (positive shift $+f_D$) and stretches receding wavefronts (negative shift $-f_D$), tracing a distinct \textbf{S-curve} (\FigRef[b]{Fig. 4.1}).}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{Mathematical Derivation of Doppler Shift ($f_D$):}
+    Let a satellite transmit an unmodulated carrier of rest frequency $f_c$ (wavelength $\lambda = c/f_c$) while moving at radial velocity $v_r = \frac{dR}{dt}$ along the slant-range vector $\vec{R}$ relative to the ground terminal ($v_r < 0$ when approaching, $v_r > 0$ when receding):
+    \begin{itemize}[itemsep=1pt]
+      \item Over $\Delta t$, slant range changes by $\Delta R = v_r \Delta t$, shifting received phase by $\Delta \phi = -\frac{2\pi}{\lambda}\,\Delta R$.
+      \item Differentiating phase with respect to time gives Doppler frequency shift ($f_{\text{rx}} = f_c + f_D$):
+    \end{itemize}
+    \[
+      f_D = \frac{1}{2\pi}\frac{d\phi}{dt} = -\frac{v_r}{c}\,f_c \qquad \left(v_r = \mp v_s\cos\alpha \implies f_{\text{rx}} = f_c\!\left(1 \pm \frac{v_r}{c}\right)\right)
+    \]
+  \item \textbf{Pass Behavior \& Orbit Contrast (LEO vs.\ GEO):}
+    \begin{itemize}
+      \item \textbf{LEO Passes ($h \approx 500\text{--}1200\text{ km}$, $v_s \approx 7.5\text{ km/s}$):} Large radial speed creates severe shift ($\pm 35\text{ kHz}$ at $1.5\text{ GHz}$ L-band; $\pm 250\text{ kHz}$ at $10\text{ GHz}$ X-band), crossing zero cleanly at \textbf{Closest Approach (TCA / Max Elevation)} (\FigRef[b]{Fig. 4.1}).
+      \item \textbf{GEO Links:} Ideal $v_r = 0$, leaving only negligible residual drift ($\sim \pm 10\text{--}50\text{ Hz}$) due to slight orbital eccentricity and diurnal inclination figure-eight oscillation.
+    \end{itemize}
+  \item \textbf{System Impact \& Remedies:} Causes carrier unlock in narrowband PSK/QPSK demodulators and bit-slip timing errors. Mitigated via \textbf{wide-capture Phase-Locked Loops (PLL)}, \textbf{Automatic Frequency Control (AFC)}, and \textbf{predictive Doppler pre-compensation} computed from Two-Line Element (TLE) ephemerides.
+\end{enumerate}
+
+\FinalAnswer{$f_D = -\dfrac{v_r}{c}\,f_c$ \quad (Positive $+f_D$ during approach, zero at TCA, negative $-f_D$ during recession).}
+
+\ExaminerTip[Module 4 Mastered — Quick Checkpoint]
+  {Eclipse Max $T_{\max} = 69.4\text{ min}$ at Equinoxes; Sun Transit $T_{\text{Sun}} \approx 6000\text{--}10{,}000\text{ K}$; Doppler $f_D = -(v_r/c)f_c$. Next: Link Budget \& Noise Analysis (\textbf{Module 5} --- 5$\star$ Critical)!}
+
+\end{document}

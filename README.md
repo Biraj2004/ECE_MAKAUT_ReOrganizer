@@ -54,6 +54,7 @@ This repository completes the fourth pillar of an integrated open-source prepara
 | Sem | Code | Subject | Modules | Book PDF | Status |
 |---|---|---|---|---|---|
 | 7th SEM | `HS-HU701` | [Principles of Management](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/) | `M01–M04` (4/4) | [HS-HU701 Book PDF](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/HS-HU701_Principles_of_Management_ReOrganizer.pdf) | ✅ Complete (`56p`, v1.0) |
+| 7th SEM | `PE-EC701B` | [Satellite Communication](7th%20SEM/03.%20PE-EC701B%20-%20Satellite%20Communication/) | `M01–M06` (6/6) | [PE-EC701B Book PDF](7th%20SEM/03.%20PE-EC701B%20-%20Satellite%20Communication/PE-EC701B_Satellite_Communication_ReOrganizer.pdf) | ✅ Complete (`63p`, v1.0) |
 | 7th SEM | `PE-EC702B` | [Digital Image and Video Processing](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/) | `M01–M08` (8/8) | [PE-EC702B Book PDF](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf) | ✅ Complete (`84p`, v1.0) |
 
 ---
@@ -64,6 +65,7 @@ This repository completes the fourth pillar of an integrated open-source prepara
 ECE_MAKAUT_ReOrganizer/
 ├── 7th SEM/
 │   ├── 01. HS-HU701 - Principles of Management/       # Book PDF (56p), 4 modules, 300-DPI assets
+│   ├── 03. PE-EC701B - Satellite Communication/       # Book PDF (63p), 6 modules, 300-DPI assets
 │   └── 06. PE-EC702B - Digital Image and Video Processing/  # Book PDF (84p), 8 modules, assets
 ├── styles/makaut_reorganizer.sty                      # Shared XeLaTeX book style package (v1.4)
 ├── templates/                                         # Starter skeletons for new subjects

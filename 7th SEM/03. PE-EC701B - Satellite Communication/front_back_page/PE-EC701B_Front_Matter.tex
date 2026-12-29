@@ -1,0 +1,202 @@
+% ==============================================================================
+%  PE-EC701B_Front_Matter.tex — Book Cover, Edition Notice & 3-Year Blueprint
+%  Included by PE-EC701B_Satellite_Communication_ReOrganizer.tex
+% ==============================================================================
+
+% ── PAGE 1: BOOK COVER PAGE ───────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Top Oxford Navy publisher band
+  \fill[booknavy]
+    (current page.north west) rectangle ($(current page.north east) + (0, -3.4cm)$);
+  % Burgundy accent stripe below top band
+  \fill[bookburgundy]
+    ($(current page.north west) + (0, -3.4cm)$) rectangle ($(current page.north east) + (0, -3.62cm)$);
+  % Crisp double frame on lower canvas
+  \draw[color=bookborder, line width=1.1pt]
+    ($(current page.north west) + (0.55in, -4.15cm)$) rectangle
+    ($(current page.south east) + (-0.55in, 0.55in)$);
+  \draw[color=booknavy, line width=0.55pt]
+    ($(current page.north west) + (0.61in, -4.30cm)$) rectangle
+    ($(current page.south east) + (-0.61in, 0.61in)$);
+  % Top band typography
+  \node[anchor=west, text=white, font=\sffamily\bfseries\large]
+    at ($(current page.north west) + (0.75in, -1.25cm)$)
+    {ECE MAKAUT ReORGANIZER SERIES};
+  \node[anchor=west, text=tintnavy, font=\sffamily\normalsize]
+    at ($(current page.north west) + (0.75in, -2.05cm)$)
+    {Reimagined Exam-Ready Solved Question Bank \;\textbullet\; Post-Pandemic Archive (2022--23 to 2025--26)};
+  \node[anchor=east, text=white, font=\sffamily\bfseries\small]
+    at ($(current page.north east) + (-0.75in, -1.25cm)$)
+    {VERSION 1.0 \;\textbullet\; 2027 EXAM EDITION};
+\end{tikzpicture}
+
+\vspace*{3.5cm}
+\begin{center}
+  \tcbox[on line, arc=3pt, colback=tintburgundy, colframe=bookburgundy, boxrule=0.8pt,
+         left=10pt, right=10pt, top=4pt, bottom=4pt,
+         fontupper=\sffamily\bfseries\large\color{bookburgundy}]{PAPER CODE: PE-EC701B}\\[16pt]
+  {\fontsize{28}{34}\selectfont\sffamily\bfseries\color{booknavy}
+    Satellite Communication}\\[14pt]
+  {\color{bookburgundy}\rule{0.62\linewidth}{1.6pt}}\\[14pt]
+  {\Large\sffamily\bfseries\color{bookteal}
+    Chapter-Wise \& Marks-Wise Solved Question Bank}\\[6pt]
+  {\normalsize\color{bookslate}
+    Group A (1 Mark) \;\textbullet\; Group B (5 Marks) \;\textbullet\; Group C (15 Marks) \;\textbullet\; 2027 Reserves}\\[24pt]
+  {\normalsize\sffamily\color{bookcharcoal}
+    \textbf{B.Tech ECE} \quad$|$\quad \textbf{Semester VII} \quad$|$\quad \textbf{3L : 0T : 0P (3 Credits)} \quad$|$\quad \textbf{MAKAUT (WB)}}
+\end{center}
+
+\vspace{0.5cm}
+\begin{center}
+  \begin{tcolorbox}[
+    enhanced, unbreakable, width=0.88\linewidth,
+    colback=tintnavy, colframe=booknavy, boxrule=0.7pt, arc=4pt,
+    borderline west={3.5pt}{0pt}{bookteal},
+    left=12pt, right=12pt, top=9pt, bottom=9pt
+  ]
+    \sffamily\small\bfseries\color{booknavy}WHAT MAKES THIS REORGANIZER DIFFERENT:\\[4pt]
+    \normalfont\small\color{bookcharcoal}
+    \begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=0pt]
+      \item \textbf{Post-Pandemic Verified Archive:} Complete coverage of all 4 available post-pandemic papers (\textbf{2022--23 to 2025--26}; latest available) plus 0M Syllabus Reserves.
+      \item \textbf{Exam-Hall Answer Blueprint:} Every solution opens with an unboxed \textbf{ANSWER} banner and \textbf{1--2 line Opening}, followed by lead-in stems, stacked orbital/link-budget math, and boxed answers.
+      \item \textbf{Exam-Drawable Schematics:} High-resolution \textbf{300-DPI} orbital plots, satellite bus/TTC\&M blocks, 6/4~GHz bent-pipe transponders, link chains, and TDMA bursts built to sketch cleanly in 2--3 minutes.
+      \item \textbf{Audited Blueprint Transparency:} Every module weightage and star rating maps 1-to-1 to exact \textbf{112M/yr} university papers, with verified typo alerts flagged explicitly.
+    \end{itemize}
+  \end{tcolorbox}
+\end{center}
+
+\vspace{0.45cm}
+\begin{center}
+  {\small\sffamily\color{bookslate}\textbf{AUTHORED \& CURATED BY}}\\[4pt]
+  {\Large\bfseries\color{booknavy} Biraj Sarkar}\\[4pt]
+  {\normalsize\sffamily\color{bookteal}\textbf{Department of Electronics \& Communication Engineering}}\\[2pt]
+  {\normalsize\color{bookcharcoal} Cooch Behar Government Engineering College (CGEC) \;\textbullet\; Batch 2023--27}\\[12pt]
+  {\footnotesize\sffamily\color{bookmuted}
+    Open-Source Academic Edition (CC BY-NC-SA 4.0) \;\textbullet\; Typeset in Pure XeLaTeX (Libertinus Serif \& IBM Plex Sans)}
+\end{center}
+\vspace{0.35in}
+\clearpage
+
+% ── PAGE 2: EDITION NOTICE & HOW TO USE THIS BOOK ─────────────────────────────
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\section*{About This Edition \& How to Use This Question Bank}
+\addcontentsline{toc}{section}{About This Edition \& How to Use This Question Bank}
+{\small This volume (\textbf{Version 1.0 --- 2027 Exam Edition}) continues the \textbf{ECE MAKAUT ReOrganizer} series—an open-source, publisher-grade solved question bank engineered for rapid recall and crisp exam-hall presentation. Following the rolling 5-year target window (at most latest 5 years; minimum = all verified available papers), it covers every verified \textbf{PE-EC701B} paper from \textbf{2022--23 through 2025--26} alongside high-yield 0M syllabus reserves.}
+
+\begin{tcolorbox}[defbox, title={The 4-Part Answer Architecture Used in Every Question}, top=2pt, bottom=2pt, before skip=3pt, after skip=3pt]
+{\small\begin{enumerate}[leftmargin=1.6em, itemsep=0.5pt, topsep=0pt]
+  \item \textbf{Question Card \& Year/Marks Badge:} Quotes the exact MAKAUT question(s) verbatim with year tags (e.g., \textit{2022--23 Q8(a)}) and exact mark weightage. Consolidated variants use clean \textbf{OR} line dividers.
+  \item \textbf{Answer Banner \& Opening (1--2 Lines):} An explicit \textbf{ANSWER} banner visually separates the solution from prompts/print notes, starting with a concise \textbf{Opening} statement written to open your exam script cleanly.
+  \item \textbf{Lead-In Stem, Bullets, Stacked Math \& Visuals:} Natural lead-in stems introduce bullet points, bordered comparison tables, stacked top-to-bottom derivations ($\le 2$ equals/line), boxed \textbf{Final Answers}, and centered \textbf{EXAM-DRAWABLE} schematics.
+  \item \textbf{Memory Hook \& Printed-Typo Alerts:} Constants ($\mu, R_E, k$), dB-to-linear traps, and explicit alerts where MAKAUT printed erroneous parameters (e.g., $M = 5.98 \times 10^{28}$ in 2023--24 Q10(a)).
+\end{enumerate}}
+\end{tcolorbox}
+
+\subsection*{MAKAUT 70-Mark Question Paper Structure (PE-EC701B)}
+{\small Every Odd-Semester MAKAUT B.Tech paper offers \textbf{112 total marks} across three groups, out of which students attempt \textbf{70 marks in 3 hours}:}
+
+\par\vspace{2pt}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.10}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.16\tblavail}%
+\setlength{\wB}{0.30\tblavail}%
+\setlength{\wC}{0.22\tblavail}%
+\setlength{\wD}{0.32\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|C{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Group} &
+\multicolumn{1}{M{\wB}|}{Question Range \& Choice Rule} &
+\multicolumn{1}{M{\wC}|}{Scoring (Max / Offered)} &
+\multicolumn{1}{M{\wD}|}{Recommended Time Budget} \\
+\hline
+Group A & Q.1(I) to Q.1(XII): Attempt any \textbf{10 of 12} very short questions & $10 \times 1 = \mathbf{10\text{M}}$ (12M offered) & \textbf{15--20 minutes} (constants \& crisp dB math) \\
+\hline
+Group B & Q.2 to Q.6: Attempt any \textbf{3 of 5} short answer questions & $3 \times 5 = \mathbf{15\text{M}}$ (25M offered) & \textbf{40 minutes} ($\approx 13\text{ min}$ per 5M question) \\
+\hline
+Group C & Q.7 to Q.11: Attempt any \textbf{3 of 5} long / numerical questions & $3 \times 15 = \mathbf{45\text{M}}$ (75M offered) & \textbf{105 minutes} ($\approx 35\text{ min}$ per 15M question) \\
+\hline
+\end{tabular}
+\endgroup
+\par\vspace{2pt}\noindent
+{\footnotesize\textit{Remaining 15 minutes:} Audit linear vs.\ dB substitutions ($G_{\text{dB}} \leftrightarrow 10^{G_{\text{dB}}/10}$), SI units ($\text{km} \leftrightarrow \text{m}$), and block diagram labels.}
+
+\begin{tcolorbox}[defbox, title={Independent Student Initiative \& Legal Disclaimer (CC BY-NC-SA 4.0)}, top=2pt, bottom=2pt, before skip=4pt, after skip=2pt]
+{\footnotesize\textbf{Non-Affiliation Notice:} This is an independent, student-authored open-source study resource and is \textbf{not} affiliated with, sponsored by, or an official publication of MAKAUT (WB), CGEC, or any commercial publisher. University paper codes and syllabus references are used solely to identify curriculum alignment; past-year questions are reproduced strictly for non-commercial educational commentary and exam preparation. \textbf{Free for students --- commercial sale is strictly prohibited.}}
+\end{tcolorbox}
+\clearpage
+
+% ── PAGE 3: MAKAUT SYLLABUS & 4-YEAR WEIGHTAGE BLUEPRINT ──────────────────────
+\section*{MAKAUT Syllabus \& 4-Year PYQ Weightage Blueprint}
+\addcontentsline{toc}{section}{MAKAUT Syllabus \& 4-Year PYQ Weightage Blueprint}
+{\small \textbf{Course Outcomes (MAKAUT PE-EC701B):} Upon completion, students can (1) visualize satellite system architectures, (2) explain orbital equations, sub-systems, propagation effects, link budgets, and multiple access schemes, and (3) solve orbital mechanics, receiver noise temperature, link budget $C/N$, and TDMA frame efficiency numericals.}
+
+\par\vspace{3pt}
+\begingroup
+\renewcommand{\arraystretch}{1.10}%
+\setlength{\tabcolsep}{4pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 16\tabcolsep - 9\arrayrulewidth\relax}%
+\setlength{\wA}{0.07\tblavail}%
+\setlength{\wB}{0.33\tblavail}%
+\setlength{\wC}{0.075\tblavail}%
+\setlength{\wD}{0.075\tblavail}%
+\setlength{\wE}{0.075\tblavail}%
+\setlength{\wF}{0.075\tblavail}%
+\newlength{\wG}\setlength{\wG}{0.095\tblavail}%
+\newlength{\wH}\setlength{\wH}{0.205\tblavail}%
+\noindent\begin{tabular}{|C{\wA}|L{\wB}|C{\wC}|C{\wD}|C{\wE}|C{\wF}|C{\wG}|C{\wH}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Mod.} &
+\multicolumn{1}{M{\wB}|}{MAKAUT Syllabus Module Title} &
+\multicolumn{1}{M{\wC}|}{22--23} &
+\multicolumn{1}{M{\wD}|}{23--24} &
+\multicolumn{1}{M{\wE}|}{24--25} &
+\multicolumn{1}{M{\wF}|}{25--26} &
+\multicolumn{1}{M{\wG}|}{4-Yr Avg} &
+\multicolumn{1}{M{\wH}|}{Rating (out of 5)} \\
+\hline
+\textbf{M1} & Intro, Frequency Bands \& Orbits Overview & 11M & 10M & 13M & 41M & \textbf{18.8M} & \stars{4} \newline {\scriptsize\color{booknavy}\textbf{High}} \\
+\hline
+\textbf{M2} & Orbital Mechanics, Kepler's Laws \& GEO & 29M & 32M & 11M & 26M & \textbf{24.5M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline
+\textbf{M3} & Satellite Sub-Systems (TTC\&M, AOCS, Power, Transp.) & 17M & 32M & 37M & 18M & \textbf{26.0M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline
+\textbf{M4} & Typical Phenomena (Eclipse, Sun Outage \& Doppler) & 2M & 1M & 6M & 1M & \textbf{2.5M} & \stars{2} \newline {\scriptsize\color{bookslate}Selective} \\
+\hline
+\textbf{M5} & Satellite Link Budget, $T_{\text{sys}}$, Friis \& $C/N$ & 17M & 36M & 39M & 26M & \textbf{29.5M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline
+\textbf{M6} & Modulation (FM/PM) \& Multiple Access (FDMA/TDMA/CDMA) & 36M & 1M & 6M & 0M & \textbf{10.8M} & \stars{3} \newline {\scriptsize\color{bookteal}\textbf{Medium}} \\
+\hline\hline
+\textbf{\color{booknavy}Total} & \textbf{\color{booknavy}Full Paper Offered Marks Audit} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112.0M} & {\scriptsize\sffamily\bfseries\color{bookteal}100\% Audited} \\
+\hline
+\end{tabular}
+\endgroup
+
+\par\vspace{4pt}\noindent
+{\scriptsize\color{bookcharcoal}\textbf{Transparent Star Formula (Audit-Verified):} Stars are derived mathematically from the Avg marks above: \stars{5} Critical ($\ge 22\text{M}$), \stars{4} High ($12\text{--}21.9\text{M}$), \stars{3} Medium ($6\text{--}11.9\text{M}$), \stars{2} Selective ($2\text{--}5.9\text{M}$), \stars{1} Rare ($< 2\text{M}$). Every module lists verbatim \textbf{Official MAKAUT Syllabus} topics alongside PYQ-tested subtopics, with unasked syllabus topics (Doppler derivation, Ionospheric scintillation, DS-CDMA) preserved in \textbf{Part D Reserves}.}
+
+\begin{tcolorbox}[examinertipbox, title={80/20 Exam Strategy for the 2027 Examination}, top=2.5pt, bottom=2.5pt, before skip=4pt, after skip=4pt]
+{\small\begin{itemize}[leftmargin=1.4em, itemsep=0.8pt, topsep=0pt]
+  \item \textbf{Top 3 Exam Engines (M5 + M3 + M2):} Together these three modules average \textbf{80.0 out of 112 offered marks} ($\approx 71.4\%$)—covering Link Budget/$G/T$/$(C/N)_o$, Reliability/TTC\&M/AOCS, and Orbital Mechanics/Look Angles.
+  \item \textbf{Module 1 \& Module 6 Swing Alert:} M1 surged to \textbf{41M} in 2025--26 (Orbits, 6/4~GHz, Satellite Systems), whereas M6 spiked to \textbf{36M} in 2022--23 and hit \textbf{0M} in 2025--26—prime FM/TDMA/CDMA rebound target!
+  \item \textbf{Must-Secure Numericals:} Practice (1) elliptical orbit $(a, e, T)$, (2) cascaded $T_s$ \& $(C/N)_o$ with $(C/I)$, (3) uplink/downlink $(C/N)_{\text{dB}}$ \& link margin, and (4) TDMA frame efficiency $\eta_F$.
+\end{itemize}}
+\end{tcolorbox}
+
+\subsection*{Analyzed University Question Papers Inventory}
+{\footnotesize
+\begin{itemize}[leftmargin=1.4em, itemsep=0.4pt, topsep=0pt, parsep=0pt]
+  \item \textbf{2022--23:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7709/2022-2023/I040} (Full Marks: 70)
+  \item \textbf{2023--24:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7709/2023-2024/I040} (UPID: 007709)
+  \item \textbf{2024--25:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7709/2024-2025/I040} (UPID: 007709)
+  \item \textbf{2025--26:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7709/2025-2026/I040} (UPID: 007709)
+\end{itemize}
+}
+\clearpage

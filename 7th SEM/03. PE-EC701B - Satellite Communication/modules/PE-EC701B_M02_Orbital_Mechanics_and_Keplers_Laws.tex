@@ -1,0 +1,368 @@
+% ==============================================================================
+%  PE-EC701B_M02_Orbital_Mechanics_and_Keplers_Laws.tex
+%  Module 2: Orbital Mechanics & Kepler's Laws (PE-EC701B)
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\03. PE-EC701B - Satellite Communication\modules\PE-EC701B_M02_Orbital_Mechanics_and_Keplers_Laws.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module2/}{../assets/common/}}
+\SetupBookHeaders{PE-EC701B}{Satellite Communication}{Module 2}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC701B Module 2: Orbital Mechanics \& Kepler's Laws --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC701B}{Satellite Communication}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 2}{Orbital Mechanics, Kepler's Laws \& GEO}
+  {4-Yr PYQ Weightage: 24.5 Marks/Paper Avg. (29M / 32M / 11M / 26M)}
+  {CRITICAL PRIORITY}{5}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} Orbital Mechanics---Orbital equations, Kepler's laws, Apogee and Perigee for an elliptical orbit, evaluation of velocity, orbital period, angular velocity etc.\ of a satellite, concepts of Solar day and Sidereal day (plus GEO conditions, Look Angles, Hohmann transfer \& perturbations).\\[4pt]
+  \textbf{Guaranteed Exam Focus:} Kepler's 3 Laws, $v = \sqrt{\mu(2/r - 1/a)}$ derivation, GEO vs.\ Geosynchronous, Look Angles (Az/El), $(r_a, r_p, a, e, T)$ numericals, and orbital perturbations ($J_2$, Moon/Sun, SRP).
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(II)}
+  {What is the possible range of Inclination angle of a satellite?}
+  {\textbf{$0^\circ \le i \le 180^\circ$} ($0^\circ \le i < 90^\circ$ prograde; $90^\circ$ polar; $90^\circ < i \le 180^\circ$ retrograde).}
+  {Inclination is measured counterclockwise from the equatorial plane to the ascending node orbit vector.}
+
+\VSAItem{A2}{2022--23 Q1(VII)}
+  {In which plane Elevation angle is measured?}
+  {\textbf{Vertical (Local Horizon / Meridian) plane} containing the Earth station, satellite, and center of Earth.}
+  {Elevation measures upward from horizontal tangent ($0^\circ$--$90^\circ$); Azimuth measures horizontally from True North.}
+
+\VSAItem{A3}{2022--23 Q1(IX)}
+  {What are the Orbital effects on satellite's performance?}
+  {\textbf{Doppler frequency shift, range/path-loss variation, Solar Eclipse, and Sun Transit Outage.}}
+  {All four directly degrade received SNR, carrier frequency lock, and continuous power availability.}
+
+\VSAItem{A4}{2022--23 Q1(XI)}
+  {Difference between apogee and perigee distances in case of an elliptical orbit is 4000Km. If the major axis is 16000Km, what are the values of the perigee, apogee distances?}
+  {\textbf{Apogee $r_a = 10{,}000\text{ km}$, Perigee $r_p = 6{,}000\text{ km}$}.}
+  {Solving $r_a + r_p = 16{,}000$ and $r_a - r_p = 4{,}000 \implies r_a = 10{,}000\text{ km}, r_p = 6{,}000\text{ km}$.}
+
+\VSAItem{A5}{2023--24 Q1(III)}
+  {Which factor does NOT contribute to the drift of a geostationary satellite from its stationary position in space?}
+  {\textbf{Earth's core magnetic field} (geomagnetic force is negligible compared to gravitational/SRP perturbations).}
+  {True drift causes: Earth's equatorial triaxiality ($J_2/J_{22}$), Moon/Sun gravity ($0.86^\circ/\text{yr}$), and Solar Radiation Pressure.}
+
+\VSAItem{A6}{2023--24 Q1(X)}
+  {What height must a satellite be placed above the surface of the earth in order for its rotation to be equal to earth's rotation?}
+  {\textbf{$h \approx 35{,}786\text{ km}$} (orbital radius $r_{\text{GEO}} = R_E + h \approx 42{,}164\text{ km}$ from Earth's center).}
+  {Found from $T = 2\pi\sqrt{r^3/\mu} = 86{,}164\text{ s}$ (sidereal day) $\implies r \approx 42{,}164\text{ km}$.}
+
+\VSAItem{A7}{2024--25 Q1(XI)}
+  {A satellite in circular orbit at an altitude of 9573 Km revolves around the earth, what is the velocity of the satellite?}
+  {\textbf{$v \approx 5.00\text{ km/s}$} ($5{,}000\text{ m/s}$).}
+  {$r = 9573 + 6378 = 15{,}951\text{ km} \implies v = \sqrt{398{,}600.5 / 15951} \approx \sqrt{24.989} \approx 5.00\text{ km/s}$.}
+
+\VSAItem{A8}{2025--26 Q1(II)}
+  {Rotation of a geosynchronous satellite means its \rule{2.8cm}{0.4pt}}
+  {\textbf{Orbital period equals Earth's sidereal rotation period ($23\text{h } 56\text{m } 4.1\text{s}$ / $86{,}164\text{ s}$)}.}
+  {Any synchronous orbit matches Earth's spin period, though inclined orbits ($i \neq 0^\circ$) trace a daily figure-8 ground track.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2022--23 Q2}
+  {What are the conditions for a Geostationary Earth Orbit?}
+
+\QuickIntro{A satellite achieves \textbf{Geostationary Earth Orbit (GEO)} and remains fixed over a single point on Earth's Equator only when \textbf{four simultaneous orbital constraints} hold (\FigRef[b]{Fig. 2.1}).}
+
+\par\noindent The four strict necessary and sufficient conditions for GEO are:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Circular Orbit ($e = 0$):} Eccentricity must be zero ($r_a = r_p$) so orbital speed remains constant and the sub-satellite point does not oscillate East--West.
+  \item \textbf{Zero Inclination ($i = 0^\circ$):} Must lie strictly in the equatorial plane so the satellite never traces a North--South Figure-8 ground track.
+  \item \textbf{Synchronous Sidereal Period ($T = 23\text{h } 56\text{m } 4\text{s} = 86{,}164\text{ s}$):} Requires orbital radius $r_{\text{GEO}} \approx 42{,}164\text{ km}$ (altitude $h \approx 35{,}786\text{ km}$ above Equator) and speed $v \approx 3.075\text{ km/s}$.
+  \item \textbf{Prograde Rotation (West $\to$ East):} Satellite must revolve in the exact same Eastward direction as Earth's spin.
+\end{enumerate}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks Each}{MAKAUT 2022--23 Q3, 2025--26 Q3}
+  {State and explain the three laws of Kepler which are applicable to any satellite orbiting the Earth. \QuestionOR State three Kepler's laws of planetary motion.}
+
+\QuickIntro{\textbf{Kepler's three laws} govern all idealized two-body orbital trajectories around Earth---defining orbit shape (1st Law), angular momentum conservation (2nd Law), and period-altitude scaling (3rd Law) (\FigRef[a]{Fig. 2.1}).}
+
+\par\noindent Formal statements and equations for all three laws (\FigRef[a]{Fig. 2.1}):
+\begin{enumerate}[label=\textbf{Law \arabic*:}, leftmargin=4.0em]
+  \item \textbf{Law of Orbits (Elliptical Path):} Every satellite moves in an elliptical path with Earth's center of mass located at one of the two foci ($r = \frac{a(1-e^2)}{1 + e\cos\theta_0}$).
+  \item \textbf{Law of Equal Areas:} The radius vector joining Earth's center to the satellite sweeps out equal areas in equal intervals of time ($\frac{dA}{dt} = \text{constant}$). Hence a satellite moves \textbf{fastest at Perigee} ($v_p$) and \textbf{slowest at Apogee} ($v_a$).
+  \item \textbf{Law of Periods (Harmonic Law):} The square of orbital period $T$ is directly proportional to the cube of the semi-major axis $a$:
+    \[
+      T^2 = \left(\frac{4\pi^2}{\mu}\right) a^3 \quad \implies \quad T = 2\pi \sqrt{\frac{a^3}{\mu}}
+    \]
+    where $\mu = GM_E \approx 3.986 \times 10^{14}\text{ m}^3/\text{s}^2 = 398{,}600.5\text{ km}^3/\text{s}^2$.
+\end{enumerate}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2022--23 Q4}
+  {What do you meant by Sidereal day? Why it differs from one Solar day?}
+
+\QuickIntro{A \textbf{Sidereal day} ($23\text{h } 56\text{m } 4.09\text{s} = 86{,}164\text{ s}$) is Earth's true $360^\circ$ axial rotation relative to distant fixed stars, whereas a \textbf{Mean Solar day} ($24\text{h} = 86{,}400\text{ s}$) is the interval between two successive solar noons.}
+
+\par\noindent Why the Solar day is $\approx 3\text{m } 56\text{s}$ longer than a Sidereal day:
+\begin{itemize}
+  \item \textbf{Simultaneous Solar Orbit Translation:} While Earth spins $360^\circ$ around its own axis once per Sidereal day, Earth also travels $\frac{360^\circ}{365.25} \approx \mathbf{0.986^\circ}$ forward along its annual orbit around the Sun.
+  \item \textbf{Extra Catch-Up Angle Needed for Solar Noon:} To face the Sun overhead again at local noon, Earth must rotate $360^\circ + 0.986^\circ = \mathbf{360.986^\circ}$.
+  \item \textbf{Time Difference Calculation:} At $360^\circ / 86{,}164\text{ s} \approx 15.04^\circ/\text{hr}$, rotating the extra $0.986^\circ$ takes $\approx \mathbf{236\text{ seconds}} = \mathbf{3\text{ min } 56\text{ s}}$, yielding $86{,}164 + 236 = \mathbf{86{,}400\text{ s}}$ ($24\text{ hr}$).
+\end{itemize}
+
+\ExaminerTip{GEO satellites MUST match the \textbf{Sidereal day ($86{,}164\text{ s}$)}, NOT $86{,}400\text{ s}$---otherwise the satellite would drift $\sim 1^\circ/\text{day}$!}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5 Marks}{MAKAUT 2022--23 Q5}
+  {Deduce the equation of orbital velocity of a satellite in an elliptic orbit.}
+
+\QuickIntro{Applying conservation of total mechanical energy (kinetic + gravitational potential) to a satellite of mass $m$ in an elliptical orbit yields the \textbf{Vis-Viva orbital velocity equation} $v = \sqrt{\mu\left(\frac{2}{r} - \frac{1}{a}\right)}$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Total Specific Energy ($\varepsilon$):} At radial distance $r$ from Earth's center, total mechanical energy $E = \frac{1}{2}mv^2 - \frac{GM_E m}{r}$ stays constant throughout the orbit:
+    \[
+      \varepsilon = \frac{E}{m} = \frac{v^2}{2} - \frac{\mu}{r} \quad \text{(where } \mu = GM_E\text{)}
+    \]
+  \item \textbf{Relate $\varepsilon$ to Semi-Major Axis $a$:} Using conservation of angular momentum $h = r_p v_p = r_a v_a$ with $r_p = a(1-e)$ and $r_a = a(1+e)$, equating energy at Perigee and Apogee gives:
+    \begin{align*}
+      \frac{v_p^2}{2} - \frac{\mu}{r_p} &= \frac{v_a^2}{2} - \frac{\mu}{r_a} \\
+      \implies \varepsilon &= -\frac{\mu}{2a}
+    \end{align*}
+  \item \textbf{Solve for Instantaneous Elliptical Speed $v$:} Substituting $\varepsilon = -\frac{\mu}{2a}$ back into Step 1:
+    \begin{align*}
+      \frac{v^2}{2} - \frac{\mu}{r} &= -\frac{\mu}{2a} \\
+      v^2 &= \mu\left(\frac{2}{r} - \frac{1}{a}\right)
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{$v = \sqrt{\mu\left(\dfrac{2}{r} - \dfrac{1}{a}\right)}$ \quad (Circular special case $a = r \implies v = \sqrt{\dfrac{\mu}{r}}$).}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{5 Marks}{MAKAUT 2023--24 Q3}
+  {Draw schematic diagram of a satellite orbit. Define the terms: i) Apogee \& Perigee, ii) Elevation angle \& azimuth angle, iii) Sub Satellite Point.}
+
+\QuickIntro{Key spatial points and ground look angles anchor any satellite orbit in 3D space relative to Earth's center and the tracking Earth station (\FigRef[a]{Fig. 2.1}).}
+
+\par\noindent Exact definitions of the five orbital geometry terms (\FigRef{Fig. 2.1}):
+\begin{enumerate}[label=\textbf{(\roman*)}, leftmargin=2.0em]
+  \item \textbf{Apogee \& Perigee:} \textbf{Apogee ($r_a$)} is the farthest orbital point from Earth's center ($r_a = a(1+e)$, minimum velocity); \textbf{Perigee ($r_p$)} is the closest orbital point ($r_p = a(1-e)$, maximum velocity).
+  \item \textbf{Elevation Angle ($El$) \& Azimuth Angle ($Az$):} \textbf{Elevation} is the vertical angle ($0^\circ\text{--}90^\circ$) measured upward from the Earth station's horizontal tangent plane to the satellite line-of-sight; \textbf{Azimuth} is the horizontal clockwise angle ($0^\circ\text{--}360^\circ$) measured from True North to the sub-satellite projection.
+  \item \textbf{Sub-Satellite Point (SSP):} The exact point on Earth's surface directly intersected by a straight line joining the satellite to the center of Earth ($0^\circ$ nadir point).
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m2_kepler_orbit_geometry.png}{Fig. 2.1}
+  {(a) Elliptical orbit elements ($r_a, r_p, a$, Earth focus); (b) Hohmann Transfer ellipse from parking orbit $\to$ GTO $\to$ AKM burn $\to$ GEO.\ExamDrawable}
+
+% ── Q.5b (2025-26 Q4 Group-B Overlap Pointer) ─────────────────────────────────
+\QuestionHeader{Q.5b}{5 Marks}{MAKAUT 2025--26 Q4}
+  {What are orbit perturbations? Explain in brief.}
+
+\QuickIntro{\textbf{Orbital perturbations} are gradual deviations from a closed Keplerian ellipse induced by Earth's equatorial bulge ($J_2$), Moon/Sun gravity ($0.86^\circ/\text{yr}$), Solar Radiation Pressure, and thermospheric drag.}
+
+\par\noindent \QuestionRef{q:m2_perturb}{Q.8(b)} \;|\; \textit{All four perturbation mechanisms and their link effects are covered in \QRef{q:m2_perturb}{Q.8(b)}.}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{5 Marks (Part of Split 2022--23 Q7)}{MAKAUT 2022--23 Q7(b)}
+  {A satellite is in an elliptical orbit with a perigee of 1000 Km and an apogee of 4000 Km. Using mean radius of 6378.14 Km, find the period of orbit in hours, minutes and seconds and also find out the eccentricity of the orbit.}
+\QLabel{q:m2_q7b}
+
+\QuickIntro{Adding Earth's mean radius $R_E = 6378.14\text{ km}$ converts altitudes into center-to-satellite distances $r_p$ and $r_a$, giving semi-major axis $a$, eccentricity $e$, and Kepler period $T$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Convert Altitudes to Orbital Radii ($r_p, r_a$):}
+    \begin{align*}
+      r_p &= R_E + h_p \\
+          &= 6378.14 + 1000 = \mathbf{7378.14\text{ km}} \\
+      r_a &= R_E + h_a \\
+          &= 6378.14 + 4000 = \mathbf{10{,}378.14\text{ km}}
+    \end{align*}
+  \item \textbf{Find Semi-Major Axis ($a$) and Eccentricity ($e$):}
+    \begin{align*}
+      a &= \frac{r_a + r_p}{2} \\
+        &= \frac{10378.14 + 7378.14}{2} = \mathbf{8878.14\text{ km}} \\
+      e &= \frac{r_a - r_p}{r_a + r_p} = \frac{4000 - 1000}{10378.14 + 7378.14} \\
+        &= \frac{3000}{17756.28} = \mathbf{0.16895}
+    \end{align*}
+  \item \textbf{Calculate Orbital Period ($T$):} With $\mu = 398{,}600.5\text{ km}^3/\text{s}^2$:
+    \begin{align*}
+      T &= 2\pi\sqrt{\frac{a^3}{\mu}} = 2\pi\sqrt{\frac{(8878.14)^3}{398{,}600.5}} \\
+        &= 2\pi\sqrt{1{,}755{,}674.8} = \mathbf{8325.2\text{ s}}
+    \end{align*}
+    Converting $8325.2\text{ s}$: $\lfloor 8325.2/3600 \rfloor = 2\text{ hr}$, remainder $1125.2\text{ s} = 18\text{ min } 45\text{ s}$.
+\end{enumerate}
+
+\FinalAnswer{Eccentricity $e = \mathbf{0.169}$;\quad Orbital Period $T = \mathbf{2\text{ hr } 18\text{ min } 45\text{ s}}$ ($8325\text{ s}$).}
+
+\par\noindent \textit{(Part (a) of MAKAUT 2022--23 Q7 on Orbit Types is solved in \QRef{q:m1_orbits_short}{Module 1 Q.4(a)}.)}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{5+5+5 = 15 Marks}{MAKAUT 2023--24 Q7}
+  {(a) A satellite is orbiting in a geosynchronous orbit of radius 41,500 km. Find the velocity and time of orbit. What will be the change in velocity if the radius reduces to 36000 km. Given kepler's constant $= 398600.5\text{ km}^3\text{s}^2$.\\
+   (b) What are the attitude and orbit control system? Explain how these perform their functions.\\
+   (c) Explain how a satellite is placed into geostationary orbit from earth.}
+
+\SubPart{(a)}{Numerical: Orbital Velocity, Period \& $\Delta v$ on Radius Reduction}{5 Marks}
+\QuickIntro{For circular orbits ($a = r$), reducing orbital radius from $41{,}500\text{ km}$ down to $36{,}000\text{ km}$ \textbf{increases} orbital speed ($v = \sqrt{\mu/r}$) because gravitational pull is stronger closer to Earth.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Initial Velocity ($v_1$) and Period ($T_1$) at $r_1 = 41{,}500\text{ km}$:}
+    \begin{align*}
+      v_1 &= \sqrt{\frac{\mu}{r_1}} \\
+          &= \sqrt{\frac{398{,}600.5}{41{,}500}} = \mathbf{3.0992\text{ km/s}} \\
+      T_1 &= 2\pi\sqrt{\frac{r_1^3}{\mu}} = 2\pi\sqrt{\frac{(41{,}500)^3}{398{,}600.5}} \\
+          &= \mathbf{84{,}154\text{ s}} \approx \mathbf{23.38\text{ hours}} \quad (23\text{h } 22\text{m } 34\text{s})
+    \end{align*}
+  \item \textbf{New Velocity ($v_2$) at $r_2 = 36{,}000\text{ km}$ \& Velocity Change ($\Delta v$):}
+    \begin{align*}
+      v_2 &= \sqrt{\frac{398{,}600.5}{36{,}000}} = \mathbf{3.3275\text{ km/s}} \\
+      \Delta v &= v_2 - v_1 \\
+               &= 3.3275 - 3.0992 = \mathbf{+0.2283\text{ km/s}} \quad (+228.3\text{ m/s})
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{$v_1 = \mathbf{3.10\text{ km/s}}$,\quad $T_1 = \mathbf{23.38\text{ hr}}$,\quad Velocity Increase $\Delta v = \mathbf{+0.228\text{ km/s}}$ ($228.3\text{ m/s}$).}
+
+\SubPart{(b)}{Attitude and Orbit Control System (AOCS)}{5 Marks}
+\QuickIntro{The \textbf{AOCS} keeps spacecraft antennas locked toward Earth (\textbf{Attitude Control}) and restores the satellite inside its assigned $\pm 0.05^\circ$ orbital box (\textbf{Orbit/Station-Keeping Control}).}
+
+\par\noindent \QuestionRef{q:m3_aocs_full}{Module 3 Q.3(b)} \;|\; \textit{Full detailed AOCS mechanism and dual-spin vs.\ 3-axis architecture are covered in \QRef{q:m3_aocs_full}{Module 3 Q.3(b)}.}
+
+\SubPart{(c)}{Placing a Satellite into Geostationary Orbit (Hohmann Transfer + AKM)}{5 Marks}
+\QuickIntro{Direct vertical ascent to $35{,}786\text{ km}$ is energetically prohibitive; therefore, expendable launchers place the satellite into a low \textbf{Parking Orbit}, inject it into an elliptical \textbf{Geostationary Transfer Orbit (GTO)}, and fire an \textbf{Apogee Kick Motor (AKM)} to circularize at GEO (\FigRef[b]{Fig. 2.1}).}
+
+\par\noindent The four sequential GEO launch phases (\FigRef[b]{Fig. 2.1}) are:
+\begin{enumerate}[label=\textbf{Phase \arabic*:}, leftmargin=4.6em]
+  \item \textbf{LEO Parking Orbit ($\sim 200\text{--}300\text{ km}$):} Multi-stage booster ascends vertically above dense atmosphere and pitches Eastward into a circular inclined parking orbit.
+  \item \textbf{Perigee Burn $\Delta v_1$ into GTO:} Upper stage fires tangentially at the equator crossing, boosting apogee out to $35{,}786\text{ km}$ (eccentric GTO ellipse, $T \approx 10.5\text{ hr}$).
+  \item \textbf{Drift, Attitude Alignment \& Plane-Change Prep:} TTC\&M tracks several GTO passes, spins/orients the spacecraft, and prepares for apogee firing.
+  \item \textbf{AKM Firing $\Delta v_2$ at Apogee (Circularization):} At exact GTO apogee ($35{,}786\text{ km}$), the \textbf{Apogee Kick Motor (AKM)} fires to raise perigee up to GEO AND simultaneously remove inclination ($i \to 0^\circ$), locking $e \approx 0$ into final GEO.
+\end{enumerate}
+
+% ── Q.8 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.8}{7+8 = 15 Marks}{MAKAUT 2023--24 Q10}
+  {(a) Determine the average angular velocity of a satellite moving in an elliptical orbit if the semi-major axis is 42164.8 km and orbital eccentricity is 0.0011. Given $G = 6.67 \times 10^{-11}\text{ m}^3\text{kg}^{-1}\text{s}^{-2}$, $M = 5.98 \times 10^{28}$.\\
+   (b) What is orbital perturbation? How does it affect satellite communication?}
+
+\SubPart{(a)}{Numerical: Average Angular Velocity (Mean Motion $n$)}{7 Marks}
+\PrintNote{The 2023--24 paper misprints Earth's mass as $M = 5.98 \times 10^{28}$ instead of true Earth mass $M_E = 5.98 \times 10^{24}\text{ kg}$ (missing negative exponent adjustment / digit shift by $10^4$). Both the physically accurate Earth solution ($\mu = 3.9887 \times 10^{14}\text{ m}^3/\text{s}^2$) and the blind-substitution note are shown below so you earn full marks cleanly.}
+
+\QuickIntro{The average angular velocity (\textbf{mean motion $n = \frac{2\pi}{T}$}) of any elliptical orbit depends strictly on semi-major axis $a$ via Kepler's 3rd Law $n = \sqrt{\frac{\mu}{a^3}}$ (independent of eccentricity $e = 0.0011$).}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Convert Semi-Major Axis to SI Units:}
+    \[
+      a = 42{,}164.8\text{ km} = 4.21648 \times 10^7\text{ m}
+    \]
+  \item \textbf{Compute $\mu = GM_E$ (True Earth Mass $M_E = 5.98 \times 10^{24}\text{ kg}$):}
+    \begin{align*}
+      \mu &= (6.67 \times 10^{-11}) \times (5.98 \times 10^{24}) \\
+          &= \mathbf{3.98866 \times 10^{14}\text{ m}^3/\text{s}^2}
+    \end{align*}
+  \item \textbf{Calculate Average Angular Velocity ($n$):}
+    \begin{align*}
+      n &= \sqrt{\frac{\mu}{a^3}} = \sqrt{\frac{3.98866 \times 10^{14}}{(4.21648 \times 10^7)^3}} \\
+        &= \sqrt{\frac{3.98866 \times 10^{14}}{7.49635 \times 10^{22}}} = \sqrt{5.3208 \times 10^{-9}} \\
+        &= \mathbf{7.294 \times 10^{-5}\text{ rad/s}} \quad (\approx 15.04^\circ/\text{hr})
+    \end{align*}
+  \item \textbf{Exam Note on Printed $M = 5.98 \times 10^{28}$:} Plugging $10^{28}$ yields $\mu = 3.98866 \times 10^{18}\text{ m}^3/\text{s}^2 \implies n_{\text{printed}} = 100 \times n = \mathbf{7.294 \times 10^{-3}\text{ rad/s}}$. Mention the $10^{24}\text{ kg}$ Earth typo explicitly and highlight $7.294 \times 10^{-5}\text{ rad/s}$.
+\end{enumerate}
+
+\FinalAnswer{Average angular velocity (Mean Motion) $n = \mathbf{7.294 \times 10^{-5}\text{ rad/s}}$ ($\approx 15.04^\circ/\text{hr}$; $7.294 \times 10^{-3}\text{ rad/s}$ if using printed $10^{28}$ typo).}
+
+\SubPart{(b)}{Orbital Perturbations \& Effects on Communication}{8 Marks}
+\QLabel{q:m2_perturb}
+\QuickIntro{\textbf{Orbital perturbations} are cumulative deviations from an ideal Keplerian ellipse caused by Earth's non-spherical gravity, third-body pulls (Sun/Moon), solar radiation pressure, and atmospheric drag.}
+
+\par\noindent Four primary perturbation forces and how they impact communication links:
+\begin{itemize}
+  \item \textbf{1. Non-Spherical Earth ($J_2$ \& Equatorial Triaxiality):} Earth bulges at the Equator ($\approx 21\text{ km}$) and has an elliptical equatorial cross-section, pulling GEO satellites slowly toward stable gravity wells at $75^\circ\text{E}$ and $105^\circ\text{W}$ (\textbf{East--West longitudinal drift}).
+  \item \textbf{2. Gravitational Pull of Moon \& Sun (Luni-Solar Forces):} Tilts the orbital plane out of the Equator by \textbf{$\approx 0.86^\circ/\text{year}$} (\textbf{North--South inclination drift}), causing fixed ground dishes to miss the satellite unless thruster maneuvers correct it.
+  \item \textbf{3. Solar Radiation Pressure (SRP):} Photon momentum pushes lightly built, huge solar-array satellites outward, raising orbital eccentricity $e$ and East--West daily wobble.
+  \item \textbf{4. Atmospheric Drag (LEO/MEO):} Residual thermosphere drag slows low satellites, shrinking orbital altitude and causing premature orbital decay unless reboosted.
+\end{itemize}
+
+% ── Q.9 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.9}{10+5 = 15 Marks / 5 Marks (Split 2025--26 Q10)}{MAKAUT 2024--25 Q9, 2025--26 Q10(c)}
+  {(a) Discuss about the orbital effects on Satellite's performance. \QuestionOR Discuss the orbital effects in communication system performance.\\
+   (b) Calculate the maximum duration of Eclipse for a Geostationary Satellite during Equinox.}
+
+\SubPart{(a)}{Orbital Effects on Satellite Communication Performance}{10 Marks}
+\QuickIntro{Real orbital geometry and motion induce four performance-degrading effects---\textbf{Doppler Shift}, \textbf{Range/Slant Variation}, \textbf{Solar Eclipse}, and \textbf{Sun Transit Outage}---affecting frequency stability, link SNR, and continuous service.}
+
+\par\noindent Each orbital effect and its link-level impact are summarized below:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Doppler Shift:} Relative radial velocity $v_r$ shifts carrier frequency by $f_D = \pm\frac{v_r}{c}f_c$; significant ($\pm 40\text{ kHz}$) in fast LEO passes, demanding PLL/AFC tracking (\QRef{q:m4_doppler}{Module 4 R.1}).
+  \item \textbf{Range / Slant Distance Variation:} Even slightly eccentric orbits vary distance $d(t)$ between satellite and ground dish, swinging free-space path loss ($L_{fs} \propto d^2$), propagation latency, and TDMA guard-time timing.
+  \item \textbf{Solar Eclipse (Earth Shadow):} Near Equinoxes, Earth blocks sunlight for up to $\approx 69.4\text{ min/day}$, cutting solar power and thermal warmth down to $\sim 70\text{--}100\text{ K}$ (\QRef{q:m4_eclipse}{Module 4 Q.1}).
+  \item \textbf{Sun Transit Outage:} Near Equinoxes at local noon, the Sun passes directly behind the GEO satellite inside the ground dish beam, flooding the LNA with $\sim 10{,}000\text{ K}$ broadband thermal noise and breaking link $C/N$.
+\end{enumerate}
+
+\SubPart{(b)}{Numerical: Maximum Equinox Eclipse Duration for GEO}{5 Marks}
+\QuickIntro{During Equinoxes, Earth casts its widest umbra shadow directly along the equatorial plane, eclipsing a GEO satellite across angle $2\theta_E = 2\arcsin(R_E / r_{\text{GEO}}) \approx 17.4^\circ$ for $\mathbf{\approx 69.4\text{ minutes}}$.}
+
+\par\noindent \QuestionRef{q:m4_eclipse}{Module 4 Q.1} \;|\; \textit{Full step-by-step eclipse derivation \& calculation ($69.4\text{ min}$) are covered in \QRef{q:m4_eclipse}{Module 4 Q.1}.}
+
+% ── Q.10 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.10}{5+5 = 10 Marks (Parts of Split 2025--26 Q7)}{MAKAUT 2025--26 Q7(a,b)}
+  {(a) What is meant by look angles? Explain them with reference to a geostationary satellite and earth station.\\
+   (b) ``All geo-stationary satellite are geo-synchronous but all geo-synchronous satellite are not geo-stationary''. Explain.}
+
+\SubPart{(a)}{Look Angles: Elevation ($El$) \& Azimuth ($Az$) for GEO Terminals}{5 Marks}
+\QuickIntro{\textbf{Look Angles} are the exact vertical (\textbf{Elevation $El$}) and horizontal (\textbf{Azimuth $Az$}) pointing coordinates needed to aim an Earth-station parabolic antenna directly at a geostationary satellite.}
+
+\par\noindent Look-angle geometry and closed-form Earth-station pointing formulas:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Elevation Angle ($El$):} Vertical angle ($0^\circ \le El \le 90^\circ$) measured in the local vertical plane from the horizontal tangent up toward the satellite line-of-sight:
+    \[
+      El = \arctan\!\left(\frac{\cos\gamma - R_E/r_{\text{GEO}}}{\sin\gamma}\right), \qquad \cos\gamma = \cos\phi_s\cos(\lambda_s - \lambda_{\text{sat}})
+    \]
+    where $\gamma$ is the central Earth angle from station latitude $\phi_s$, station longitude $\lambda_s$, and GEO sub-satellite longitude $\lambda_{\text{sat}}$. Minimum $5^\circ$ elevation avoids ground noise \& blockage.
+  \item \textbf{Azimuth Angle ($Az$):} Horizontal clockwise angle ($0^\circ\text{--}360^\circ$) measured from True North to the sub-satellite projection. For a Northern Hemisphere station, South lies at $180^\circ$, with intermediate angle $\alpha = \arctan\!\left(\frac{\tan|\lambda_s - \lambda_{\text{sat}}|}{\sin\phi_s}\right)$ adjusted by quadrant (East or West of sub-satellite meridian).
+\end{enumerate}
+
+\SubPart{(b)}{Geostationary vs.\ Geosynchronous Satellites}{5 Marks}
+\QuickIntro{A \textbf{Geosynchronous} satellite matches Earth's sidereal period ($23\text{h } 56\text{m } 4.1\text{s}$) at any inclination or eccentricity, whereas a \textbf{Geostationary (GEO)} satellite is the strict special case with \textbf{zero inclination ($i=0^\circ$), zero eccentricity ($e=0$), and prograde spin}.}
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.20\tblavail}%
+\setlength{\wB}{0.40\tblavail}%
+\setlength{\wC}{0.40\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Property} &
+\multicolumn{1}{M{\wB}|}{Geostationary (GEO) --- Subset} &
+\multicolumn{1}{M{\wC}|}{General Geosynchronous --- Superset} \\
+\hline
+Period, $i$ \& $e$ & Sidereal ($23\text{h } 56\text{m } 4\text{s}$), strictly $i = 0^\circ$, $e = 0$ (circular equatorial) & Sidereal ($23\text{h } 56\text{m } 4\text{s}$), may have $i > 0^\circ$ and/or $e > 0$ \\
+\hline
+Apparent Motion & Remains permanently fixed at one $(El, Az)$ sky point & Traces daily \textbf{Figure-8 (Analemma)} North--South ground loop \\
+\hline
+Ground Antenna & Fixed rigid dish ($0$ tracking motors; ideal for DTH TV) & Requires mechanical azimuth/elevation tracking \\
+\hline
+\end{tabular}
+\endgroup
+
+\par\noindent \textit{(Part (c) of MAKAUT 2025--26 Q7 on LEO/MEO/GEO comparison is solved in \QRef{q:m1_orbits_short}{Module 1 Q.5(a)}.)}
+
+\end{document}

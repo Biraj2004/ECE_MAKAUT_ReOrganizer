@@ -54,6 +54,14 @@ ECE_MAKAUT_ReOrganizer/
     │   ├── front_back_page/
     │   ├── modules/
     │   └── HS-HU701_Principles_of_Management_ReOrganizer.pdf
+    ├── 03. PE-EC701B - Satellite Communication/
+    │   ├── assets/
+    │   │   ├── ATTRIBUTION.md
+    │   │   ├── generate_diagrams.py
+    │   │   └── module1/ ... module6/
+    │   ├── front_back_page/
+    │   ├── modules/
+    │   └── PE-EC701B_Satellite_Communication_ReOrganizer.pdf
     └── 06. PE-EC702B - Digital Image and Video Processing/
         ├── assets/
         │   ├── ATTRIBUTION.md          # Source URLs & licenses for every packed asset

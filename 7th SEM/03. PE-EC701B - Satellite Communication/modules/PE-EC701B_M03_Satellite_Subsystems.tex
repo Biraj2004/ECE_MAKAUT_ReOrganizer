@@ -1,0 +1,303 @@
+% ==============================================================================
+%  PE-EC701B_M03_Satellite_Subsystems.tex
+%  Module 3: Satellite Sub-Systems (TTC&M, AOCS, Power, Transponders) (PE-EC701B)
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\03. PE-EC701B - Satellite Communication\modules\PE-EC701B_M03_Satellite_Subsystems.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module3/}{../assets/common/}}
+\SetupBookHeaders{PE-EC701B}{Satellite Communication}{Module 3}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC701B Module 3: Satellite Sub-Systems --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC701B}{Satellite Communication}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 3}{Satellite Sub-Systems (TTC\&M, AOCS, Power \& Transponders)}
+  {4-Yr PYQ Weightage: 26.0 Marks/Paper Avg. (17M / 32M / 37M / 18M)}
+  {CRITICAL PRIORITY}{5}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} Satellite sub-systems---Study of Architecture and Roles of various sub-systems of a satellite system such as Telemetry, tracking, command and monitoring (TTC \& M), Attitude and orbit control system (AOCS), Communication sub-system, power sub-systems, reliability \& redundancy etc.\\[4pt]
+  \textbf{Guaranteed Exam Focus:} Communication Satellite \& Earth Station block diagrams, TTC\&M operations, Power subsystem, AOCS (Dual-Spin vs.\ 3-Axis), Transponders, and Reliability / Bathtub Curve ($R(t) = e^{-\lambda t}$).
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(III)}
+  {An isotropic antenna on a satellite platform for TT\&C operation is likely to be used in which phase?}
+  {\textbf{Launch and Transfer Orbit (LEOP) / Attitude Emergency Phase} (prior to directional antenna deployment).}
+  {Omnidirectional pattern preserves telemetry/command contact regardless of spacecraft tumbling.}
+
+\VSAItem{A2}{2022--23 Q1(VIII)}
+  {Which sub-system of the Satellite system ensures that the antenna remain pointed towards a fixed point on the earth's surface ?}
+  {\textbf{Attitude and Orbit Control System (AOCS)}.}
+  {Attitude sensors (Earth/Sun/Star) feed momentum wheels \& thrusters to hold pitch/roll/yaw fixed.}
+
+\VSAItem{A3}{2023--24 Q1(V)}
+  {\rule{2.2cm}{0.4pt} detects the satellite signal relayed from the feed and converts it to an electric current, amplifies and downconverts the frequency.}
+  {\textbf{LNB (Low-Noise Block Downconverter)}.}
+  {Combines LNA + local oscillator mixer + IF amp directly on the Earth-station dish feedhorn.}
+
+\VSAItem{A4}{2023--24 Q1(VI)}
+  {What kind of battery used by older satellites?}
+  {\textbf{Nickel--Cadmium (Ni--Cd)} batteries (later replaced by Nickel--Hydrogen $\text{Ni--H}_2$ and Lithium-Ion).}
+  {Provided eclipse backup power despite lower energy density ($\sim 30\text{ Wh/kg}$) and memory effect.}
+
+\VSAItem{A5}{2024--25 Q1(VI)}
+  {Which Frequency converter used to convert signals at IF to the desired RF band?}
+  {\textbf{Upconverter (RF Upconverter Mixer)} at the transmitting Earth station ($70/140\text{ MHz IF} \to 6/14\text{ GHz RF}$).}
+  {Mixes modulated IF carrier with stable local oscillator before High-Power Amplifier (HPA) transmission.}
+
+\VSAItem{A6}{2024--25 Q1(XII)}
+  {In which type of antenna, the radiated beam can be steered without actual physical movement of the antenna?}
+  {\textbf{Phased-Array Antenna} (electronic beam steering by controlling element phase shifts).}
+  {Rapidly steers multiple spot beams milliseconds apart with zero mechanical gimbal wear.}
+
+\VSAItem{A7}{2025--26 Q1(V)}
+  {What is a device that detects both vertically and horizontally polarized signals simultaneously?}
+  {\textbf{Orthomode Transducer (OMT)} / \textbf{Dual-Polarization Feedhorn Diplexer}.}
+  {Separates orthogonal H/V (or RHCP/LHCP) beams cleanly at the feedhorn for $2\times$ frequency reuse.}
+
+\VSAItem{A8}{2025--26 Q1(VI)}
+  {A satellite battery has more power but lighter. Which type of battery is used?}
+  {\textbf{Lithium-Ion ($\text{Li-Ion}$)} secondary battery (or Nickel--Hydrogen $\text{Ni--H}_2$ in legacy GEO).}
+  {$\text{Li-Ion}$ delivers highest specific energy ($120\text{--}200\text{ Wh/kg}$) and zero memory effect for eclipse backup.}
+
+\VSAItem{A9}{2025--26 Q1(XII)}
+  {What is the local oscillator (mixer) frequency of the satellite with an uplink frequency in GHz band?}
+  {\textbf{$2.225\text{ GHz}$ ($2225\text{ MHz}$)} for standard C-band ($6/4\text{ GHz}$) downconversion; \textbf{$2.3\text{ GHz}$} for Ku-band ($14/11.7\text{ GHz}$).}
+  {Shifts $5.925\text{--}6.425\text{ GHz}$ uplink linearly down to $3.7\text{--}4.2\text{ GHz}$ downlink (\QRef{q:m3_transp_full}{Q.6(b)}).}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2024--25 Q2}
+  {What are the functional blocks of a Bent Pipe Transponder.}
+\QLabel{q:m3_bentpipe}
+
+\QuickIntro{A \textbf{Bent-Pipe (Transparent) Transponder} receives weak uplink signals ($6\text{ GHz}$), amplifies them via an LNA, shifts frequency downward via a fixed mixer ($-2.225\text{ GHz} \to 4\text{ GHz}$), and amplifies via a TWTA without demodulating baseband data (\FigRef[a]{Fig. 3.2}).}
+
+\par\noindent \QuestionRef{q:m3_transp_full}{Q.6(b)} \;|\; \textit{Consolidated full block breakdown \& 6/4~GHz schematic are covered in \QRef{q:m3_transp_full}{Q.6(b)}.}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks (Part of Split 2023--24 Q9)}{MAKAUT 2023--24 Q9(a)}
+  {Short note on Dual-spin and Three-axis body stabilized satellite.}
+\QLabel{q:m3_dualspin}
+
+\QuickIntro{\textbf{Dual-spin stabilization} rotates the cylindrical satellite drum at $30\text{--}100\text{ rpm}$ for gyroscopic stiffness while de-spinning the antenna platform, whereas \textbf{Three-axis body stabilization} holds the entire bus stationary using orthogonal momentum/reaction wheels (\FigRef[b]{Fig. 3.1}).}
+
+\par\noindent Key architectural contrast (\FigRef[b]{Fig. 3.1}):
+
+\par\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.22\tblavail}%
+\setlength{\wB}{0.39\tblavail}%
+\setlength{\wC}{0.39\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Basis} &
+\multicolumn{1}{M{\wB}|}{Dual-Spin Satellite (e.g., Intelsat VI)} &
+\multicolumn{1}{M{\wC}|}{3-Axis Body-Stabilized (Modern GEO)} \\
+\hline
+Attitude Mechanism & Rapid drum spin provides passive gyroscopic rigidity; bearing motor de-spins antenna shelf & Fixed bus stabilized via internal Pitch, Roll \& Yaw momentum/reaction wheels + micro-thrusters \\
+\hline
+Solar Array & Cylindrical solar cells wrapped around outer drum ($\sim 32\%$ illuminated at once) & Huge flat deployable solar wings actively rotated to face Sun ($\sim 100\%$ efficiency) \\
+\hline
+Power \& Payload & Limited DC power ($\le 2\text{ kW}$) & Supports massive multi-transponder payloads ($10\text{--}25\text{ kW}$) \\
+\hline
+Mechanical Wear & Bearing assembly rotates continuously in vacuum & Wheels operate sealed inside bus; zero large rotary joints \\
+\hline
+\end{tabular}
+\endgroup
+
+\par\noindent \textit{(Parts (b) and (c) of MAKAUT 2023--24 Q9 on Link Design \& Rain Attenuation are solved in Module 5 \QRef{q:m5_linkdesign}{Q.6}.)}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5+5 = 10 Marks (Split Overlaps)}{MAKAUT 2023--24 Q7(b), 2023--24 Q11(a)}
+  {What are the attitude and orbit control system? Explain how these perform their functions. \QuestionOR What is attitude control subsystem? Explain how it perform its function.}
+\QLabel{q:m3_aocs_full}
+
+\QuickIntro{The \textbf{Attitude and Orbit Control System (AOCS)} maintains exact spacecraft orientation (\textbf{Attitude} along Roll, Pitch, Yaw) and keeps the satellite inside its assigned orbital slot (\textbf{Station-Keeping}) against space perturbations (\FigRef{Fig. 3.1}).}
+
+\par\noindent The two distinct control loops of AOCS operate as follows (\FigRef[b]{Fig. 3.1}):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Attitude Control Subsystem (Pointing Lock):} Keeps communication dish beams pointed toward Earth and solar arrays toward the Sun across \textbf{Roll} (East--West axis), \textbf{Pitch} (North--South axis), and \textbf{Yaw} (Earth-radial axis).
+    \begin{itemize}
+      \item \textit{Sensing:} Infrared horizon/Earth sensors, Sun sensors, Star trackers, and gyroscopes detect angular drift ($\Delta\theta \sim 0.01^\circ$).
+      \item \textit{Actuation:} Closed-loop controller spins up/down orthogonal \textbf{Reaction / Momentum Wheels} (exchange angular momentum cleanly without wasting fuel) and fires cold-gas/hydrazine thrusters when wheels saturate (\textbf{momentum dumping}).
+    \end{itemize}
+  \item \textbf{Orbit Control / Station-Keeping Subsystem (Slot Box Control):} Corrects cumulative gravitational perturbations within $\pm 0.05^\circ\text{--}\pm 0.1^\circ$ box:
+    \begin{itemize}
+      \item \textit{East--West Station-Keeping:} Cancels Earth triaxiality ($J_2/J_{22}$) \& solar radiation pressure drift via small longitudinal thruster burns every few weeks.
+      \item \textit{North--South Station-Keeping:} Fires inclination thrusters to counter $\approx 0.86^\circ/\text{yr}$ Moon/Sun out-of-plane drift (consumes $> 80\%$ of total satellite fuel!).
+    \end{itemize}
+\end{enumerate}
+
+\par\noindent \textit{(Parts (a),(c) of 2023--24 Q7 covered in \QRef{q:m2_q7b}{Module 2 Q.7}; Parts (b),(c) of 2023--24 Q11 covered in \QRef{q:m5_friis}{Module 5 Q.7}.)}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5+10 = 15 Marks / 15 Marks}{MAKAUT 2023--24 Q8, 2024--25 Q8}
+  {(a) Draw the block diagram of an earth station.\\
+   (b) Describe the telemetry, tracking and command facilities of a satellite communication system. \QuestionOR Draw the block diagram of a Communication satellite and state the function of each block in brief.}
+\QLabel{q:m3_bus_es}
+
+\SubPart{(a)}{Block Diagram of Earth Station \& Communication Satellite Bus}{8 Marks}
+\QuickIntro{A \textbf{Communication Satellite Bus} integrates Power, AOCS, Thermal, and TTC\&M support modules around the RF \textbf{Payload}, communicating bidirectionally with the \textbf{Earth Station} baseband--IF--RF--antenna chain (\FigRef[a]{Fig. 3.1}).}
+
+\par\noindent Functional blocks of both Space Segment and Ground Earth Station (\FigRef[a]{Fig. 3.1}):
+\begin{itemize}
+  \item \textbf{Space Segment (Satellite Bus + Payload):} (1) \textit{Communication Payload}: RX Antenna $\to$ Input Mux/BPF $\to$ LNA $\to$ Frequency Translator $\to$ TWTA/SSPA $\to$ TX Antenna; (2) \textit{Power Subsystem}: Solar panels + eclipse batteries; (3) \textit{AOCS}: Pointing \& station-keeping; (4) \textit{TTC\&M}: Health monitoring \& commands; (5) \textit{Thermal Control}: MLI blankets, heat pipes \& radiators.
+  \item \textbf{Earth Station Architecture (Ground Segment):}
+    \begin{itemize}
+      \item \textit{TX Chain:} Terrestrial Trunk/MUX $\to$ Baseband Modulator ($70/140\text{ MHz IF}$) $\to$ Upconverter ($\to 6/14\text{ GHz}$) $\to$ High-Power Amplifier (Klystron/TWT HPA) $\to$ Diplexer $\to$ Cassegrain Parabolic Dish.
+      \item \textit{RX Chain:} Cassegrain Dish $\to$ Feedhorn/Diplexer $\to$ LNA/LNB $\to$ Downconverter ($\to \text{IF}$) $\to$ Demodulator/FEC Decoder $\to$ Terrestrial Network.
+    \end{itemize}
+\end{itemize}
+
+\PackedFigure[0.95\linewidth]{fig_m3_bus_ttcm_aocs.png}{Fig. 3.1}
+  {(a) End-to-end Communication Satellite Space Segment Bus linked to Ground Earth Station; (b) Dual-Spin vs.\ 3-Axis AOCS stabilization.\ExamDrawable}
+
+\SubPart{(b)}{Telemetry, Tracking, Command \& Monitoring (TTC\&M) Facilities}{7 Marks}
+\QuickIntro{The \textbf{TTC\&M subsystem} acts as the mission nerve center linking the spacecraft and ground control center---collecting health telemetry, measuring range/angles, and executing ground commands (\FigRef[a]{Fig. 3.1}).}
+
+\par\noindent \QuestionRef{q:m3_ttcm_full}{Q.5(a)} \;|\; \textit{Full unified TTC\&M breakdown (overlapping 2024--25 Q10(a)) is presented next in \QRef{q:m3_ttcm_full}{Q.5(a)}.}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{10+5 = 15 Marks}{MAKAUT 2024--25 Q10}
+  {(a) Draw the block diagram of a TTC\&M subsystem of a Communication satellite and explain its operation.\\
+   (b) Discuss about the power subsystem of a Communication satellite.}
+
+\SubPart{(a)}{TTC\&M Subsystem Architecture \& Operations}{10 Marks}
+\QLabel{q:m3_ttcm_full}
+\QuickIntro{The \textbf{TTC\&M} network manages orbital safety and health across four distinct pillars: \textbf{Telemetry} (sat $\to$ ground sensors), \textbf{Tracking} (slant range \& look angles), \textbf{Command} (encrypted ground $\to$ sat instructions), and \textbf{Monitoring} (transponder RF quality).}
+
+\par\noindent Detailed operation of each TTC\&M function (\FigRef[a]{Fig. 3.1}):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Telemetry (Space $\to$ Ground Health Data):} Hundreds of sensors monitor battery voltage, fuel pressure, TWTA cathode temperature, and attitude errors $\to$ Time-Division Multiplexed (TDM) $\to$ PCM/PSK modulated onto a continuous low-bit-rate RF beacon (e.g., S-band or C/Ku edge band).
+  \item \textbf{Tracking (Orbital Determination):} Ground stations determine exact satellite $(x,y,z)$ coordinates via (i) \textit{Precision Azimuth/Elevation Monopulse Angles}, (ii) \textit{Tone/PRN Code Ranging} (measuring two-way delay $t \implies d = ct/2$), and (iii) \textit{Range-Rate Doppler Tracking}.
+  \item \textbf{Command (Ground $\to$ Space Control):} Encrypted digital instructions fire thrusters, switch redundant TWTAs, steer spot beams, or turn off eclipse heaters. Commands follow \textbf{execute-before-verify} (up-linked, echoed back down via telemetry for ground verification, then triggered by an ``execute'' tone!).
+  \item \textbf{Monitoring (Payload QA):} Specialized Carrier Spectrum Monitors verify EIRP, center frequency stability, polarization isolation, and unauthorized transponder carriers 24/7.
+\end{enumerate}
+
+\SubPart{(b)}{Spacecraft Electrical Power Subsystem}{5 Marks}
+\QuickIntro{The \textbf{Power Subsystem} harvests DC electrical energy continuously from sunlight using \textbf{photovoltaic solar arrays}, regulates bus voltage, and stores energy in secondary batteries to survive orbital eclipses.}
+
+\par\noindent Core components, energy balance, and sizing considerations:
+\begin{itemize}
+  \item \textbf{Primary Source (Solar Arrays):} Multi-junction GaAs/Silicon cells ($\sim 22\text{--}30\%$ efficiency) mounted on sun-tracking paddles (3-axis) or wrapped on spinning drums (dual-spin), sized cleanly for \textbf{End-of-Life (EOL)} output after $15\text{ yrs}$ of cosmic radiation degradation ($\sim 15\text{--}25\%$).
+  \item \textbf{Energy Storage (Eclipse Batteries):} Ni--Cd (legacy), $\text{Ni--H}_2$, or high-energy-density \textbf{Lithium-Ion} battery packs sustain full transponder \& heater loads during up to $69.4\text{ min}$ Equinox eclipses, automatically recharged during sunlit hours.
+  \item \textbf{Power Conditioning \& Control Units (PCU):} Shunt/series regulators maintain fixed bus voltage (typically $28\text{ V}$, $50\text{ V}$, or $100\text{ V}$ regulated DC) and isolate faulted loads.
+\end{itemize}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{3+4+8 = 15 Marks}{MAKAUT 2022--23 Q11}
+  {(a) Name the two different types of transponders and what is the major difference between them.\\
+   (b) What are the functional blocks of a Bent pipe transponder and explain the functions of each block.\\
+   (c) Draw and explain Single conversion transponder and Double conversion transponder.}
+
+\SubPart{(a)}{Bent-Pipe (Transparent) vs.\ Regenerative Transponders}{3 Marks}
+\QuickIntro{The two primary satellite transponder architectures are \textbf{Transparent (Bent-Pipe) Transponders} and \textbf{Regenerative (On-Board Processing) Transponders}; their core difference is whether signals remain analog RF or get demodulated to digital baseband onboard (\FigRef{Fig. 3.2}).}
+
+\par\noindent Fundamental architectural distinction (\FigRef[a]{Fig. 3.2} vs.\ \FigRef[b]{Fig. 3.2}):
+\begin{itemize}
+  \item \textbf{Bent-Pipe (Frequency-Translating):} Amplifies, frequency-shifts, and re-transmits without demodulation; cheap, modulation-agnostic, \textbf{but adds uplink thermal noise onto downlink}.
+  \item \textbf{Regenerative (Digital OBP):} Demodulates to baseband bits, runs Forward Error Correction (FEC) \& packet routing, and re-modulates cleanly onto a fresh downlink carrier---decoupling uplink and downlink SNR!
+\end{itemize}
+
+\SubPart{(b)}{Functional Blocks of a Bent-Pipe Transponder}{4 Marks}
+\QLabel{q:m3_transp_full}
+\QuickIntro{A \textbf{Bent-Pipe 6/4~GHz Transponder} routes incoming broadband microwave channels through five core analog RF stages---amplification, channelization, frequency downconversion, and high-power amplification (\FigRef[a]{Fig. 3.2}).}
+
+\par\noindent The sequential RF signal chain proceeds as follows (\FigRef[a]{Fig. 3.2}):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Input Bandpass Filter (BPF):} Selects the full $500\text{ MHz}$ uplink window ($5.925\text{--}6.425\text{ GHz}$) while rejecting out-of-band interference.
+  \item \textbf{Low-Noise Amplifier (LNA):} Amplifies picowatt received RF signals ($\sim 20\text{--}30\text{ dB}$ gain) while adding minimal receiver noise ($T_{\text{RF}}$).
+  \item \textbf{Downconverter Mixer ($-2.225\text{ GHz}$ LO):} Translates $6\text{ GHz}$ uplink signals cleanly down to $4\text{ GHz}$ downlink ($f_{\text{down}} = f_{\text{up}} - 2.225\text{ GHz}$) without altering modulation.
+  \item \textbf{Input Multiplexer / Channel BPF:} Splits the $500\text{ MHz}$ spectrum into twelve individual $36\text{ MHz}$ transponder channels ($4\text{ MHz}$ guard bands).
+  \item \textbf{High-Power Amplifier (TWTA / SSPA) + Output Mux:} Boosts each $36\text{ MHz}$ carrier to $\sim 10\text{--}150\text{ W}$ RF power and combines channels into the transmit dish.
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m3_transponder_architectures.png}{Fig. 3.2}
+  {(a) Single-conversion 6/4~GHz Bent-Pipe transparent transponder; (b) Regenerative On-Board Processing (OBP) transponder.\ExamDrawable}
+
+\SubPart{(c)}{Single-Conversion vs.\ Double-Conversion Transponder}{8 Marks}
+\QuickIntro{\textbf{Single-conversion transponders} shift uplink directly to downlink in \textbf{one mixer hop} (ideal for C-band $6 \to 4\text{ GHz}$), whereas \textbf{Double-conversion transponders} convert $\text{RF}_{\text{up}} \to \text{IF} \to \text{RF}_{\text{down}}$ in \textbf{two steps} for razor-sharp selectivity at Ku/Ka-bands.}
+
+\par\noindent Architectural operation and clear engineering trade-offs:
+\begin{itemize}
+  \item \textbf{Single-Conversion Transponder (e.g., $6/4\text{ GHz}$):} One Local Oscillator ($2.225\text{ GHz}$) converts $5.925\text{--}6.425\text{ GHz}$ directly to $3.7\text{--}4.2\text{ GHz}$ (\FigRef[a]{Fig. 3.2}). \textit{Advantage:} Lower mass, zero IF filter complexity, fewest spurious mixer products. \textit{Limitation:} Difficult to achieve sharp channel filtering directly at $\sim 12\text{--}20\text{ GHz}$.
+  \item \textbf{Double-Conversion Transponder (e.g., $14/12\text{ GHz}$ Ku-Band):}
+    \begin{enumerate}[label=\textbf{Stage \arabic*:}, leftmargin=4.2em]
+      \item \textit{First Downconversion:} $14\text{ GHz}$ LNA output mixes with LO$_1$ down to a standard Intermediate Frequency ($\text{IF} \approx 1\text{--}2\text{ GHz}$), where sharp SAW/cavity bandpass filters reject adjacent channels easily.
+      \item \textit{Second Upconversion:} Amplified IF mixes with LO$_2$ up to $11.7\text{--}12.2\text{ GHz}$ for TWTA transmission.
+    \end{enumerate}
+\end{itemize}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{5+5+5 = 15 Marks}{MAKAUT 2025--26 Q11}
+  {(a) Explain the bathtub curve for probability of failure and prove that reliability of a device decreases exponentially with time.\\
+   (b) What is redundancy and why is it necessary for the satellite sub system?\\
+   (c) Draw the block diagram of satellite showing various subsystems.}
+
+\SubPart{(a)}{Bathtub Curve \& Exponential Reliability Derivation}{5 Marks}
+\QuickIntro{Electronic spacecraft hardware exhibits three distinct life-cycle failure regimes forming a classic \textbf{Bathtub Curve} (\FigRef[a]{Fig. 3.3}); inside the flat Useful-Life window where hazard rate $\lambda$ is constant, device reliability decays exponentially as $R(t) = e^{-\lambda t}$.}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Three Phases of the Bathtub Failure-Rate Curve ($\lambda(t)$ vs.\ $t$, \FigRef[a]{Fig. 3.3}):}
+    \begin{itemize}
+      \item \textit{Infant Mortality (Burn-In Phase):} High initial failure rate dropping sharply as defective solder joints and semiconductor flaws fail early during ground screening.
+      \item \textit{Useful Life (Constant Hazard $\lambda(t) = \lambda$):} Long flat trough across the $15\text{-year}$ orbital mission where rare random cosmic-ray or stress failures occur at constant rate $\lambda$.
+      \item \textit{Wear-Out Phase (End-of-Life):} Failure rate climbs rapidly as solar cells, thruster valves, and TWTA cathodes degrade past design life.
+    \end{itemize}
+  \item \textbf{Proof of Exponential Reliability Decay ($R(t) = e^{-\lambda t}$):}
+    By definition, instantaneous hazard (failure) rate $\lambda(t)$ equals the fractional decrease rate of reliability $R(t)$:
+    \[
+      \lambda(t) = -\frac{1}{R(t)}\,\frac{dR(t)}{dt}
+    \]
+    For the useful-life regime $\lambda(t) = \lambda = \text{constant}$, separating variables and integrating from $t = 0$ ($R(0) = 1$) gives:
+    \begin{align*}
+      \int_{1}^{R(t)} \frac{dR}{R} &= -\int_{0}^{t} \lambda\,dt \\
+      \ln R(t) &= -\lambda t \implies \boxed{R(t) = e^{-\lambda t}}
+    \end{align*}
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m3_bathtub_reliability.png}{Fig. 3.3}
+  {(a) Satellite subsystem Bathtub failure-rate curve $\lambda(t)$; (b) Exponential reliability decay vs.\ parallel redundant survival gain.\ExamDrawable}
+
+\SubPart{(b)}{Redundancy \& Why It Is Necessary in Satellite Subsystems}{5 Marks}
+\QuickIntro{\textbf{Redundancy} embeds duplicate backup modules alongside primary hardware so a single random failure never cripples the spacecraft; in unserviceable GEO orbit, parallel redundancy boosts survival probability from $R$ up to \textbf{$R_p = 1 - (1-R)^2$} (\FigRef[b]{Fig. 3.3}).}
+
+\par\noindent Why redundancy is critical and how satellite buses implement it:
+\begin{itemize}
+  \item \textbf{Zero In-Orbit Physical Repair:} Unlike terrestrial fiber repeaters, once launched to $35{,}786\text{ km}$, no technician can replace a blown LNA or TWTA.
+  \item \textbf{Series Failure Fragility vs.\ Parallel Boost:} For $N$ series units, total reliability drops multiplicatively ($R_{\text{sys}} = \prod R_i$); placing two units in parallel lifts reliability to $R_p = 1 - (1 - R)^2$ (e.g., $R = 0.8 \implies R_p = 0.96$).
+  \item \textbf{Standby Ring ($k$-for-$n$) Redundancy:} Payloads pack spare TWTAs ($14\text{-for-}12$ rings) and dual hot/cold TTC\&M decoders switched instantly via coaxial waveguide relays on ground command.
+\end{itemize}
+
+\SubPart{(c)}{Block Diagram of Satellite Showing Various Subsystems}{5 Marks}
+\QuickIntro{A satellite integrates five major spacecraft bus \& payload subsystems---Payload Transponders, Power, AOCS, TTC\&M, and Thermal Control---linking with ground Earth stations (\FigRef[a]{Fig. 3.1}).}
+
+\par\noindent \QuestionRef{q:m3_bus_es}{Q.4} \;|\; \textit{Full labeled Space Segment + Earth Station block diagram (\FigRef[a]{Fig. 3.1}) and subsystem functions are covered in \QRef{q:m3_bus_es}{Q.4}.}
+
+\end{document}

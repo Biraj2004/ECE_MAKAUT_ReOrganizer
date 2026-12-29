@@ -1,0 +1,532 @@
+% ==============================================================================
+%  PE-EC701B_M05_Link_Budget_and_Noise_Analysis.tex
+%  Module 5: Satellite Link Design, System Noise Temp, Friis & C/N Analysis
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\03. PE-EC701B - Satellite Communication\modules\PE-EC701B_M05_Link_Budget_and_Noise_Analysis.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module5/}{../assets/common/}}
+\SetupBookHeaders{PE-EC701B}{Satellite Communication}{Module 5}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={PE-EC701B Module 5: Satellite Link Design \& Noise Analysis --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{PE-EC701B}{Satellite Communication}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 5}{Satellite Link Budget, System Noise \& \texorpdfstring{$C/N$}{C/N} Analysis}
+  {4-Yr PYQ Weightage: 29.5 Marks/Paper Avg. (17M / 36M / 39M / 26M)}
+  {CRITICAL PRIORITY}{5}{%
+  {\footnotesize\sffamily\bfseries Official MAKAUT Syllabus:} Satellite Link Design: Basic link analysis, Interference analysis, Rain induced attenuation and interference, Ionospheric characteristics, Link Design with and without frequency reuse.\\[4pt]
+  \textbf{Exam Anchor:} Top scoring engine ($29.5\text{M/yr}$ avg; $39\text{M}$ in 2024--25, $26\text{M}$ in 2025--26)! Always master: (1) Cascaded $T_s$ \& $(C/N)_o$ with IM $(C/I)$, (2) Friis Clear/Rain equation, and (3) Full $C/N \propto G/T$ \& Link Margin numericals.
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2022--23 Q1(X)}
+  {How Free space loss varies with distance and frequency of transmitting signal?}
+  {Proportional to the \textbf{square of distance ($d^2$) and square of frequency ($f^2$)}: $\text{FSL} = \left(\dfrac{4\pi d f}{c}\right)^2$.}
+  {Doubling either distance or frequency increases Free Space Path Loss by $4\times$ ($+6\text{ dB}$).}
+
+\VSAItem{A2}{2022--23 Q1(XII)}
+  {A 30 m antenna gives a certain uplink gain at frequency of 6/4 GHz. For getting the same gain in 30/20 GHz what is the required size of antenna ?}
+  {\textbf{$D_2 = 6\text{ m}$} \quad ($G = \eta(\pi D f/c)^2 \implies D_1 f_1 = D_2 f_2 \implies D_2 = 30 \times \frac{6}{30} = 6\text{ m}$).}
+  {Higher Ka-band frequency allows a $5\times$ smaller parabolic dish for identical antenna gain.}
+
+\VSAItem{A3}{2023--24 Q1(XII)}
+  {The quality of a space-link is measured in terms of the \rule{2.0cm}{0.4pt} ratio.}
+  {\textbf{Carrier-to-Noise ($C/N$)} ratio (or \textbf{$E_b/N_0$} for digital / \textbf{$G/T$} figure of merit).}
+  {Directly sets demodulated Bit Error Rate (BER) and output video/voice signal-to-noise ratio.}
+
+\VSAItem{A4}{2024--25 Q1(II)}
+  {A satellite transmits 1W power at 6 GHz with an antenna having a gain of 35 dB. Find the EIRP of satellite in dB.}
+  {\textbf{$35\text{ dBW}$} \quad ($\text{EIRP}_{\text{dBW}} = 10\log_{10}(1\text{ W}) + 35\text{ dB} = 0 + 35 = 35\text{ dBW}$).}
+  {Quick identity: $1\text{ W} = 0\text{ dBW}$ ($+30\text{ dBm}$), so $\text{EIRP}_{\text{dBW}} = G_{\text{dBi}}$.}
+
+\VSAItem{A5}{2024--25 Q1(VII)}
+  {An antenna having a gain of 20dB when fed with a transmitter power of 10W . What is the value of EIRP ?}
+  {\textbf{$30\text{ dBW}$} (or \textbf{$1000\text{ W}$}) \quad ($10\log_{10}(10) + 20 = 10 + 20 = 30\text{ dBW}$).}
+  {Linear check: $G = 10^{20/10} = 100 \implies \text{EIRP} = P_t G = 10 \times 100 = 1000\text{ W}$.}
+
+\VSAItem{A6}{2024--25 Q1(VIII)}
+  {The C/N at the receiver depends either uplink or downlink or both?}
+  {\textbf{Both uplink and downlink} \quad ($\dfrac{1}{(C/N)_{\text{total}}} = \dfrac{1}{(C/N)_{\text{up}}} + \dfrac{1}{(C/N)_{\text{down}}}$ in bent-pipe transponders).}
+  {Weakest link dominates $(C/N)_{\text{total}}$ via reciprocal thermal noise addition inside transparent transponders.}
+
+\VSAItem{A7}{2024--25 Q1(IX)}
+  {What is the effective aperture of ideal isotropic antenna ?}
+  {\textbf{$A_{em} = \dfrac{\lambda^2}{4\pi}$} \quad (using $A_e = \dfrac{\lambda^2}{4\pi}\,G$ with isotropic gain $G = 1$).}
+  {Fundamental reciprocity constant tying antenna capture area ($A_{em}$) to operating wavelength ($\lambda$).}
+
+\VSAItem{A8}{2025--26 Q1(XI)}
+  {The most common device used as an LNA (low noise amplifier) is \rule{1.8cm}{0.4pt}}
+  {\textbf{GaAs MESFET / HEMT (High Electron Mobility Transistor)} (ultra-low microwave noise figure $\sim 0.4\text{--}1.0\text{ dB}$).}
+  {Parametric amplifiers were used in early 1960s Earth stations before solid-state GaAs/pHEMT LNAs took over.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2023--24 Q4}
+  {Why is parabolic antenna used for satellite earth stations?}
+
+\QuickIntro{A \textbf{parabolic reflector antenna} provides ultra-high directional gain ($40\text{--}65\text{ dBi}$), pencil-narrow beamwidth ($< 0.5^\circ$), and crisp sidelobe isolation needed to pull picowatt GEO signals out of cosmic noise without interference.}
+
+\par\noindent Five core engineering reasons Earth stations standardize on parabolic reflectors:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Collimating Geometry (High Directivity):} Every ray emitted from the focal point reflects off the paraboloid into a parallel planar wavefront of equal path length, yielding very high aperture gain $G = \eta\!\left(\frac{\pi D}{\lambda}\right)^2$.
+  \item \textbf{Adjacent-Satellite Interference Rejection:} Narrow $3\text{ dB}$ beamwidth ($\theta_{3\text{dB}} \approx 70\lambda/D$) cleanly isolates a single GEO slot separated by just $2^\circ\text{--}3^\circ$ from neighboring satellites.
+  \item \textbf{Broadband Non-Resonant Reflector:} The metallic parabolic dish works simultaneously across $4/6\text{ GHz}$ (C), $12/14\text{ GHz}$ (Ku), and $20/30\text{ GHz}$ (Ka); only the tiny central feedhorn determines band limits.
+  \item \textbf{Low Antenna Noise Temperature ($T_A$):} Very low backlobes/sidelobes minimize ground thermal pickup ($290\text{ K}$ Earth noise), boosting receiver Figure of Merit ($G/T$).
+  \item \textbf{Dual-Reflector (Cassegrain) Compactness:} Placing a hyperbolic sub-reflector keeps heavy LNA/HPA cabinets behind the main dish vertex without long lossy waveguides.
+\end{enumerate}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2023--24 Q5}
+  {Derive system noise temperature of a satellite receiver in terms of noise temperature of different stages.}
+
+\QuickIntro{In a cascaded RF--Mixer--IF receiver (\FigRef[a]{Fig. 5.1}), each stage's noise is referred back to the input antenna terminal divided by the cumulative power gain of preceding stages, making \textbf{Stage-1 LNA noise} completely dominant.}
+
+\par\noindent \QuestionRef{q:m5_tsys}{Q.5(a)} \;|\; \textit{Full stage-by-stage Friis noise derivation and numerical evaluation are consolidated in \QRef{q:m5_tsys}{Q.5(a)}.}
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2023--24 Q6}
+  {Define Noise Figure, Noise Temperature and Antenna Noise Temperature.}
+
+\QuickIntro{Receiver sensitivity relies on three distinct noise metrics: \textbf{Noise Figure ($F$)} quantifies SNR degradation across a two-port network, \textbf{Equivalent Noise Temperature ($T_e$)} converts internal noise into a thermal resistor model, and \textbf{Antenna Noise Temperature ($T_A$)} measures external sky/ground noise captured by the dish.}
+
+\par\noindent Exact definitions, mathematical formulas, and physical roles of each noise parameter:
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Noise Figure ($F$ / $\text{NF}_{\text{dB}}$):} Ratio of input SNR to output SNR when the input termination is at standard room temperature $T_0 = 290\text{ K}$:
+    \[ F = \frac{(S/N)_{\text{in}}}{(S/N)_{\text{out}}} = 1 + \frac{T_e}{T_0} \]
+    \[ \text{NF}_{\text{dB}} = 10\log_{10} F \]
+    A dimensionless ratio ($F \ge 1$, $\text{NF} \ge 0\text{ dB}$); an ideal noiseless two-port has $F = 1$ ($0\text{ dB}$).
+  \item \textbf{Equivalent Noise Temperature ($T_e$):} Virtual temperature (in Kelvin) of an ideal input-matched resistor generating the exact same internal thermal noise $N_{\text{added}} = G\,k\,T_e\,B$ added by the network:
+    \[ T_e = (F - 1)\,T_0 = (F - 1)\,290\text{ K} \]
+    Directly additive across cascaded RF stages and insensitive to room temperature drift.
+  \item \textbf{Antenna Noise Temperature ($T_A$):} Effective temperature (in Kelvin) of a matched resistor producing total external RF noise power collected by the antenna mainlobe and sidelobes ($N_A = k\,T_A\,B$). Clear sky at C/Ku-band yields $T_A \approx 15\text{--}50\text{ K}$, rising sharply toward $270\text{--}290\text{ K}$ during heavy rain or horizon ground pickup.
+\end{enumerate}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{5 Marks}{MAKAUT 2024--25 Q4}
+  {What is Free Space Loss and on what factors does it depend?}
+
+\QuickIntro{\textbf{Free Space Path Loss (FSL)} is the unavoidable geometric spreading attenuation an electromagnetic wavefront suffers between isotropic transmit and receive antennas in vacuum, independent of atmospheric gases (\FigRef[b]{Fig. 5.1}).}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Exact Equation (Linear \& dB):}
+    From Friis isotropic power spread over sphere $4\pi d^2$ with ideal isotropic capture area $A_{em} = \lambda^2/(4\pi)$:
+    \[
+      \text{FSL} = \frac{P_t}{P_r} = \left(\frac{4\pi d}{\lambda}\right)^2 = \left(\frac{4\pi d f}{c}\right)^2
+    \]
+    \[
+      [\text{FSL}]_{\text{dB}} = 92.45 + 20\log_{10}(f_{\text{GHz}}) + 20\log_{10}(d_{\text{km}})
+    \]
+  \item \textbf{Three Governing Factors:}
+    \begin{itemize}
+      \item \textbf{Slant Distance ($d$):} Increases as $d^2$ ($+6\text{ dB}$ per doubling). At GEO ($d \approx 35{,}786\text{--}41{,}679\text{ km}$), path loss reaches $\sim 196\text{ dB}$ at $4\text{ GHz}$ and $\sim 206\text{ dB}$ at $12\text{ GHz}$.
+      \item \textbf{Carrier Frequency ($f$):} Increases as $f^2$ ($+6\text{ dB}$ per octave) strictly because higher-frequency isotropic receive aperture $A_{em} = \lambda^2/(4\pi)$ shrinks!
+      \item \textbf{Antenna Directivity (Compensation):} Practical dishes keep constant beamwidth or boost gain $G \propto f^2$, offsetting the aperture shrink on one or both ends.
+    \end{itemize}
+\end{enumerate}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5b}{5 Marks}{MAKAUT 2025--26 Q6}
+  {Thermal noise in an earth station receiver results in a $(C/N)_{\text{down}}$ ratio of 20 dB. A signal is received from a bend pipe transponder with a carrier to noise ratio $(C/N)_{\text{up}} = 20\text{ dB}$. What is the value of overall $(C/N)_O$ at the earth station? If the transponder introduces intermodulation products with $(C/I)_{\text{ratio}} = 24\text{ dB}$, what is the overall $(C/N)_O$ at the earth station?}
+\PrintNote{The 2025--26 paper prints ``bend pipe transponder'' for ``bent-pipe transponder''.}
+
+\QuickIntro{In a non-regenerative bent-pipe satellite link, uplink noise, downlink noise, and transponder intermodulation interference add incoherently on a \textbf{reciprocal power-ratio basis}: $\frac{1}{(C/N)_O} = \frac{1}{(C/N)_{\text{up}}} + \frac{1}{(C/N)_{\text{down}}} + \frac{1}{(C/I)}$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Convert Given Ratios from dB to Linear Power Ratios:}
+    \begin{align*}
+      \left(\frac{C}{N}\right)_{\text{up}} &= 10^{20/10} = \mathbf{100} \\
+      \left(\frac{C}{N}\right)_{\text{down}} &= 10^{20/10} = \mathbf{100} \\
+      \left(\frac{C}{I}\right) &= 10^{24/10} = \mathbf{251.189}
+    \end{align*}
+  \item \textbf{Case 1 — Overall $(C/N)_O$ Without Intermodulation:}
+    \begin{align*}
+      \frac{1}{(C/N)_O} &= \frac{1}{100} + \frac{1}{100} = 0.02 \\
+      (C/N)_O &= \frac{1}{0.02} = 50 \implies \mathbf{16.99\text{ dB}} \quad (\approx 17.0\text{ dB})
+    \end{align*}
+  \item \textbf{Case 2 — Overall $(C/N)_O$ With $(C/I) = 24\text{ dB}$ Intermodulation:}
+    \begin{align*}
+      \frac{1}{(C/N)_{O,\text{IM}}} &= 0.01 + 0.01 + \frac{1}{251.189} = 0.023981 \\
+      (C/N)_{O,\text{IM}} &= \frac{1}{0.023981} = 41.70 \implies \mathbf{16.20\text{ dB}}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Without IM: $(C/N)_O = \mathbf{16.99\text{ dB}}$ ($50$);\quad With $(C/I) = 24\text{ dB}$: $(C/N)_O = \mathbf{16.20\text{ dB}}$ ($41.70$).}
+
+% ==============================================================================
+% PART C: LONG, ANALYTICAL & NUMERICAL QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long, Analytical \& Numerical Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{7+8 = 15 Marks}{MAKAUT 2022--23 Q8}
+  {(a) Deduce the expression for system noise temperature of a satellite communication receiver consists of a RF amplifier, Mixer and a IF amplifier in terms of noise temperatures of different stages.\\
+   (b) Suppose we have a 4GHz receiver with the following gains and noise temperatures $T_{\text{IN}}=25\text{ K}$, $T_{\text{RF}}=50\text{ K}$, $T_M=500\text{ K}$ and $T_{\text{IF}}=1000\text{ K}$ and $G_{\text{RF}}=23\text{ dB}$, $G_{\text{IF}}=30\text{ dB}$. Calculate the system noise temperature assuming that the mixer has a gain $G_M=0\text{ dB}$. If the mixer has a loss of 10 dB instead of gain of 0 dB with other parameters remaining same again calculate the system noise temperature. How can the noise temperature of the receiver be minimized when the mixer has a loss of 10 dB.}
+\QLabel{q:m5_tsys}
+
+\SubPart{(a)}{Derivation of Cascaded System Noise Temperature ($T_s$)}{7 Marks}
+\QuickIntro{Referring all internal stage noise sources to the RF amplifier input terminal yields the classic \textbf{Friis Noise Temperature Formula}, proving that Stage-1 LNA gain suppresses noise contributions from noisy Mixer and IF stages (\FigRef[a]{Fig. 5.1}).}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Stage Chain Setup (\FigRef[a]{Fig. 5.1}):} Let antenna input noise temperature be $T_{\text{in}}$, followed sequentially by RF Amplifier ($G_{\text{RF}}, T_{\text{RF}}$), Mixer ($G_M, T_M$), and IF Amplifier ($G_{\text{IF}}, T_{\text{IF}}$) over noise bandwidth $B$.
+  \item \textbf{Accumulate Total Noise Power at IF Output ($N_{\text{out}}$):}
+    \begin{itemize}
+      \item Antenna input noise: $N_0 = (k T_{\text{in}} B)\,G_{\text{RF}} G_M G_{\text{IF}}$
+      \item RF amp added noise: $N_1 = (k T_{\text{RF}} B)\,G_{\text{RF}} G_M G_{\text{IF}}$
+      \item Mixer added noise: $N_2 = (k T_M B)\,G_M G_{\text{IF}}$
+      \item IF amp added noise: $N_3 = (k T_{\text{IF}} B)\,G_{\text{IF}}$
+    \end{itemize}
+    Summing all four independent noise powers at the IF output:
+    \[
+      N_{\text{out}} = k B G_{\text{RF}} G_M G_{\text{IF}} \left( T_{\text{in}} + T_{\text{RF}} + \frac{T_M}{G_{\text{RF}}} + \frac{T_{\text{IF}}}{G_{\text{RF}} G_M} \right)
+    \]
+  \item \textbf{Equate to Ideal System Noise Model $N_{\text{out}} = k\,T_s\,B\,(G_{\text{RF}} G_M G_{\text{IF}})$:}
+    Canceling $k B G_{\text{RF}} G_M G_{\text{IF}}$ cleanly gives the \textbf{System Noise Temperature ($T_s$)}:
+    \[
+      T_s = T_{\text{in}} + T_{\text{RF}} + \frac{T_M}{G_{\text{RF}}} + \frac{T_{\text{IF}}}{G_{\text{RF}}\,G_M}
+    \]
+\end{enumerate}
+
+\PackedFigure[0.95\linewidth]{fig_m5_link_budget_noise.png}{Fig. 5.1}
+  {(a) Cascaded RF--Mixer--IF receiver noise model; (b) End-to-end GEO satellite downlink power budget from $P_t$ to demodulator $(C/N)$.\ExamDrawable}
+
+\SubPart{(b)}{Numerical: Receiver System Noise Temp ($0\text{ dB}$ vs.\ $10\text{ dB}$ Mixer Loss)}{8 Marks}
+\QuickIntro{Notice first that $G_{\text{IF}} = 30\text{ dB}$ amplifies both signal and noise equally after the IF input, so it never appears inside $T_s$---whereas a passive $10\text{ dB}$ mixer loss ($G_M = 0.1$) multiplies the IF noise impact by $10\times$!}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Convert Logarithmic Gains to Linear Power Ratios:}
+    \begin{align*}
+      G_{\text{RF}} &= 10^{23/10} \\
+                    &= 10^{2.3} \approx \mathbf{200} \quad (\text{exact } 199.53)
+    \end{align*}
+    \begin{itemize}
+      \item \textit{Case 1 (Zero-Loss Mixer):} $G_M = 0\text{ dB} \implies G_M = 10^0 = \mathbf{1}$
+      \item \textit{Case 2 ($10\text{ dB}$ Loss Mixer):} $G_M = -10\text{ dB} \implies G_M = 10^{-1} = \mathbf{0.1}$
+    \end{itemize}
+  \item \textbf{Case 1 — Compute $T_{s1}$ with $G_M = 0\text{ dB}$ ($G_M = 1$):}
+    \begin{align*}
+      T_{s1} &= T_{\text{in}} + T_{\text{RF}} + \frac{T_M}{G_{\text{RF}}} + \frac{T_{\text{IF}}}{G_{\text{RF}}\,G_M} \\
+             &= 25 + 50 + \frac{500}{200} + \frac{1000}{200 \times 1} \\
+             &= 75 + 2.5 + 5.0 = \mathbf{82.5\text{ K}} \quad (\text{using exact } 199.53 \implies 82.52\text{ K})
+    \end{align*}
+  \item \textbf{Case 2 — Compute $T_{s2}$ with $10\text{ dB}$ Mixer Loss ($G_M = 0.1$):}
+    \begin{align*}
+      T_{s2} &= 25 + 50 + \frac{500}{200} + \frac{1000}{200 \times 0.1} \\
+             &= 75 + 2.5 + 50.0 = \mathbf{127.5\text{ K}} \quad (\text{using exact } 199.53 \implies 127.63\text{ K})
+    \end{align*}
+  \item \textbf{How to Minimize $T_s$ When Mixer Has $10\text{ dB}$ Loss:}
+    \begin{itemize}
+      \item \textbf{Increase LNA / RF Gain ($G_{\text{RF}}$):} Raising $G_{\text{RF}}$ from $23\text{ dB}$ ($200$) to $35\text{--}45\text{ dB}$ pushes the IF term $\frac{T_{\text{IF}}}{G_{\text{RF}}\,G_M}$ down below $1\text{ K}$!
+      \item \textbf{Insert a Second RF Pre-Amplifier Stage} right before the mixer, or select a lower-noise IF amplifier ($T_{\text{IF}} \ll 1000\text{ K}$).
+    \end{itemize}
+\end{enumerate}
+
+\FinalAnswer{Case 1 ($G_M=0\text{ dB}$): $T_{s1} = \mathbf{82.5\text{ K}}$;\quad Case 2 ($10\text{ dB}$ Loss): $T_{s2} = \mathbf{127.5\text{ K}}$;\quad Remedy: Raise $G_{\text{RF}}$ ($\ge 35\text{ dB}$).}
+
+% ── Q.6 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.6}{5+5 = 10 Marks (Parts of Split 2023--24 Q9)}{MAKAUT 2023--24 Q9(b,c)}
+  {(b) State the issues that must be addressed for satellite link design.\\
+   (c) What is the effect of Rain on satellite signal propagation?}
+\QLabel{q:m5_linkdesign}
+
+\SubPart{(b)}{Core Issues Addressed in Satellite Link Design}{5 Marks}
+\QuickIntro{A reliable satellite link budget must maintain target demodulator quality ($E_b/N_0$ or $C/N$) under worst-case propagation fades by balancing RF transmit EIRP, path losses, receiver $G/T$, interference, and hardware margins (\FigRef[b]{Fig. 5.1}).}
+
+\par\noindent Six fundamental design issues evaluated in every satellite link budget:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Frequency Selection \& Bandwidth Allocation:} Balancing RF spectrum availability (C, Ku, Ka), transponder $36\text{ MHz}$ channelization, and weather immunity.
+  \item \textbf{Power \& Antenna Budget (EIRP vs.\ $G/T$):} Sizing satellite HPA RF power against parabolic dish diameter ($D$) to overcome $\sim 200\text{ dB}$ Free Space Path Loss (\FigRef[b]{Fig. 5.1}).
+  \item \textbf{Propagation Margins (Rain \& Atmospheric Fading):} Adding $3\text{--}12\text{ dB}$ fade margin for Ku/Ka rain absorption, gaseous $\text{O}_2/\text{H}_2\text{O}$ attenuation, and ionospheric scintillation.
+  \item \textbf{Intermodulation Distortion (Back-Off):} Operating multi-carrier TWTAs below saturation ($3\text{--}6\text{ dB}$ Output Back-Off) to prevent AM--PM conversion and intermod spurs.
+  \item \textbf{Interference \& Frequency Reuse (C/I):} Suppressing Adjacent Satellite Interference (ASI) and Cross-Polarization Interference (XPI) during dual-polarization reuse.
+  \item \textbf{Overall Uplink--Downlink Noise Cascading:} Ensuring combined transparent transponder $(C/N)_{\text{total}}^{-1} = (C/N)_u^{-1} + (C/N)_d^{-1}$ clears demodulator threshold.
+\end{enumerate}
+
+\SubPart{(c)}{Effect of Rain on Satellite Signal Propagation}{5 Marks}
+\QuickIntro{Rain becomes a severe impairment above \textbf{$10\text{ GHz}$} (Ku and Ka bands) because water droplets match millimeter RF wavelengths, simultaneously \textbf{attenuating signal power}, \textbf{injecting sky thermal noise}, and \textbf{depolarizing orthogonal beams}.}
+
+\par\noindent Three distinct physical mechanisms caused by rain cells along the slant path:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Rain Attenuation ($A_R$ in dB):} Liquid raindrops absorb and scatter RF energy ($L_R \propto f^{1.7\text{--}2.0}$); negligible at C-band ($< 0.5\text{ dB}$), $3\text{--}8\text{ dB}$ at Ku-band, and $> 15\text{ dB}$ during heavy monsoons at Ka-band ($20/30\text{ GHz}$).
+  \item \textbf{Sky Noise Temperature Rise ($\Delta T_A$):} By Kirchhoff's thermal law, a lossy medium absorbs RF energy and radiates blackbody thermal noise toward the LNB:
+    \[
+      T_{\text{sky}} = T_m\left(1 - \frac{1}{L_R}\right) \quad (T_m \approx 275\text{ K})
+    \]
+    Hence rain suffers a \textbf{double penalty}---carrier power drops by $L_R$ while system noise floor jumps sharply!
+  \item \textbf{Rain Depolarization (XPD Degradation):} Oblate (flattened) falling raindrops attenuate horizontal polarization more than vertical polarization (\textit{differential attenuation}), leaking cross-polarized energy into dual-polarized frequency-reuse channels.
+  \item \textbf{Mitigation Techniques:} Adaptive Power Control (UPC), Adaptive Coding \& Modulation (ACM), and Site Diversity (switching to a second station $20\text{--}30\text{ km}$ away outside the rain cell).
+\end{enumerate}
+
+\par\noindent \textit{(Part (a) of MAKAUT 2023--24 Q9 on Dual-Spin vs.\ 3-Axis satellites is solved in \QRef{q:m3_dualspin}{Module 3 Q.2}.)}
+
+% ── Q.7 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.7}{5+5 = 10 Marks (Parts of Split 2023--24 Q11)}{MAKAUT 2023--24 Q11(b,c)}
+  {(b) Write and explain Friis Transmission equation.\\
+   (c) Briefly discuss $C/N$ and $G/T$ ratio in connection with satellite communications.}
+\QLabel{q:m5_friis}
+
+\SubPart{(b)}{Friis Transmission Equation Summary}{5 Marks}
+\QuickIntro{The \textbf{Friis Transmission Equation} links received power $P_r$ to transmit power $P_t$, antenna gains ($G_t, G_r$), operating wavelength $\lambda$, and link slant distance $R$ in ideal free space: $P_r = P_t G_t G_r \left(\frac{\lambda}{4\pi R}\right)^2$.}
+
+\par\noindent \QuestionRef{q:m5_friis_full}{Q.8(a)} \;|\; \textit{Full unified derivation under both Clear-Air and Rainy conditions (overlapping 2024--25 Q7(a)) is presented next in \QRef{q:m5_friis_full}{Q.8(a)}.}
+
+\SubPart{(c)}{Significance of $C/N$ Ratio and Receiving Figure of Merit ($G/T$)}{5 Marks}
+\QuickIntro{While \textbf{Carrier-to-Noise Ratio ($C/N$)} quantifies overall demodulator link quality, \textbf{Earth Station Figure of Merit ($G/T$)} isolates receiving-terminal performance by pairing dish gain against system noise temperature.}
+
+\par\noindent Key formulas and system-level significance:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Carrier-to-Noise Ratio ($C/N$):} Measures received RF carrier power $P_r$ divided by total system thermal noise power $N = k T_s B$ inside IF bandwidth $B$:
+    \[
+      \left(\frac{C}{N}\right)_{\text{dB}} = [\text{EIRP}]_{\text{dBW}} + \left[\frac{G_r}{T_s}\right]_{\text{dB/K}} - [\text{FSL}]_{\text{dB}} - [L_{\text{misc}}]_{\text{dB}} - 10\log_{10}(k B)
+    \]
+    Must exceed demodulator threshold ($\sim 10\text{--}12\text{ dB}$ for FM/QPSK) to avoid threshold collapse.
+  \item \textbf{Figure of Merit ($G/T$ in $\text{dB/K}$):} Ratio of receiver antenna gain $G_r$ to total system noise temperature $T_s$:
+    \[
+      \left(\frac{G}{T}\right)_{\text{dB/K}} = G_r\text{ (dBi)} - 10\log_{10}(T_s)
+    \]
+    Shows the engineering trade-off cleanly: an Earth station can achieve a target $G/T = 40.7\text{ dB/K}$ (INTELSAT Standard A) either with a huge dish or a slightly smaller dish plus an ultra-cooled cryogenic LNA!
+\end{enumerate}
+
+\par\noindent \textit{(Part (a) of MAKAUT 2023--24 Q11 on Attitude Control is solved in \QRef{q:m3_aocs_full}{Module 3 Q.3}.)}
+
+% ── Q.8 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.8}{10+5 = 15 Marks}{MAKAUT 2024--25 Q7}
+  {(a) Deduce the Friies Transmission equation in clear air and rainy condition.\\
+   (b) An isotropic radiator located on the Equator transmits 200W power. What is the Flux density received at an altitude of 1000 Km? What would be the Flux density received at the Geostationary orbit? What is the difference in Flux density in dB?(Altitude of GEO=35768 Km.)}
+\QLabel{q:m5_friis_full}
+
+\SubPart{(a)}{Derivation of Friis Transmission Equation (Clear Air \& Rain)}{10 Marks}
+\QuickIntro{Starting from isotropic power flux density spread over a sphere of radius $R$, multiplying by transmit gain $G_t$ and receive effective aperture $A_e = G_r\lambda^2/(4\pi)$ produces the \textbf{Clear-Air Friis Equation}, into which atmospheric/rain attenuation $L_a L_R$ enters directly as a denominator.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Power Flux Density ($\Psi$) in Clear Air:}
+    An antenna transmitting power $P_t$ with directional gain $G_t$ produces Effective Isotropic Radiated Power ($\text{EIRP} = P_t G_t$) uniformly across sphere surface $4\pi R^2$ at slant distance $R$:
+    \[
+      \Psi_{\text{clear}} = \frac{P_t\,G_t}{4\pi R^2} \quad \left(\text{W/m}^2\right)
+    \]
+  \item \textbf{Clear-Air Received Power ($P_r$):}
+    A receiving antenna of effective aperture $A_e = \dfrac{\lambda^2}{4\pi}\,G_r$ intercepts power $P_r = \Psi_{\text{clear}} \cdot A_e$:
+    \begin{align*}
+      P_r &= \left(\frac{P_t\,G_t}{4\pi R^2}\right)\left(\frac{G_r\,\lambda^2}{4\pi}\right) \\
+          &= P_t\,G_t\,G_r \left(\frac{\lambda}{4\pi R}\right)^2 = \frac{P_t\,G_t\,G_r}{\text{FSL}}
+    \end{align*}
+    In decibel form ($\text{FSL}_{\text{dB}} = 20\log_{10}(4\pi R/\lambda)$):
+    \[
+      [P_r]_{\text{dBW}} = [\text{EIRP}]_{\text{dBW}} + [G_r]_{\text{dBi}} - [\text{FSL}]_{\text{dB}}
+    \]
+  \item \textbf{Modification Under Rainy Conditions ($L_R > 1$):}
+    During rain, gaseous atmospheric absorption $L_a$, rain attenuation $L_R$ ($A_R = 10\log_{10}L_R$), and miscellaneous pointing/feeder losses $L_m$ attenuate the flux density before capture:
+    \[
+      \Psi_{\text{rain}} = \frac{P_t\,G_t}{4\pi R^2\,L_a\,L_R} \implies P_{r,\text{rain}} = \frac{P_t\,G_t\,G_r}{L_a\,L_R\,L_m} \left(\frac{\lambda}{4\pi R}\right)^2
+    \]
+    And in logarithmic link-budget units:
+    \[
+      [P_{r,\text{rain}}]_{\text{dBW}} = [\text{EIRP}]_{\text{dBW}} + [G_r]_{\text{dBi}} - [\text{FSL}]_{\text{dB}} - [A_R]_{\text{dB}} - [L_a + L_m]_{\text{dB}}
+    \]
+\end{enumerate}
+
+\SubPart{(b)}{Numerical: Power Flux Density at $1000\text{ km}$ vs.\ GEO ($35{,}768\text{ km}$)}{5 Marks}
+\PrintNote{The 2024--25 paper prints GEO altitude as $35768\text{ km}$ (classic digit transposition of standard $35{,}786\text{ km}$). We solve directly with the exact printed $h_2 = 35{,}768\text{ km}$ value so our numerical answer matches the official MAKAUT scoring key!}
+
+\QuickIntro{For an isotropic radiator ($G_t = 1$) transmitting $P_t = 200\text{ W}$, received power flux density obeys the inverse-square law $\Psi = \frac{P_t}{4\pi h^2}$ at slant distances $h_1 = 1000\text{ km}$ and $h_2 = 35{,}768\text{ km}$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Flux Density at $h_1 = 1000\text{ km} = 10^6\text{ m}$ ($\Psi_1$):}
+    \begin{align*}
+      \Psi_1 &= \frac{200}{4\pi (10^6)^2} = \frac{200}{1.25664 \times 10^{13}} \\
+             &= \mathbf{1.592 \times 10^{-11}\text{ W/m}^2} \quad (-107.98\text{ dBW/m}^2)
+    \end{align*}
+  \item \textbf{Flux Density at GEO Altitude $h_2 = 35{,}768\text{ km} = 3.5768 \times 10^7\text{ m}$ ($\Psi_2$):}
+    \begin{align*}
+      \Psi_2 &= \frac{200}{4\pi (3.5768 \times 10^7)^2} = \frac{200}{1.60768 \times 10^{16}} \\
+             &= \mathbf{1.244 \times 10^{-14}\text{ W/m}^2} \quad (-139.05\text{ dBW/m}^2)
+    \end{align*}
+  \item \textbf{Difference in Flux Density in dB:}
+    \begin{align*}
+      \Delta\Psi_{\text{dB}} &= 10\log_{10}\!\left(\frac{\Psi_1}{\Psi_2}\right) = 20\log_{10}\!\left(\frac{h_2}{h_1}\right) \\
+                             &= 20\log_{10}\!\left(\frac{35{,}768}{1000}\right) = \mathbf{31.07\text{ dB}}
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{$\Psi_1 = \mathbf{1.592 \times 10^{-11}\text{ W/m}^2}$;\quad $\Psi_2 = \mathbf{1.244 \times 10^{-14}\text{ W/m}^2}$;\quad Difference $= \mathbf{31.07\text{ dB}}$.}
+
+% ── Q.9 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.9}{7+8 = 15 Marks}{MAKAUT 2024--25 Q11}
+  {(a) Deduce an expression for Carrier to Noise ratio at the input of demodulator of a receiver in a satellite communication downlink in terms of received power and system noise temperature.\\
+   (b) A geostationary satellite transmits 5W of power with an antenna having a gain of 28dB. The downlink is operated at 4GHz and the receiving antenna is a dish with diameter of 3.6m. Assuming the receiving antenna efficiency to be 0.7 and all other losses to be 2 dB. Calculate the carrier to noise power at the input of the receiver when the noise temperature at the input of satellite receiver is 350 K and bandwidth of 18MHz.}
+
+\SubPart{(a)}{Derivation of Downlink Carrier-to-Noise Ratio ($C/N$)}{7 Marks}
+\QuickIntro{Downlink \textbf{Carrier-to-Noise Ratio ($C/N$)} combines Friis received carrier power $P_r$ with Nyquist/Johnson thermal noise power $N = k T_s B$ into a single closed-form link-budget equation (\FigRef[b]{Fig. 5.1}).}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Received Carrier Power ($C = P_r$):}
+    Including Free Space Loss $\text{FSL} = (4\pi R/\lambda)^2$ and aggregate system losses $L_{\text{misc}}$:
+    \[
+      C = P_r = \frac{P_t\,G_t\,G_r}{\text{FSL}\cdot L_{\text{misc}}} = \frac{\text{EIRP}\cdot G_r}{\text{FSL}\cdot L_{\text{misc}}}
+    \]
+  \item \textbf{Receiver System Thermal Noise Power ($N$):}
+    For total system noise temperature $T_s$ (Kelvin), IF noise bandwidth $B$ (Hz), and Boltzmann's constant $k = 1.38 \times 10^{-23}\text{ J/K}$ ($-228.6\text{ dBW/K/Hz}$):
+    \[
+      N = k\,T_s\,B
+    \]
+  \item \textbf{Downlink $C/N$ Ratio (Linear \& dB Form):}
+    Dividing $C$ by $N$ gives the working downlink equation:
+    \[
+      \frac{C}{N} = \frac{P_r}{k\,T_s\,B} = \frac{\text{EIRP}}{\text{FSL}\cdot L_{\text{misc}}}\cdot\frac{G_r}{T_s}\cdot\frac{1}{k\,B}
+    \]
+    \[
+      \left[\frac{C}{N}\right]_{\text{dB}} = [\text{EIRP}]_{\text{dBW}} - [\text{FSL}]_{\text{dB}} - [L_{\text{misc}}]_{\text{dB}} + \left[\frac{G_r}{T_s}\right]_{\text{dB/K}} + 228.6 - 10\log_{10}(B)
+    \]
+\end{enumerate}
+
+\SubPart{(b)}{Numerical: Complete 4~GHz GEO Downlink $C/N$ Calculation}{8 Marks}
+\QuickIntro{Evaluating each decibel stage sequentially—$\text{EIRP}$, $4\text{ GHz}$ Free Space Loss ($R = 35{,}786\text{ km}$), $3.6\text{ m}$ dish gain ($G_r$), received carrier power ($P_r$), and thermal noise floor ($N$)—yields a clean positive margin of \textbf{$+10.07\text{ dB}$}.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Satellite Downlink $\text{EIRP}$:}
+    \begin{align*}
+      P_t &= 5\text{ W} \implies 10\log_{10}(5) = \mathbf{6.99\text{ dBW}} \\
+      \text{EIRP} &= 6.99 + 28 = \mathbf{34.99\text{ dBW}}
+    \end{align*}
+  \item \textbf{Free Space Path Loss ($\text{FSL}$) at $f = 4\text{ GHz}$ ($\lambda = 0.075\text{ m}$, GEO Range $R = 35{,}786\text{ km}$):}
+    \begin{align*}
+      \text{FSL}_{\text{dB}} &= 20\log_{10}\!\left(\frac{4\pi \times 35{,}786 \times 10^3}{0.075}\right) \\
+                             &= 20\log_{10}(5.9956 \times 10^9) = \mathbf{195.56\text{ dB}}
+    \end{align*}
+  \item \textbf{Receiving Dish Gain ($D = 3.6\text{ m}$, $\eta = 0.7$):}
+    \begin{align*}
+      G_r &= \eta\left(\frac{\pi D}{\lambda}\right)^2 \\
+          &= 0.7\left(\frac{\pi \times 3.6}{0.075}\right)^2 = 15{,}917.4 \\
+      [G_r]_{\text{dBi}} &= 10\log_{10}(15{,}917.4) = \mathbf{42.02\text{ dBi}}
+    \end{align*}
+  \item \textbf{Received Carrier Power ($C = P_r$) \& Receiver Noise Power ($N$):}
+    \begin{align*}
+      C_{\text{dBW}} &= \text{EIRP} + G_r - \text{FSL} - L_{\text{other}} \\
+                     &= 34.99 + 42.02 - 195.56 - 2.00 = \mathbf{-120.55\text{ dBW}} \\
+      N_{\text{dBW}} &= 10\log_{10}(k\,T_s\,B) = 10\log_{10}(1.38\times 10^{-23} \times 350 \times 18\times 10^6) \\
+                     &= 10\log_{10}(8.694 \times 10^{-14}) = \mathbf{-130.61\text{ dBW}}
+    \end{align*}
+  \item \textbf{Carrier-to-Noise Ratio ($C/N$):}
+    \begin{align*}
+      \left(\frac{C}{N}\right)_{\text{dB}} &= C_{\text{dBW}} - N_{\text{dBW}} \\
+                                           &= -120.55 - (-130.61) = \mathbf{+10.06\text{ dB}} \quad (\approx 10.07\text{ dB};\; \text{linear } \approx 10.16)
+    \end{align*}
+\end{enumerate}
+
+\FinalAnswer{Received $C = \mathbf{-120.55\text{ dBW}}$, Noise $N = \mathbf{-130.61\text{ dBW}}$,\quad Downlink $\left(\dfrac{C}{N}\right) = \mathbf{+10.06\text{ dB}}$ (linear $10.16$).}
+
+% ── Q.10 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.10}{10+5 = 15 Marks}{MAKAUT 2025--26 Q9}
+  {(a) What do you understand by $G/T$ ratio? Prove that $C/N$ at the input of a detector in the receiver is proportional to $G/T$.\\
+   (b) A certain 6/4 GHz satellite uplink has the following data on various gains and losses: Earth station EIRP = 80 dBW, Earth station satellite distance = 35 780 km, Attenuation due to atmospheric factors = 2 dB, Satellite antenna's aperture efficiency = 0.8, Satellite antenna's aperture area = 0.5 $\text{m}^2$, Satellite receiver's effective noise temperature = 190 K, Satellite receiver's bandwidth = 20 MHz. Determine the link margin for a satisfactory quality of service if the threshold value of the received carrier-to-noise ratio is 25 dB.}
+
+\SubPart{(a)}{Receiver Figure of Merit ($G/T$) \& Proof That $C/N \propto G/T$}{10 Marks}
+\QuickIntro{The \textbf{Receiver Figure of Merit ($G/T$ in $\text{dB/K}$)} measures receiving sensitivity per Kelvin of thermal noise ($G_r/T_s$); combining Friis received power $C$ with Nyquist noise $N = k T_s B$ proves directly that demodulator $C/N$ is linearly proportional to $G_r/T_s$.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Definition of $G/T$ Ratio:} Defined as receiving antenna power gain $G_r$ divided by total system noise temperature referred to antenna output $T_s = T_A + T_{\text{rx}}$:
+    \[
+      \left[\frac{G}{T}\right]_{\text{dB/K}} = [G_r]_{\text{dBi}} - 10\log_{10}(T_s)
+    \]
+  \item \textbf{Proof That $(C/N) \propto (G/T)$:}
+    From the Friis equation (\FigRef[b]{Fig. 5.1}), received carrier power $C = \dfrac{\text{EIRP}\cdot G_r}{\text{FSL}\cdot L_{\text{misc}}}$, while receiver thermal noise power inside IF bandwidth $B$ is $N = k\,T_s\,B$. Taking their ratio:
+    \[
+      \frac{C}{N} = \frac{\text{EIRP}}{\text{FSL}\cdot L_{\text{misc}}\cdot k\,B} \cdot \left(\frac{G_r}{T_s}\right)
+    \]
+    For a fixed transmit satellite EIRP, slant path distance/frequency ($\text{FSL}$), losses $L_{\text{misc}}$, Boltzmann constant $k$, and carrier bandwidth $B$, the bracketed link factor is constant---hence $\boxed{\dfrac{C}{N} \propto \dfrac{G}{T}}$ directly!
+\end{enumerate}
+
+\SubPart{(b)}{Numerical: 6~GHz Satellite Uplink $C/N$ \& Link Margin}{5 Marks}
+\QuickIntro{Because this is a \textbf{6/4~GHz uplink}, operating frequency is \textbf{$f = 6\text{ GHz}$} ($\lambda = 0.05\text{ m}$); evaluating $\text{FSL}$, satellite capture gain $G_r = \frac{4\pi\eta A}{\lambda^2}$, received carrier $C$, and thermal noise $N$ yields a positive link margin of \textbf{$+19.76\text{ dB}$}.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Wavelength ($\lambda$) \& Uplink Free Space Loss ($\text{FSL}$) at $f = 6\text{ GHz}$:}
+    \begin{align*}
+      \lambda &= \frac{c}{f} \\
+              &= \frac{3 \times 10^8}{6 \times 10^9} = \mathbf{0.05\text{ m}} \\
+      \text{FSL}_{\text{dB}} &= 20\log_{10}\!\left(\frac{4\pi \times 35{,}780 \times 10^3}{0.05}\right) \\
+                             &= 20\log_{10}(8.9925 \times 10^9) = \mathbf{199.08\text{ dB}}
+    \end{align*}
+  \item \textbf{Satellite Receiving Antenna Gain ($G_r$) from $A = 0.5\text{ m}^2$, $\eta = 0.8$:}
+    \begin{align*}
+      G_r &= \frac{4\pi\,\eta\,A}{\lambda^2} \\
+          &= \frac{4\pi \times 0.8 \times 0.5}{0.05^2} = \mathbf{2010.62} \\
+      [G_r]_{\text{dBi}} &= 10\log_{10}(2010.62) = \mathbf{33.03\text{ dBi}}
+    \end{align*}
+  \item \textbf{Received Carrier ($C$) \& Noise Power ($N$) at Satellite Receiver ($T_s = 190\text{ K}$):}
+    \begin{align*}
+      C_{\text{dBW}} &= \text{EIRP} + G_r - \text{FSL} - L_{\text{atm}} \\
+                     &= 80.00 + 33.03 - 199.08 - 2.00 = \mathbf{-88.04\text{ dBW}} \\
+      N_{\text{dBW}} &= 10\log_{10}(1.38 \times 10^{-23} \times 190 \times 20 \times 10^6) = \mathbf{-132.80\text{ dBW}}
+    \end{align*}
+  \item \textbf{Available $(C/N)$ \& Link Margin (Threshold $= 25\text{ dB}$):}
+    \begin{align*}
+      \left(\frac{C}{N}\right)_{\text{dB}} &= -88.04 - (-132.80) = \mathbf{44.76\text{ dB}} \\
+      \text{Link Margin} &= 44.76 - 25.00 = \mathbf{+19.76\text{ dB}}
+    \end{align*}
+    \textit{(Note: If Earth background brightness $T_A = 290\text{ K}$ is also added to $T_e = 190\text{ K}$, $T_s = 480\text{ K} \implies N = -128.78\text{ dBW}$, giving $C/N = 40.73\text{ dB}$ and Margin $= 15.73\text{ dB}$.)}
+\end{enumerate}
+
+\FinalAnswer{Available Uplink $(C/N) = \mathbf{44.76\text{ dB}}$;\quad Link Margin $= \mathbf{+19.76\text{ dB}}$ (excess over $25\text{ dB}$ threshold).}
+
+% ── Q.11 ──────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.11}{5 Marks (Part of Split 2025--26 Q10)}{MAKAUT 2025--26 Q10(a)}
+  {What is the power gain of a receiving horn antenna of square aperture and having each dimension equal to $6\lambda$.}
+
+\QuickIntro{For a horn antenna of physical aperture $A = (6\lambda)^2 = 36\lambda^2$, power gain scales with illumination efficiency $\eta$ as $G = \eta\frac{4\pi A}{\lambda^2}$, giving \textbf{$226.2$ ($23.54\text{ dBi}$)} for a standard practical horn ($\eta = 0.50$) or $452.4$ ($26.56\text{ dBi}$) ideally.}
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em]
+  \item \textbf{Square Aperture Area ($A$):} $A = a \times b = (6\lambda)(6\lambda) = 36\lambda^2$.
+  \item \textbf{Power Gain Calculation ($G = \eta\dfrac{4\pi A}{\lambda^2}$):}
+    \begin{itemize}
+      \item \textit{Standard Pyramidal Horn ($\eta = 0.50$ aperture efficiency):}
+        \[
+          G = 0.50 \times \frac{4\pi (36\lambda^2)}{\lambda^2} = 72\pi = \mathbf{226.19} \quad (\text{or } 10\log_{10}(226.19) = \mathbf{23.54\text{ dBi}})
+        \]
+      \item \textit{Ideal Uniform-Illumination Upper Bound ($\eta = 1.0$):} $G_{\max} = 4\pi \times 36 = \mathbf{452.39}$ ($\mathbf{26.56\text{ dBi}}$).
+    \end{itemize}
+\end{enumerate}
+
+\FinalAnswer{Practical Horn Gain ($\eta = 0.50$): $G = \mathbf{226.2}$ ($\mathbf{23.54\text{ dBi}}$);\quad Uniform Upper Bound: $452.4$ ($26.56\text{ dBi}$).}
+
+\par\noindent \textit{(Parts (b) and (c) of MAKAUT 2025--26 Q10 on Three-GEO Coverage and Orbital Effects are solved in Module 1 Q.7 and Module 2 Q.9.)}
+
+% ==============================================================================
+% PART D: HIGH-YIELD SYLLABUS RESERVES (0M ARCHIVE GAP)
+% ==============================================================================
+\PartHeader{PART D}{0M Syllabus Reserves}{Exact Unasked MAKAUT Syllabus Topics}
+
+% ── R.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{R.1}{0M Reserve (High-Probability Topic)}{MAKAUT Module 5 Syllabus Topic}
+  {Explain Ionospheric Scintillation and Faraday Rotation depolarization effects in satellite communication.}
+
+\QuickIntro{While rain dominates above $10\text{ GHz}$, the ionized upper atmosphere ($50\text{--}1000\text{ km}$) distorts \textbf{L-band and S-band ($< 4\text{ GHz}$)} waveforms through rapid electron-density irregularities (\textbf{Scintillation}) and geomagnetic polarization twisting (\textbf{Faraday Rotation}).}
+
+\par\noindent Key physical characteristics and design remedies:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Faraday Rotation (Linear Polarization Twist):} Under Earth's magnetic field, free ionospheric electrons rotate the plane of a linearly polarized wave by $\theta_F \propto \frac{\text{TEC}}{f^2}$. At $1\text{ GHz}$ it reaches $10^\circ\text{--}100^\circ$, causing fatal polarization loss unless links switch to \textbf{Circular Polarization (RHCP/LHCP)}!
+  \item \textbf{Ionospheric Scintillation:} Small-scale plasma bubbles (especially near the equatorial belt \& auroral poles post-sunset) diffract incoming waves, producing deep random amplitude/phase fading ($\propto 1/f^{1.5}$).
+  \item \textbf{Group Delay Dispersion ($\Delta\tau \propto \text{TEC}/f^2$):} Dual-frequency GNSS receivers ($L_1, L_2$) directly measure and subtract this delay to preserve meter-level positioning accuracy.
+\end{enumerate}
+
+\ExaminerTip[Module 5 Mastered — Quick Checkpoint]
+  {$T_s = T_{\text{in}} + T_{\text{RF}} + \frac{T_M}{G_{\text{RF}}} + \frac{T_{\text{IF}}}{G_{\text{RF}}G_M}$; Rain hurts $>10\text{ GHz}$ ($A_R$ + sky noise + XPD); $C/N = +10.06\text{ dB}$. Next: \textbf{Module 6 (FM, TDMA, FDMA \& CDMA)}!}
+
+\end{document}
