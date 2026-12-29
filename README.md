@@ -4,8 +4,8 @@
 
 ### Reimagined Exam-Ready Solved Question Bank Series for MAKAUT B.Tech ECE (2022–23 to 2025–26 | 2027 Exam Edition — v1.0)
 
-[![Batch](https://img.shields.io/badge/MAKAUT%20B.Tech%20ECE-2023--2027-142C54?style=for-the-badge)](https://github.com/Biraj2004/ECE_Makaut_ReOrganizer)
-[![Papers](https://img.shields.io/badge/Post--Pandemic%20PYQs-2022--23%20to%202025--26-0D6E7A?style=for-the-badge)](https://github.com/Biraj2004/ECE_Makaut_ReOrganizer)
+[![Batch](https://img.shields.io/badge/MAKAUT%20B.Tech%20ECE-2023--2027-142C54?style=for-the-badge)](https://github.com/Biraj2004/ECE_MAKAUT_ReOrganizer)
+[![Papers](https://img.shields.io/badge/Post--Pandemic%20PYQs-2022--23%20to%202025--26-0D6E7A?style=for-the-badge)](https://github.com/Biraj2004/ECE_MAKAUT_ReOrganizer)
 [![Typeset](https://img.shields.io/badge/Typeset-XeLaTeX%20(SIL%20OFL)-AF690A?style=for-the-badge)](ReOrganizer_Build_Guide.md)
 [![Edition](https://img.shields.io/badge/2027%20Exam%20Edition-Version%201.0-A51C30?style=for-the-badge)](ReOrganizer_Build_Guide.md)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-4A5568?style=for-the-badge)](LICENSE)
@@ -61,7 +61,7 @@ This repository completes the fourth pillar of an integrated open-source prepara
 ## Repository Structure
 
 ```text
-ECE_Makaut_ReOrganizer/
+ECE_MAKAUT_ReOrganizer/
 ├── 7th SEM/
 │   ├── 01. HS-HU701 - Principles of Management/       # Book PDF (56p), 4 modules, 300-DPI assets
 │   └── 06. PE-EC702B - Digital Image and Video Processing/  # Book PDF (84p), 8 modules, assets

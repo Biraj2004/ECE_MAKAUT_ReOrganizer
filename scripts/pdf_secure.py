@@ -34,12 +34,12 @@ PERMISSIONS = (
 )
 
 AUTHOR_BRAND = "Biraj Sarkar (CGEC) - Department of Electronics & Communication Engineering"
-CREATOR_BRAND = "ECE MAKAUT ReOrganizer (https://github.com/Biraj2004/ECE_Makaut_ReOrganizer)"
+CREATOR_BRAND = "ECE MAKAUT ReOrganizer (https://github.com/Biraj2004/ECE_MAKAUT_ReOrganizer)"
 PRODUCER_BRAND = "XeLaTeX, Libertinus & IBM Plex, PyMuPDF (CC BY-NC-SA 4.0)"
 
 XMP_NS = "adobe:ns:meta/"
 RDF_NS = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-POLICY_NS = "https://biraj2004.github.io/ECE_Makaut_ReOrganizer/ns/pdf-policy/1.0/"
+POLICY_NS = "https://biraj2004.github.io/ECE_MAKAUT_ReOrganizer/ns/pdf-policy/1.0/"
 RDF_DESCRIPTION = f"{{{RDF_NS}}}Description"
 RDF_ABOUT = f"{{{RDF_NS}}}about"
 POLICY_FIELDS = {

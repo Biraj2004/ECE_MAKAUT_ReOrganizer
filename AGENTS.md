@@ -1,6 +1,6 @@
 # AGENTS.md — ECE MAKAUT ReOrganizer
 
-> Read this before editing any file in `ECE_Makaut_ReOrganizer`.
+> Read this before editing any file in `ECE_MAKAUT_ReOrganizer`.
 
 ---
 
@@ -24,7 +24,7 @@
 ## Directory Structure
 
 ```
-ECE_Makaut_ReOrganizer/
+ECE_MAKAUT_ReOrganizer/
 ├── AGENTS.md                           # This file
 ├── ReOrganizer_Build_Guide.md          # Generalized formatting, asset & content spec
 ├── ReOrganizer_Front_Back_Cover_Template.tex / .pdf  # Generalized standalone Front & Back cover template
