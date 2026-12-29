@@ -2,12 +2,13 @@
 
 # ECE MAKAUT ReOrganizer
 
-### Reimagined Exam-Ready Question Bank Books for MAKAUT B.Tech ECE (2022–23 to 2025–26 | 2027 Exam Edition — Version 1.0)
+### Reimagined Exam-Ready Solved Question Bank Series for MAKAUT B.Tech ECE (2022–23 to 2025–26 | 2027 Exam Edition — v1.0)
 
 [![Batch](https://img.shields.io/badge/MAKAUT%20B.Tech%20ECE-2023--2027-142C54?style=for-the-badge)](https://github.com/Biraj2004/ECE_Makaut_ReOrganizer)
 [![Papers](https://img.shields.io/badge/Post--Pandemic%20PYQs-2022--23%20to%202025--26-0D6E7A?style=for-the-badge)](https://github.com/Biraj2004/ECE_Makaut_ReOrganizer)
+[![Typeset](https://img.shields.io/badge/Typeset-XeLaTeX%20(SIL%20OFL)-AF690A?style=for-the-badge)](ReOrganizer_Build_Guide.md)
 [![Edition](https://img.shields.io/badge/2027%20Exam%20Edition-Version%201.0-A51C30?style=for-the-badge)](ReOrganizer_Build_Guide.md)
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-AF690A?style=for-the-badge)](LICENSE)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-4A5568?style=for-the-badge)](LICENSE)
 
 <br/>
 
@@ -52,8 +53,25 @@ This repository completes the fourth pillar of an integrated open-source prepara
 
 | Sem | Code | Subject | Modules | Book PDF | Status |
 |---|---|---|---|---|---|
-| 7th SEM | `HS-HU701` | Principles of Management | `M01–M04` (4/4) | [HS-HU701 Book PDF](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/HS-HU701_Principles_of_Management_ReOrganizer.pdf) | ✅ Complete (`56p`, v1.0) |
-| 7th SEM | `PE-EC702B` | Digital Image and Video Processing | `M01–M08` (8/8) | [PE-EC702B Book PDF](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf) | ✅ Complete (`84p`, v1.0) |
+| 7th SEM | `HS-HU701` | [Principles of Management](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/) | `M01–M04` (4/4) | [HS-HU701 Book PDF](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/HS-HU701_Principles_of_Management_ReOrganizer.pdf) | ✅ Complete (`56p`, v1.0) |
+| 7th SEM | `PE-EC702B` | [Digital Image and Video Processing](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/) | `M01–M08` (8/8) | [PE-EC702B Book PDF](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf) | ✅ Complete (`84p`, v1.0) |
+
+---
+
+## Repository Structure
+
+```text
+ECE_Makaut_ReOrganizer/
+├── 7th SEM/
+│   ├── 01. HS-HU701 - Principles of Management/       # Book PDF (56p), 4 modules, 300-DPI assets
+│   └── 06. PE-EC702B - Digital Image and Video Processing/  # Book PDF (84p), 8 modules, assets
+├── styles/makaut_reorganizer.sty                      # Shared XeLaTeX book style package (v1.4)
+├── templates/                                         # Starter skeletons for new subjects
+├── scripts/                                           # Module compiler, Book builder, asset & PDF security tools
+├── ReOrganizer_Front_Back_Cover_Template.tex / .pdf   # Generalized cover template
+├── ReOrganizer_Build_Guide.md                         # Authoritative formatting & build specification
+└── AGENTS.md / CONTRIBUTING.md / LICENSE
+```
 
 ---
 
