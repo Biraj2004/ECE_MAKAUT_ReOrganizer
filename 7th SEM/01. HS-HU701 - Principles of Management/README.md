@@ -2,7 +2,7 @@
 
 > **Semester:** VII (B.Tech ECE, MAKAUT) · **Edition:** Version 1.0 (2027 Exam Edition)  
 > **Coverage Window:** 4 Available Post-Pandemic Papers (`2022–23` to `2025–26` | Rolling 5-Year Max Rule)  
-> **Output Book:** [HS-HU701_Principles_of_Management_ReOrganizer.pdf](HS-HU701_Principles_of_Management_ReOrganizer.pdf)
+> **Output Book:** [HS-HU701_Principles_of_Management_ReOrganizer.pdf](HS-HU701_Principles_of_Management_ReOrganizer.pdf) (`56 pages`, `100% Audited 112M/yr`)
 
 ---
 
