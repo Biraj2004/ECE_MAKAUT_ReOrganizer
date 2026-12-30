@@ -140,7 +140,7 @@
 
 \par\noindent Major satellite frequency bands, paired frequencies, and primary applications:
 
-\par\vspace{4pt}
+\par\vspace{2pt}
 \begingroup
 \renewcommand{\arraystretch}{1.15}%
 \setlength{\tabcolsep}{5pt}%
@@ -149,7 +149,7 @@
 \setlength{\wB}{0.21\tblavail}%
 \setlength{\wC}{0.33\tblavail}%
 \setlength{\wD}{0.32\tblavail}%
-\noindent\begin{tabular}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
+\begin{longtable}{|B{\wA}|L{\wB}|L{\wC}|L{\wD}|}
 \hline
 \rowcolor{tintnavy}
 \multicolumn{1}{|M{\wA}|}{Band} &
@@ -157,7 +157,21 @@
 \multicolumn{1}{M{\wC}|}{Propagation Characteristics} &
 \multicolumn{1}{M{\wD}|}{Key Applications} \\
 \hline
-\textbf{L-Band} & $1\text{--}2\text{ GHz}$ \newline ($1.6 / 1.5\text{ GHz}$) & Almost zero rain fade; wide beams; severe ionosphere scintillation & GPS / GNSS navigation, Inmarsat maritime/aero Mobile Satellite Service (MSS) \\
+\endfirsthead
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Band (cont.)} &
+\multicolumn{1}{M{\wB}|}{Frequency Range (Up / Down)} &
+\multicolumn{1}{M{\wC}|}{Propagation Characteristics} &
+\multicolumn{1}{M{\wD}|}{Key Applications} \\
+\hline
+\endhead
+\hline
+\ReOrgTableContNote{4}
+\endfoot
+\hline
+\endlastfoot
+\textbf{L-Band} & $1\text{--}2\text{ GHz}$ \newline ($1.6 / 1.5\text{ GHz}$) & Almost zero rain fade; wide beams; severe ionosphere scintillation & GPS / GNSS navigation, Inmarsat maritime/aero Mobile Satellite Service (MSS) \\*
 \hline
 \textbf{S-Band} & $2\text{--}4\text{ GHz}$ & Low rain attenuation; compact omnidirectional/patch terminals & Satellite radio (S-DARS), NASA/ISRO TTC\&M, weather radar, S-band MSS \\
 \hline
@@ -165,11 +179,10 @@
 \hline
 \textbf{X-Band} & $8\text{--}12\text{ GHz}$ \newline ($8 / 7\text{ GHz}$) & Low rain loss; minimal commercial congestion & Military defense links, secure Gov.\ broadband, radar imaging \\
 \hline
-\textbf{Ku-Band} & $12\text{--}18\text{ GHz}$ \newline ($14 / 12\text{ GHz}$) & High bandwidth; permits small $60\text{ cm}$ dishes; moderate rain fade above $10\text{ GHz}$ & DTH Satellite TV (Tata Play, DishTV), VSAT banking/ATM networks, SNG \\
+\textbf{Ku-Band} & $12\text{--}18\text{ GHz}$ \newline ($14 / 12\text{ GHz}$) & High bandwidth; permits small $60\text{ cm}$ dishes; moderate rain fade above $10\text{ GHz}$ & DTH Satellite TV (Tata Play, DishTV), VSAT banking/ATM networks, SNG \\*
 \hline
 \textbf{Ka-Band} & $26\text{--}40\text{ GHz}$ \newline ($30 / 20\text{ GHz}$) & Massive multi-GHz capacity \& tight spot beams; severe rain attenuation & High-Throughput Satellites (HTS), Starlink/broadband internet \\
-\hline
-\end{tabular}
+\end{longtable}
 \endgroup
 
 % ── Q.3 ───────────────────────────────────────────────────────────────────────

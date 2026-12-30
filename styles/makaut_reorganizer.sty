@@ -169,7 +169,32 @@
     \kern\dimen@
   \fi}
 \expandafter\let\csname endtabular*\endcsname=\endtabular
+
+% Adobe-proof longtable header rule + flush full-width alignment
+\def\reorg@addtoprule#1{%
+  \ifreorg@hasrowcolor
+    \ifvoid#1\else
+      \setbox#1\vbox{%
+        \dimen@\wd#1%
+        \dimen@ii\ht#1%
+        \advance\dimen@ii\dp#1%
+        \hbox{\box#1\kern-\dimen@
+          \raise\dimen@ii\hbox to 0pt{%
+            \vbox to 0pt{\ifx\CT@arc@\relax\color{tableborder}\else\CT@arc@\fi
+              \hrule width \dimen@ height \arrayrulewidth \vss}\hss}%
+          \kern\dimen@}%
+      }%
+    \fi
+  \fi}
+\pretocmd{\LT@start}{\reorg@addtoprule\LT@firsthead\reorg@addtoprule\LT@head}{}{}
 \makeatother
+
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\newcommand{\ReOrgTableContNote}[1]{%
+  \multicolumn{#1}{r@{}}{\scriptsize\itshape\color{bookslate}(Continued on next page $\rightarrow$)}\vspace{-2pt}\\}
 
 \newlength{\tblavail}
 \newlength{\wA}
