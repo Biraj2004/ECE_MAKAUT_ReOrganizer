@@ -316,6 +316,15 @@
   \end{tcolorbox}
 }
 
+% Highlighted Underline Lead-In strictly for ModuleOpener (Official Syllabus & Exam Focus)
+\newcommand{\OpenerTag}[2][booknavy]{%
+  \tcbox[enhanced, on line, nobeforeafter, box align=base,
+         colback=tintnavy, colframe=tintnavy, boxrule=0pt, arc=0pt,
+         borderline south={1.1pt}{0pt}{#1},
+         boxsep=0pt, left=0pt, right=0pt, top=0.5pt, bottom=2.8pt,
+         fontupper=\sffamily\bfseries\color{#1}]{#2}%
+}
+
 % Part Section Header (Part A, Part B, Part C, Part D)
 \newcommand{\PartHeader}[3]{%
   % #1 = Tag (e.g. PART A)
