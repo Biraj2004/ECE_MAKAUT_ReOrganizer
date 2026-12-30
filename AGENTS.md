@@ -110,7 +110,7 @@ ECE_MAKAUT_ReOrganizer/
    - Convert dense multi-path / multi-case coordinate traces into structured `0.75pt`-bordered comparison tables + `\FinalAnswer` rather than multi-line inline prose walls.
    - Use **`\QuestionOR`** to segregate consolidated `OR` question variants onto separate lines; `\ExamDrawable` and `\VisualRef` automatically center on a dedicated new line below captions.
    - Audit Blueprint tables so every paper column sums cleanly to `112M` and module `\stars{1..5}` follow the deterministic average formula (`5★ >= 22M`, `4★ = 12–21.9M`, `3★ = 6–11.9M`, `2★ = 2–5.9M`, `1★ < 2M`), with verbatim Official MAKAUT Syllabus scope in `\ModuleOpener`.
-   - All figure/question cross-references must use dynamic labels (`\FigRef`, `\QRef`, `\QuestionRef`, `\QLabel`, `\FigAnchor`) so `(p. N)` page numbers update automatically—never hardcode page numbers.
+   - All figure/question cross-references must use dynamic labels (`\FigRef`, `\QRef`, `\QuestionRef`, `\QLabel`, `\FigAnchor`) so `(p. N)` page numbers update automatically and live inline links render with `\ReOrgDashLink` dashed underlines—never hardcode page numbers or plain-text module pointers.
    - All table columns must use budgeted widths (`\tblavail`, `\wA..\wF`, `M{}` headers, `L{}`/`B{}`/`C{}` body cells).
    - Every image must live in `assets/module<N>/`, be visually inspected before use, and be logged in `assets/ATTRIBUTION.md`.
    - Flag any MAKAUT paper misprints/truncations honestly with `\PrintNote{...}`.

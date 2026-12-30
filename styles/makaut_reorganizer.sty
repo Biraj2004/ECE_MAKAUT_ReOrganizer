@@ -526,9 +526,55 @@
   \phantomsection\label{fig:#1}%
 }
 
+% ── Inline Clickable Dashed-Underline Helper (Zero extra packages, line-wrappable)
+\ExplSyntaxOn
+\box_new:N \l__reorg_word_box
+\seq_new:N \l__reorg_words_seq
+\tl_new:N \l__reorg_color_tl
+
+\cs_new_protected:Npn \__reorg_dash_piece:n #1
+  {
+    \hbox_set:Nn \l__reorg_word_box { \textcolor{\l__reorg_color_tl}{#1} }
+    \leavevmode
+    \rlap
+      {
+        \smash{\raisebox{-0.29em}
+          {
+            \hbox_to_wd:nn { \box_wd:N \l__reorg_word_box }
+              {
+                \xleaders \hbox { \textcolor{\l__reorg_color_tl}{\rule{1.8pt}{0.52pt}\hspace{1.4pt}} } \hfill
+              }
+          }}
+      }
+    \box_use:N \l__reorg_word_box
+  }
+
+\NewDocumentCommand{\ReOrgDashLink}{ O{booknavy} m m }
+  {
+    % #1 = color, #2 = hyperref target, #3 = display text
+    \hyperref[#2]
+      {
+        \group_begin:
+        \tl_set:Nn \l__reorg_color_tl {#1}
+        \seq_set_split:Nnn \l__reorg_words_seq { ~ } {#3}
+        \int_zero:N \l_tmpa_int
+        \seq_map_inline:Nn \l__reorg_words_seq
+          {
+            \int_incr:N \l_tmpa_int
+            \int_compare:nNnT { \l_tmpa_int } > { 1 }
+              {
+                \cleaders \hbox { \smash{\raisebox{-0.29em}{\textcolor{\l__reorg_color_tl}{\rule{1.8pt}{0.52pt}\hspace{1.4pt}}}} } \hskip \fontdimen2\font plus \fontdimen3\font minus \fontdimen4\font
+              }
+            \__reorg_dash_piece:n {##1}
+          }
+        \group_end:
+      }
+  }
+\ExplSyntaxOff
+
 % Dynamic Clickable Figure Cross-Reference with Auto Page Number (e.g. \FigRef[a]{Fig. 2.6} -> Fig. 2.6a (p. 35))
 \newcommand{\FigRef}[2][]{%
-  \ifcsdef{r@fig:#2}{\hyperref[fig:#2]{#2#1~(p.~\pageref*{fig:#2})}}{#2#1~(Book Edition)}%
+  \ifcsdef{r@fig:#2}{\ReOrgDashLink[bookteal]{fig:#2}{#2#1~(p.~\pageref*{fig:#2})}}{#2#1~(Book Edition)}%
 }
 
 % Packed High-Res Figure Wrapper (auto-emits dynamic \FigAnchor{#3})
@@ -570,9 +616,9 @@
 }
 
 % Inline Dynamic Clickable Question/Sub-Part Reference (e.g. \QRef{q:m2_q9b}{Q.9(b)} -> Q.9(b) (p. 34))
-% Safely falls back to (Book Edition) when target resides in another module during standalone builds
+% Safely falls back to (Book Edition) without dashed link when target resides in another module during standalone builds
 \newcommand{\QRef}[2]{%
-  \ifcsdef{r@#1}{\hyperref[#1]{#2~(p.~\pageref*{#1})}}{#2~(Book Edition)}%
+  \ifcsdef{r@#1}{\ReOrgDashLink[booknavy]{#1}{#2~(p.~\pageref*{#1})}}{#2~(Book Edition)}%
 }
 
 % Clickable Question Cross-Reference Pill (Case 3 Sub-Part Overlaps)
