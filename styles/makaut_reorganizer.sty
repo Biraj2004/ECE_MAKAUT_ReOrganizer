@@ -274,7 +274,8 @@
     colback=white, colframe=tableborder,
     boxrule=0.7pt, arc=4pt,
     left=8pt, right=8pt, top=7pt, bottom=7pt,
-    before skip=7pt, after skip=7pt
+    before={\par\nopagebreak\nointerlineskip\vskip 4pt\nopagebreak\noindent},
+    after skip=7pt
   },
   recapbox/.style={
     reorgbase,
@@ -476,16 +477,18 @@
 
 % Two-Tier Diagram Classification Pills (Always Centered on Dedicated New Line)
 \newcommand{\ExamDrawable}{%
-  \par\vspace{4pt}\noindent
+  \par\vspace{5pt}\noindent
   \makebox[\linewidth]{\tcbox[on line, arc=2.5pt, colback=tintteal, colframe=bookteal, boxrule=0.55pt,
            boxsep=1.2pt, left=6pt, right=6pt, top=1pt, bottom=1pt,
            fontupper=\scriptsize\sffamily\bfseries\color{bookteal}]{EXAM-DRAWABLE (Draw in Exam)}}%
+  \par\nopagebreak\nobreak
 }
 \newcommand{\VisualRef}{%
-  \par\vspace{4pt}\noindent
+  \par\vspace{5pt}\noindent
   \makebox[\linewidth]{\tcbox[on line, arc=2.5pt, colback=tintnavy, colframe=booknavy, boxrule=0.55pt,
            boxsep=1.2pt, left=6pt, right=6pt, top=1pt, bottom=1pt,
            fontupper=\scriptsize\sffamily\bfseries\color{booknavy}]{VISUAL REFERENCE ONLY (For Understanding)}}%
+  \par\nopagebreak\nobreak
 }
 
 % Examiner's Tip / Memory Hook Callout

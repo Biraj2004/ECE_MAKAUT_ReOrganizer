@@ -1,0 +1,300 @@
+% ==============================================================================
+%  OE-EC704C_M03_Financial_Management_BEP_and_Taxation.tex
+%  Module 3: Financial Mgmt, Working Capital, Costing, BEP & Taxation
+%  Compile standalone: .\scripts\compile_module.ps1 -Module "7th SEM\12. OE-EC704C - Entrepreneurship\modules\OE-EC704C_M03_Financial_Management_BEP_and_Taxation.tex"
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{makaut_reorganizer}
+\graphicspath{{../assets/module3/}{../assets/common/}}
+\SetupBookHeaders{OE-EC704C}{Entrepreneurship}{Module 3}
+\hypersetup{
+  pdfauthor={Biraj Sarkar (CGEC)},
+  pdftitle={OE-EC704C Module 3: Financial Management, BEP \& Taxation --- MAKAUT ReOrganizer}
+}
+
+\begin{document}
+
+%BOOK_STRIP_START
+\StandaloneModuleHeader{OE-EC704C}{Entrepreneurship}{Semester VII}{2027 Exam Edition}
+\tableofcontents
+\clearpage
+%BOOK_STRIP_END
+
+\ModuleOpener{Module 3}{Financial Management, Break-Even Analysis \& Taxation}
+  {3-Yr PYQ Weightage: 17.0 Marks/Paper Avg. (29M / 22M / 0M --- Top 2027 Rebound Target!)}
+  {HIGH PRIORITY}{4}{%
+  {\OpenerTag{Official MAKAUT Syllabus:} Financial Management, Working Capital Management, Costing, Book Keeping, Break-Even-Analysis. Taxation: Income Tax, Excise duty, Sales tax and VAT \textit{(plus Capital Structure Theories, GST \& Advance Tax in PYQs)}.\\[4pt]
+  \OpenerTag[bookteal]{Guaranteed Exam Focus:} Break-Even Analysis \& BEP Chart, Theories of Capital Structure (NI/NOI/Traditional/MM), Role of Financial Management, GST Architecture \& Advance Tax Calculation, plus 0M-swing Reserves: Working Capital Operating Cycle \& Costing/Bookkeeping!}
+}
+
+% ==============================================================================
+% PART A: VERY SHORT ANSWER QUESTIONS (1 MARK EACH)
+% ==============================================================================
+\PartHeader{PART A}{Very Short Answer Questions}{1 Mark Each \;|\; MAKAUT Group-A Archive}
+
+\VSAItem{A1}{2023--24 Q1(I)}
+  {GST was introduced in India with effect from?}
+  {\textbf{1st July 2017} (enacted via the 101st Constitutional Amendment Act across India).}
+  {Replaced fragmented central excise, VAT, service tax, and entry taxes under ``One Nation, One Tax''.}
+
+\VSAItem{A2}{2023--24 Q1(V)}
+  {Who is an Assessing Officer?}
+  {An \textbf{Assessing Officer (AO)} is a statutory Income Tax authority (ITO, Assistant/Deputy/Joint Commissioner) defined under Section 2(7A) of the Income Tax Act, 1961, empowered to scrutinize tax returns, assess taxable income, issue demand/refund notices, and initiate penalty proceedings.}
+  {Acts as the primary government officer verifying direct tax compliance and Advance Tax (\QRef{q:m3_adv_tax}{Q.2}).}
+
+\VSAItem{A3}{2023--24 Q1(VIII), 2024--25 Q1(III)}
+  {What is Working Capital?}
+  {\textbf{Working Capital} is the short-term operating capital required to fund daily business activities (inventory, receivables, wages); quantified as \textbf{Net Working Capital} $\text{NWC} = \text{Current Assets} - \text{Current Liabilities}$ (\FigRef[b]{Fig. 3.2}).}
+  {Gross Working Capital = Total Current Assets; Net Working Capital = $\text{CA} - \text{CL}$.}
+
+\VSAItem{A4}{2023--24 Q1(IX)}
+  {Name the tax which was not merged into GST.}
+  {\textbf{Income Tax} (direct tax) as well as indirect levies on \textbf{Alcohol for human consumption, Petroleum products} (crude, petrol, diesel, ATF), \textbf{Electricity Duty}, \textbf{Stamp Duty}, and \textbf{Basic Customs Duty}.}
+  {Write \textbf{Excise/VAT on Petroleum \& Alcohol} (or Income Tax / Stamp Duty) cleanly for full credit.}
+
+\VSAItem{A5}{2024--25 Q1(VII)}
+  {What is VAT?}
+  {\textbf{Value Added Tax (VAT)} is a multi-stage indirect consumption tax levied at each point of production and distribution strictly on the incremental value added, allowing sellers to claim credit for taxes paid on raw-material inputs.}
+  {Introduced across Indian states in 2005 to curb cascading sales tax before being largely subsumed into GST.}
+
+% ==============================================================================
+% PART B: SHORT ANSWER QUESTIONS (5 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART B}{Short Answer Questions}{5 Marks Each \;|\; MAKAUT Group-B Archive}
+
+% ── Q.1 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.1}{5 Marks}{MAKAUT 2023--24 Q2}
+  {What is GST? How does it work?}
+\QLabel{q:m3_gst}
+
+\QuickIntro{\textbf{Goods and Services Tax (GST)}---effective \textbf{1 July 2017}---is a unified, multi-stage, destination-based indirect tax on the supply of goods and services that eliminates cascading ``tax-on-tax'' through a seamless \textbf{Input Tax Credit (ITC)} chain (\FigRef[b]{Fig. 3.1}).}
+
+\par\noindent Dual GST architecture and step-by-step working mechanism:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Three Statutory Components (Dual Federal Structure):}
+    \begin{itemize}
+      \item \textbf{CGST (Central GST):} Collected by the Central Government on \textit{intra-state} supplies.
+      \item \textbf{SGST / UTGST (State / UT GST):} Collected by the State Government on \textit{intra-state} supplies (e.g., 18\% GST = 9\% CGST + 9\% SGST).
+      \item \textbf{IGST (Integrated GST):} Collected by the Centre on \textit{inter-state} supplies and imports, then passed to the \textbf{destination (consuming) state}.
+    \end{itemize}
+  \item \textbf{How Input Tax Credit (ITC) Eliminates Cascading Tax:}
+    At every supply stage, the business pays GST only on its \textbf{value addition} by subtracting GST already paid on inputs (`Output Tax - Input Tax Credit`):
+    \begin{align*}
+      \text{Supplier sells raw material at Rs.\ 100 (+18\% GST)} &\implies \text{Remits Rs.\ 18 net to Govt.} \\
+      \text{Manufacturer sells at Rs.\ 150 (Output GST = Rs.\ 27)} &\implies \text{Remits Rs.\ }27 - \text{Rs.\ }18 = \mathbf{Rs.\ 9} \\
+      \text{Retailer sells at Rs.\ 200 (Output GST = Rs.\ 36)} &\implies \text{Remits Rs.\ }36 - \text{Rs.\ }27 = \mathbf{Rs.\ 9}
+    \end{align*}
+    Total tax remitted ($18 + 9 + 9 = \mathbf{Rs.\ 36}$) equals exactly $18\%$ of final retail value without double-taxing prior stages (\FigRef[b]{Fig. 3.1}).
+  \item \textbf{Standard Tax Slabs \& Exclusions:} Major slabs are \textbf{0\% (Exempt), 5\%, 12\%, 18\%, and 28\%}; petroleum products, potable alcohol, and electricity currently remain outside GST.
+\end{enumerate}
+
+% ── Q.2 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.2}{5 Marks}{MAKAUT 2023--24 Q4}
+  {How is Advance Tax calculated and paid?}
+\QLabel{q:m3_adv_tax}
+
+\QuickIntro{\textbf{Advance Tax} (``pay-as-you-earn'' tax under Section 208 of the Income Tax Act, 1961) requires any entrepreneur, company, or freelancer whose estimated annual net tax liability reaches \textbf{$\ge \text{Rs.\ }10{,}000$} to remit tax in four quarterly installments during the earning financial year.}
+
+\par\noindent \textbf{A. Step-by-Step Advance Tax Calculation Formula:}
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=3.8em, itemsep=1.5pt]
+  \item \textbf{Estimate Annual Gross Income:} Project full-year business profit plus salary, rental, capital gains, and interest income.
+  \item \textbf{Compute Gross Tax Liability:} Subtract eligible deductions (e.g., Sec.\ 80C/80D/80-IAC if applicable) and apply current slab/corporate tax rate + 4\% Health \& Education Cess.
+  \item \textbf{Deduct TDS/TCS Already Paid:} Compute net advance tax payable:
+    \begin{equation*}
+      \text{Net Advance Tax} = \text{Estimated Total Tax} - \text{TDS / TCS Credits}
+    \end{equation*}
+  \item \textbf{Remit Cumulative Quarterly Installment:} Apply the statutory percentage for the relevant quarter (senior citizens $\ge 60$ yrs without business/profession income are exempt; Sec.\ 44AD/44ADA presumptive taxpayers pay 100\% in a single tranche by 15th March).
+\end{enumerate}
+
+\par\noindent \textbf{B. Statutory Quarterly Installment Schedule \& Payment Steps:}
+
+\par\vspace{2pt}
+\begingroup
+\renewcommand{\arraystretch}{1.12}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 6\tabcolsep - 4\arrayrulewidth\relax}%
+\setlength{\wA}{0.26\tblavail}%
+\setlength{\wB}{0.32\tblavail}%
+\setlength{\wC}{0.42\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|C{\wB}|L{\wC}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Quarterly Due Date} &
+\multicolumn{1}{M{\wB}|}{Minimum Cumulative Liability} &
+\multicolumn{1}{M{\wC}|}{Online Payment Mode (e-Pay Tax)} \\
+\hline
+\textbf{On or before 15 June} & At least \textbf{15\%} of advance tax & 1. Log in to Income Tax e-Filing portal \\
+\hline
+\textbf{On or before 15 Sept} & At least \textbf{45\%} (cumulative) & 2. Select \textbf{e-Pay Tax $\to$ Challan ITNS 280} \\
+\hline
+\textbf{On or before 15 Dec} & At least \textbf{75\%} (cumulative) & 3. Choose Assessment Year \& Minor Head \textbf{100 (Advance Tax)} \\
+\hline
+\textbf{On or before 15 March} & \textbf{100\%} of net tax liability & 4. Pay via NetBanking / UPI / NEFT \& save BSR receipt \\
+\hline
+\end{tabular}
+\endgroup
+
+% ── Q.3 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.3}{5 Marks}{MAKAUT 2024--25 Q6}
+  {Discuss the role of financial management in entrepreneurship.}
+\QLabel{q:m3_fm_role}
+
+\QuickIntro{\textbf{Financial Management} governs how a venture estimates capital needs, selects optimal equity–debt mixes, controls working cash cycles, and allocates profits---preventing liquidity failure while maximizing long-term enterprise value.}
+
+\par\noindent Six vital roles played by financial management in an entrepreneurial venture:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Capital Estimation \& Financial Planning:} Determines exact fixed capital (land, machinery) and initial working capital needed before launch, preventing under-capitalization.
+  \item \textbf{Optimal Capital Structure Selection:} Balances equity ownership dilution against fixed-interest debt tax shields to minimize Weighted Average Cost of Capital ($WACC$) (\QRef{q:m3_cap_struct}{Q.4}).
+  \item \textbf{Working Capital \& Cash-Flow Survival:} Manages inventory, accounts receivable, and creditor payment cycles so profitable startups never go bankrupt from temporary cash dry-ups (\FigRef[b]{Fig. 3.2}).
+  \item \textbf{Investment Appraisal \& Capital Budgeting:} Evaluates machinery and expansion projects using Payback Period, NPV, IRR, and Break-Even Analysis (\QRef{q:m3_bep}{Q.5}).
+  \item \textbf{Cost Control \& Pricing Accuracy:} Tracks direct/indirect costs and contribution margins to set competitive, profitable selling prices.
+  \item \textbf{Investor Confidence \& Tax Compliance:} Ensures clean double-entry books, timely Advance Tax/GST compliance, and bankable audited ratios required by VCs and commercial banks.
+\end{enumerate}
+
+% ==============================================================================
+% PART C: LONG ANSWER QUESTIONS (15 MARKS EACH)
+% ==============================================================================
+\PartHeader{PART C}{Long Answer Questions}{15 Marks Each \;|\; MAKAUT Group-C Archive}
+
+% ── Q.4 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.4}{15 Marks}{MAKAUT 2023--24 Q8}
+  {Explain in details the theories of capital structure with suitable examples.}
+\QLabel{q:m3_cap_struct}
+
+\QuickIntro{\textbf{Capital Structure} is the permanent mix of long-term debt ($D$) and equity ($E$) financing a firm; four foundational theories explain whether increasing financial leverage reduces overall cost of capital ($K_o$) and raises total firm market value ($V = D + E$) (\FigRef[a]{Fig. 3.1}).}
+
+\par\noindent Core notation: $\text{EBIT}$ = Earnings Before Interest \& Tax, $I$ = Annual Debt Interest, $K_d = I/D$ (Cost of Debt), $K_e = (\text{EBIT}-I)/E$ (Cost of Equity), and overall WACC $K_o = \text{EBIT}/V$.
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item \textbf{Net Income (NI) Approach (David Durand — Relevance Theory):}
+    \begin{itemize}
+      \item \textit{Core Proposition:} Both $K_d$ and $K_e$ remain constant regardless of debt ratio, and $K_d < K_e$. Hence adding cheaper debt continuously lowers overall $K_o$ and maximizes firm value $V$ at 100\% debt (theoretically).
+      \item \textit{Example:} Suppose $\text{EBIT} = \text{Rs.\ }1{,}00{,}000$, $K_d = 8\%$, $K_e = 12\%$.
+        \begin{itemize}
+          \item With $D = \text{Rs.\ }2{,}00{,}000$: $I = 16{,}000$; $E = (1{,}00{,}000 - 16{,}000)/0.12 = \text{Rs.\ }7{,}00{,}000$; {$V = 2\text{L} + 7\text{L} = \text{Rs.\ }\mathbf{9{,}00{,}000}$} ($K_o = 11.11\%$).
+          \item Increasing debt to $D = \text{Rs.\ }5{,}00{,}000$: $I = 40{,}000$; $E = 60{,}000/0.12 = \text{Rs.\ }5{,}00{,}000$; $V = 5\text{L} + 5\text{L} = \mathbf{Rs.\ 10{,}00{,}000}$ ($K_o = 10.0\%$). Value rises cleanly!
+        \end{itemize}
+    \end{itemize}
+
+  \item \textbf{Net Operating Income (NOI) Approach (David Durand — Irrelevance Theory):}
+    \begin{itemize}
+      \item \textit{Core Proposition:} The market capitalizes total operating income at a constant overall rate $K_o$. As cheaper debt increases, shareholders perceive higher financial risk and demand proportionally higher $K_e$---exacting a complete offset so $V = \text{EBIT}/K_o$ stays \textbf{unchanged}.
+      \item \textit{Example:} If $\text{EBIT} = \text{Rs.\ }1{,}00{,}000$, $K_o = 10\%$, $K_d = 6\%$, then $V = \text{Rs.\ }10{,}00{,}000$ regardless of debt. At $D = \text{Rs.\ }4{,}00{,}000$: $E = 6{,}00{,}000$, $I = 24{,}000 \implies K_e = 76{,}000 / 6{,}00{,}000 = \mathbf{12.67\%}$. Raising $D$ to $\text{Rs.\ }6{,}00{,}000$ leaves $V = \text{Rs.\ }10{,}00{,}000$ but pushes $K_e = 64{,}000 / 4{,}00{,}000 = \mathbf{16.0\%}$.
+    \end{itemize}
+
+  \item \textbf{Traditional (Intermediate) Approach (Ezra Solomon — Optimal Balance):}
+    \begin{itemize}
+      \item \textit{Core Proposition:} Bridges NI and NOI via a \textbf{U-shaped $K_o$ curve} (\FigRef[a]{Fig. 3.1}): initial moderate debt lowers $K_o$ (tax/cost advantage), an intermediate band hits optimal minimum $K_o$ and peak $V$, and excessive leverage triggers bankruptcy fears causing both $K_e$ and $K_d$ to spike sharply.
+      \item \textit{Example:} For an SME startup with $\text{EBIT} = \text{Rs.\ }10\text{L}$, raising debt from 0\% to 40\% lowers $K_o$ from 12\% to 10.5\% (raising $V$ from $\text{Rs.\ }83.3\text{L}$ to $\text{Rs.\ }95.2\text{L}$), whereas over-borrowing to 80\% spikes $K_d$ and $K_e$, pulling $K_o$ up to 13\% ($V$ drops to $\text{Rs.\ }76.9\text{L}$).
+    \end{itemize}
+
+  \item \textbf{Modigliani--Miller (MM) Hypothesis (1958 \& 1963 Corporate Tax Extension):}
+    \begin{itemize}
+      \item \textit{Without Taxes (MM-1958):} Arbitrage ensures two firms with identical business risk have identical market value ($V_L = V_U$), confirming NOI capital-structure irrelevance.
+      \item \textit{With Corporate Taxes $T_c$ (MM-1963):} Because debt interest is tax-deductible, a levered firm earns an annual interest tax shield ($T_c \cdot D$):
+        \begin{equation*}
+          V_L = V_U + (T_c \times D)
+        \end{equation*}
+        \textit{Example:} If unlevered value $V_U = \text{Rs.\ }50\text{L}$, corporate tax $T_c = 30\%$, and debt $D = \text{Rs.\ }20\text{L}$, then $V_L = 50\text{L} + 0.30(20\text{L}) = \mathbf{Rs.\ 56\text{ Lakhs}}$ ($\text{Rs.\ }6\text{L}$ interest tax shield gain!).
+    \end{itemize}
+\end{enumerate}
+
+\ExamDrawable
+\PackedFigure[0.94\linewidth]{fig_m3_capital_structure_gst.png}{Fig. 3.1}
+  {(a) Traditional optimal capital structure U-curve ($WACC$ vs.\ leverage); (b) Dual GST architecture and multi-stage Input Tax Credit chain.}
+
+% ── Q.5 ───────────────────────────────────────────────────────────────────────
+\QuestionHeader{Q.5}{15 Marks}{MAKAUT 2024--25 Q8}
+  {Explain break even analysis and break even point.}
+\QLabel{q:m3_bep}
+
+\QuickIntro{\textbf{Break-Even Analysis (Cost–Volume–Profit Analysis)} evaluates how changes in output volume, unit price, and cost structure affect net operating profit, identifying the exact \textbf{Break-Even Point (BEP)} where Total Sales Revenue equals Total Cost (\textbf{zero profit, zero loss}) (\FigRef[a]{Fig. 3.2}).}
+
+\par\noindent \textbf{A. Core Assumptions of Linear Break-Even Analysis:}
+\begin{itemize}[itemsep=1pt]
+  \item Every cost splits cleanly into Fixed Cost ($F$, constant regardless of output) and Variable Cost ($V$ per unit, strictly linear with volume $Q$).
+  \item Unit Selling Price ($S$) stays constant across all sales levels; production volume equals sales volume (zero inventory build-up).
+  \item Technology, labor efficiency, and multi-product sales mix remain unchanged.
+\end{itemize}
+
+\par\noindent \textbf{B. Step-by-Step Mathematical Derivation (BEP, P/V Ratio \& Margin of Safety):}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.6em]
+  \item Let $S$ = Selling Price/unit, $V$ = Variable Cost/unit, $F$ = Total Fixed Cost, and $Q$ = Output Units:
+    \begin{align*}
+      \text{Total Revenue (TR)} &= S \times Q \\
+      \text{Total Cost (TC)} &= F + (V \times Q)
+    \end{align*}
+  \item At the \textbf{Break-Even Point ($Q_{\text{BEP}}$)}, Net Profit $P = \text{TR} - \text{TC} = 0$:
+    \begin{align*}
+      S \cdot Q_{\text{BEP}} &= F + V \cdot Q_{\text{BEP}} \\
+      Q_{\text{BEP}}(S - V) &= F \implies \mathbf{Q_{\text{BEP}} \text{ (Units)} = \frac{F}{S - V} = \frac{\text{Fixed Cost}}{\text{Contribution per Unit}}}
+    \end{align*}
+  \item \textbf{Profit–Volume (P/V) Ratio \& Break-Even Sales Value ($S_{\text{BEP}}$):}
+    \begin{align*}
+      \text{P/V Ratio} &= \frac{\text{Contribution}}{\text{Sales}} = \frac{S - V}{S} \\
+      \mathbf{S_{\text{BEP}} \text{ (in Rs.\ )}} &= Q_{\text{BEP}} \times S = \mathbf{\frac{F}{\text{P/V Ratio}}}
+    \end{align*}
+  \item \textbf{Margin of Safety (MoS) \& Angle of Incidence ($\theta$):}
+    $\text{MoS} = \text{Actual Sales} - S_{\text{BEP}} = \text{Profit}/\text{P/V Ratio}$ measures sales cushion above zero-profit; a larger Angle of Incidence between TR and TC (\FigRef[a]{Fig. 3.2}) signals faster post-BEP profit growth.
+\end{enumerate}
+
+\par\noindent \textbf{C. Illustrative Worked Numerical Example:}
+\par\noindent Suppose an electronics SSI manufactures smart sensors with $F = \text{Rs.\ }4{,}00{,}000$, $V = \text{Rs.\ }400/\text{unit}$, $S = \text{Rs.\ }1{,}000/\text{unit}$, and actual sales $Q_{\text{act}} = 1{,}000\text{ units}$:
+\begin{align*}
+  \text{Contribution per unit} &= S - V = 1{,}000 - 400 = \text{Rs.\ }600/\text{unit} \\
+  Q_{\text{BEP}} &= \frac{4{,}00{,}000}{600} = \mathbf{666.67 \approx 667\text{ units}} \\
+  \text{P/V Ratio} &= \frac{600}{1{,}000} = 0.60 \text{ (or } 60\%\text{)} \\
+  S_{\text{BEP}} &= \frac{4{,}00{,}000}{0.60} = \text{Rs.\ }\mathbf{6{,}66{,}667} \\
+  \text{MoS} &= (1{,}000 \times 1{,}000) - 6{,}66{,}667 = \text{Rs.\ }\mathbf{3{,}33{,}333\text{ (33.3\%)}}
+\end{align*}
+
+\FinalAnswer{$Q_{\text{BEP}} = 667\text{ units}$, $S_{\text{BEP}} = \text{Rs.\ }6{,}66{,}667$, $\text{P/V} = 60\%$, and Margin of Safety $= 33.33\%$ above break-even.}
+
+\ExamDrawable
+\PackedFigure[0.94\linewidth]{fig_m3_break_even_working_capital.png}{Fig. 3.2}
+  {(a) Linear Cost--Volume--Profit Break-Even chart showing Loss Zone, Profit Zone, Angle of Incidence, and Margin of Safety; (b) Operating Cycle working capital flow.}
+
+% ==============================================================================
+% PART D: 2027 EXAM READINESS — SYLLABUS RESERVES (CRITICAL REBOUND ALERT!)
+% ==============================================================================
+\PartHeader{PART D}{2027 Readiness: Syllabus Reserves}{0M in 2025--26 Paper \;|\; Prime 2027 Rebound Topics}
+
+\QuestionHeader{R.1}{5--15 Marks Reserve}{MAKAUT Syllabus Core (UNIT-III)}
+  {Explain the Working Capital Operating Cycle and the factors affecting Working Capital requirements.}
+
+\QuickIntro{The \textbf{Operating Cycle} ($O = R + W + F + D - C$ days) measures how long cash stays locked in raw materials, work-in-progress, finished goods, and customer receivables before returning as cash (\FigRef[b]{Fig. 3.2}).}
+
+\par\noindent Operating Cycle equation and key determinants of Working Capital:
+\begin{itemize}
+  \item \textbf{Operating Cycle Formula:} $O = R + W + F + D - C$, where $R$ = Raw Material storage days, $W$ = WIP conversion days, $F$ = Finished Goods storage days, $D$ = Debtors collection days, and $C$ = Creditors credit period allowed by suppliers.
+  \item \textbf{Factors Increasing Working Capital Needs:} Longer manufacturing lead time, liberal credit allowed to customers, seasonal raw material stockpiling, price inflation, and rapid sales growth.
+\end{itemize}
+
+\QuestionHeader{R.2}{5--15 Marks Reserve}{MAKAUT Syllabus Core (UNIT-III)}
+  {State the elements of Costing and explain the Double-Entry Book Keeping system with Golden Rules.}
+
+\QuickIntro{\textbf{Costing} tracks Direct and Indirect Material, Labour, and Overheads to set profitable prices, while \textbf{Double-Entry Book Keeping} records equal Debit and Credit impacts obeying $\text{Assets} = \text{Liabilities} + \text{Equity}$.}
+
+\par\noindent Cost elements, accounting workflow, and the 3 Golden Rules:
+\begin{itemize}
+  \item \textbf{Elements of Cost:} Direct Material + Direct Labour + Direct Expenses = \textit{Prime Cost}; adding Factory, Administrative, and Selling Overheads yields \textit{Total Cost}.
+  \item \textbf{Three Golden Rules of Accounting:} \textbf{(1) Real Account (Assets):} \textit{Debit what comes in, Credit what goes out}; \textbf{(2) Personal Account (Persons/Firms):} \textit{Debit the receiver, Credit the giver}; \textbf{(3) Nominal Account (Expenses/Gains):} \textit{Debit all expenses \& losses, Credit all incomes \& gains}.
+  \item \textbf{Accounting Cycle:} Source Documents $\to$ Journal $\to$ Ledger (T-Accounts) $\to$ Trial Balance $\to$ Final Accounts (P\&L + Balance Sheet).
+\end{itemize}
+
+\QuestionHeader{R.3}{5 Marks Reserve}{MAKAUT Syllabus Core (UNIT-III)}
+  {Differentiate between Income Tax, Excise Duty, Sales Tax, and VAT.}
+
+\QuickIntro{\textbf{Income Tax} is a direct tax on net earnings whose burden cannot be shifted, whereas \textbf{Excise Duty, Sales Tax, and VAT} were legacy indirect taxes on goods largely unified into destination-based \textbf{GST} (\QRef{q:m3_gst}{Q.1}).}
+
+\par\noindent Core distinction across the four syllabus taxes:
+\begin{itemize}
+  \item \textbf{Income Tax (Direct Tax):} Levied directly on individual/corporate taxable profits; progressive slab/corporate structure administered by Assessing Officers (\QRef{q:m3_adv_tax}{Q.2}).
+  \item \textbf{Excise Duty (Indirect):} Tax levied on domestic \textit{manufacture/production} of goods (still applies to petroleum products outside GST).
+  \item \textbf{Sales Tax vs.\ VAT (Indirect):} Traditional origin-based Sales Tax suffered tax-on-tax cascading, whereas \textbf{VAT} introduced stage-wise Input Tax Credit before transitioning into national GST.
+\end{itemize}
+
+\ExaminerTip[Module 3 Mastered — 2027 Rebound Alert!]
+  {Because M3 dropped to \textbf{0M} in 2025--26, \textbf{BEP analysis + numericals, Capital Structure theories, Working Capital Operating Cycle, Double-Entry Bookkeeping, and GST/Taxation} are top-probability 2027 rebound questions!}
+
+\end{document}

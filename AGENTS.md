@@ -62,18 +62,27 @@ ECE_MAKAUT_ReOrganizer/
     │   ├── front_back_page/
     │   ├── modules/
     │   └── PE-EC701B_Satellite_Communication_ReOrganizer.pdf
-    └── 06. PE-EC702B - Digital Image and Video Processing/
+    ├── 06. PE-EC702B - Digital Image and Video Processing/
+    │   ├── assets/
+    │   │   ├── ATTRIBUTION.md          # Source URLs & licenses for every packed asset
+    │   │   ├── generate_diagrams.py    # 300-DPI Matplotlib technical diagram generator (M1-M8)
+    │   │   └── module1/ ... module8/   # Packed PNG/PDF diagram assets per module
+    │   ├── front_back_page/
+    │   │   ├── PE-EC702B_Front_Matter.tex   # Front Cover, Edition Notice & Blueprint
+    │   │   └── PE-EC702B_Back_Matter.tex    # 4-Pillar Study Ecosystem & Branded Back Cover
+    │   ├── README.md                        # Per-subject guide, PYQ inventory & typo notes
+    │   ├── modules/
+    │   │   └── PE-EC702B_M01_<Slug>.tex / .pdf ... PE-EC702B_M08_<Slug>.tex / .pdf
+    │   └── PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf
+    └── 12. OE-EC704C - Entrepreneurship/
         ├── assets/
-        │   ├── ATTRIBUTION.md          # Source URLs & licenses for every packed asset
-        │   ├── generate_diagrams.py    # 300-DPI Matplotlib technical diagram generator (M1-M8)
-        │   └── module1/ ... module8/   # Packed PNG/PDF diagram assets per module
+        │   ├── ATTRIBUTION.md
+        │   ├── generate_diagrams.py
+        │   └── module1/ ... module4/
         ├── front_back_page/
-        │   ├── PE-EC702B_Front_Matter.tex   # Front Cover, Edition Notice & Blueprint
-        │   └── PE-EC702B_Back_Matter.tex    # 4-Pillar Study Ecosystem & Branded Back Cover
-        ├── README.md                        # Per-subject guide, PYQ inventory & typo notes
         ├── modules/
-        │   └── PE-EC702B_M01_<Slug>.tex / .pdf ... PE-EC702B_M08_<Slug>.tex / .pdf
-        └── PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf
+        ├── README.md
+        └── OE-EC704C_Entrepreneurship_ReOrganizer.pdf
 ```
 
 ---
@@ -108,7 +117,7 @@ ECE_MAKAUT_ReOrganizer/
    - Keep `ANSWER` as a unified open-flow banner (`\QuickIntro` / `\AnswerDivider`)—never enclose `Opening:` inside a closed 4-sided rectangle, never end `\SubPart` with trailing `\noindent` (use trailing `\strut\par\nopagebreak`), keep `\QuestionHeader` `after skip=7pt`, and keep `\AnswerDivider` `\nointerlineskip`-anchored (`~5.5pt` above and `~5.5pt` below).
    - Never add negative `\vspace{-...}` overrides immediately beneath `\section` / `\section*` headings (preserves symmetric `~7–10pt` rule clearance above and `~9pt` below across Page `ii` and Page `iii`).
    - Convert dense multi-path / multi-case coordinate traces into structured `0.75pt`-bordered comparison tables + `\FinalAnswer` rather than multi-line inline prose walls.
-   - Use **`\QuestionOR`** to segregate consolidated `OR` question variants onto separate lines; `\ExamDrawable` and `\VisualRef` automatically center on a dedicated new line below captions.
+   - Use **`\QuestionOR`** to segregate consolidated `OR` question variants onto separate lines; `\ExamDrawable` and `\VisualRef` automatically center on a dedicated new line and enforce `\par\nopagebreak\nobreak` non-breaking glue with `figurecard` (`\PackedFigure`).
    - Audit Blueprint tables so every paper column sums cleanly to `112M` and module `\stars{1..5}` follow the deterministic average formula (`5★ >= 22M`, `4★ = 12–21.9M`, `3★ = 6–11.9M`, `2★ = 2–5.9M`, `1★ < 2M`), with verbatim Official MAKAUT Syllabus scope in `\ModuleOpener`.
    - All figure/question cross-references must use dynamic labels (`\FigRef`, `\QRef`, `\QuestionRef`, `\QLabel`, `\FigAnchor`) so `(p. N)` page numbers update automatically and live inline links render with `\ReOrgDashLink` dashed underlines—never hardcode page numbers or plain-text module pointers.
    - All table columns must use budgeted widths (`\tblavail`, `\wA..\wF`, `M{}` headers, `L{}`/`B{}`/`C{}` body cells).

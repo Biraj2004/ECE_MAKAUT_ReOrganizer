@@ -1,0 +1,193 @@
+% ==============================================================================
+%  OE-EC704C_Front_Matter.tex — Book Cover, Edition Notice & 3-Year Blueprint
+%  Included by OE-EC704C_Entrepreneurship_ReOrganizer.tex
+% ==============================================================================
+
+% ── PAGE 1: BOOK COVER PAGE ───────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[booknavy]
+    (current page.north west) rectangle ($(current page.north east) + (0, -3.4cm)$);
+  \fill[bookburgundy]
+    ($(current page.north west) + (0, -3.4cm)$) rectangle ($(current page.north east) + (0, -3.62cm)$);
+  \draw[color=bookborder, line width=1.1pt]
+    ($(current page.north west) + (0.55in, -4.15cm)$) rectangle
+    ($(current page.south east) + (-0.55in, 0.55in)$);
+  \draw[color=booknavy, line width=0.55pt]
+    ($(current page.north west) + (0.61in, -4.30cm)$) rectangle
+    ($(current page.south east) + (-0.61in, 0.61in)$);
+  \node[anchor=west, text=white, font=\sffamily\bfseries\large]
+    at ($(current page.north west) + (0.75in, -1.25cm)$)
+    {ECE MAKAUT ReORGANIZER SERIES};
+  \node[anchor=west, text=tintnavy, font=\sffamily\normalsize]
+    at ($(current page.north west) + (0.75in, -2.05cm)$)
+    {Reimagined Exam-Ready Solved Question Bank \;\textbullet\; Verified Post-Pandemic Archive (2023--26)};
+  \node[anchor=east, text=white, font=\sffamily\bfseries\small]
+    at ($(current page.north east) + (-0.75in, -1.25cm)$)
+    {VERSION 1.0 \;\textbullet\; 2027 EXAM EDITION};
+\end{tikzpicture}
+
+\vspace*{3.5cm}
+\begin{center}
+  \tcbox[on line, arc=3pt, colback=tintburgundy, colframe=bookburgundy, boxrule=0.8pt,
+         left=10pt, right=10pt, top=4pt, bottom=4pt,
+         fontupper=\sffamily\bfseries\large\color{bookburgundy}]{PAPER CODE: OE-EC704C / OE-ROB 701B}\\[16pt]
+  {\fontsize{28}{34}\selectfont\sffamily\bfseries\color{booknavy}
+    Entrepreneurship}\\[14pt]
+  {\color{bookburgundy}\rule{0.62\linewidth}{1.6pt}}\\[14pt]
+  {\Large\sffamily\bfseries\color{bookteal}
+    Chapter-Wise \& Marks-Wise Solved Question Bank}\\[6pt]
+  {\normalsize\color{bookslate}
+    Group A (1 Mark) \;\textbullet\; Group B (5 Marks) \;\textbullet\; Group C (15 Marks) \;\textbullet\; 2027 Reserves}\\[24pt]
+  {\normalsize\sffamily\color{bookcharcoal}
+    \textbf{B.Tech ECE} \quad$|$\quad \textbf{Semester VII} \quad$|$\quad \textbf{3L : 0T : 0P (3 Credits)} \quad$|$\quad \textbf{MAKAUT (WB)}}
+\end{center}
+
+\vspace{0.5cm}
+\begin{center}
+  \begin{tcolorbox}[
+    enhanced, unbreakable, width=0.88\linewidth,
+    colback=tintnavy, colframe=booknavy, boxrule=0.7pt, arc=4pt,
+    borderline west={3.5pt}{0pt}{bookteal},
+    left=12pt, right=12pt, top=9pt, bottom=9pt
+  ]
+    \sffamily\small\bfseries\color{booknavy}WHAT MAKES THIS REORGANIZER DIFFERENT:\\[4pt]
+    \normalfont\small\color{bookcharcoal}
+    \begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=0pt]
+      \item \textbf{Post-Pandemic Verified Archive:} Complete coverage of all 3 verified available papers (\textbf{2023--24 to 2025--26}) plus high-yield 2027 Syllabus Reserves (NIP-91, BEP/Costing, Decision Making).
+      \item \textbf{Exam-Hall Answer Blueprint:} Every answer starts with a clear \textbf{ANSWER} banner and \textbf{1--2 line Opening}, followed by lead-in stems, structured bullets, derivations, and boxed numerical results.
+      \item \textbf{Exam-Drawable Schematics:} High-resolution \textbf{300-DPI} BEP curves, WACC charts, GST ITC chains, Maslow/Equity frameworks, and DPR blueprints designed to sketch cleanly in 2--3 minutes.
+      \item \textbf{Audited Blueprint Transparency:} Every module weightage and star rating maps 1-to-1 to exact \textbf{112M/yr} MAKAUT papers (\texttt{UPID: 007718}).
+    \end{itemize}
+  \end{tcolorbox}
+\end{center}
+
+\vspace{0.45cm}
+\begin{center}
+  {\small\sffamily\color{bookslate}\textbf{AUTHORED \& CURATED BY}}\\[4pt]
+  {\Large\bfseries\color{booknavy} Biraj Sarkar}\\[4pt]
+  {\normalsize\sffamily\color{bookteal}\textbf{Department of Electronics \& Communication Engineering}}\\[2pt]
+  {\normalsize\color{bookcharcoal} Cooch Behar Government Engineering College (CGEC) \;\textbullet\; Batch 2023--27}\\[12pt]
+  {\footnotesize\sffamily\color{bookmuted}
+    Open-Source Academic Edition (CC BY-NC-SA 4.0) \;\textbullet\; Typeset in Pure XeLaTeX (Libertinus Serif \& IBM Plex Sans)}
+\end{center}
+\vspace{0.35in}
+\clearpage
+
+% ── PAGE 2: EDITION NOTICE & HOW TO USE THIS BOOK ─────────────────────────────
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\section*{About This Edition \& How to Use This Question Bank}
+\addcontentsline{toc}{section}{About This Edition \& How to Use This Question Bank}
+{\small This volume (\textbf{Version 1.0 --- 2027 Exam Edition}) continues the \textbf{ECE MAKAUT ReOrganizer} series---an open-source, publisher-grade solved question bank built for rapid recall and crisp exam-hall presentation. Under our rolling 5-year target rule (at most latest 5 years; minimum = all verified available post-pandemic papers), this edition audits and solves \textbf{100\% of the 3 verified OE-EC704C / OE-ROB 701B papers available (2023--24 through 2025--26)} alongside unasked official syllabus reserves (2022--23 is not publicly archived online).}
+
+\begin{tcolorbox}[defbox, title={The 4-Part Answer Architecture Used in Every Question}, top=2pt, bottom=2pt, before skip=3pt, after skip=3pt]
+{\small\begin{enumerate}[leftmargin=1.6em, itemsep=0.5pt, topsep=0pt]
+  \item \textbf{Question Card \& Year/Marks Badge:} Quotes the exact MAKAUT question(s) verbatim with year tags (e.g., \textit{2024--25 Q8}) and exact marks; repeated prompts consolidate cleanly across \textbf{OR} dividers.
+  \item \textbf{Answer Banner \& Opening (1--2 Lines):} An explicit \textbf{ANSWER} banner segregates solution content, opening with a concise \textbf{Opening} statement written to begin your exam script confidently.
+  \item \textbf{Lead-In Stem, Bullets, Stacked Math \& Visuals:} Natural signposting stems introduce structured points, comparison tables, stacked algebra ($\le 2$ equals/line), boxed \textbf{Final Answers}, and centered \textbf{EXAM-DRAWABLE} diagrams.
+  \item \textbf{Memory Hook \& Print-Note Alerts:} Fast mnemonics (e.g., \textit{RIC-LAP}), BEP/WACC traps, and transparent alerts on official paper misprints (e.g., ``an an Entrepreneur'' in 2023--24 Q1(VII)).
+\end{enumerate}}
+\end{tcolorbox}
+
+\subsection*{MAKAUT 70-Mark Question Paper Structure (OE-EC704C)}
+{\small Every Odd-Semester MAKAUT B.Tech paper offers \textbf{112 total marks} across three groups, out of which students attempt \textbf{70 marks in 3 hours}:}
+
+\par\vspace{2pt}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.10}%
+\setlength{\tabcolsep}{6pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 8\tabcolsep - 5\arrayrulewidth\relax}%
+\setlength{\wA}{0.16\tblavail}%
+\setlength{\wB}{0.30\tblavail}%
+\setlength{\wC}{0.22\tblavail}%
+\setlength{\wD}{0.32\tblavail}%
+\noindent\begin{tabular}{|B{\wA}|L{\wB}|C{\wC}|L{\wD}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Group} &
+\multicolumn{1}{M{\wB}|}{Question Range \& Choice Rule} &
+\multicolumn{1}{M{\wC}|}{Scoring (Max / Offered)} &
+\multicolumn{1}{M{\wD}|}{Recommended Time Budget} \\
+\hline
+Group A & Q.1(I) to Q.1(XII): Attempt any \textbf{10 of 12} very short questions & $10 \times 1 = \mathbf{10\text{M}}$ (12M offered) & \textbf{15--20 minutes} (1--2 crisp lines each) \\
+\hline
+Group B & Q.2 to Q.6: Attempt any \textbf{3 of 5} short answer questions & $3 \times 5 = \mathbf{15\text{M}}$ (25M offered) & \textbf{40 minutes} ($\approx 13\text{ min}$ per 5M question) \\
+\hline
+Group C & Q.7 to Q.11: Attempt any \textbf{3 of 5} long / analytical questions & $3 \times 15 = \mathbf{45\text{M}}$ (75M offered) & \textbf{105 minutes} ($\approx 35\text{ min}$ per 15M question) \\
+\hline
+\end{tabular}
+\endgroup
+\par\vspace{2pt}\noindent
+{\footnotesize\textit{Remaining 15 minutes:} Reserve for BEP chart axes, GST/Advance Tax schedule dates, and underlining key terminology.}
+
+\begin{tcolorbox}[defbox, title={Independent Student Initiative \& Legal Disclaimer (CC BY-NC-SA 4.0)}, top=2pt, bottom=2pt, before skip=4pt, after skip=2pt]
+{\footnotesize\textbf{Non-Affiliation Notice:} This is an independent, student-authored open-source study resource and is \textbf{not} affiliated with, sponsored by, or an official publication of MAKAUT (WB), CGEC, or any commercial publisher. University paper codes and syllabus references are used solely to identify curriculum alignment; past-year questions are reproduced strictly for non-commercial educational commentary and exam preparation. \textbf{Free for students --- commercial sale is strictly prohibited.}}
+\end{tcolorbox}
+\clearpage
+
+% ── PAGE 3: MAKAUT SYLLABUS & 3-YEAR WEIGHTAGE BLUEPRINT ──────────────────────
+\section*{MAKAUT Syllabus \& 3-Year PYQ Weightage Blueprint}
+\addcontentsline{toc}{section}{MAKAUT Syllabus \& 3-Year PYQ Weightage Blueprint}
+
+\textbf{Course Outcomes (MAKAUT OE-EC704C):} Upon completion, students can (1) understand entrepreneurs' and SSIs' socio-economic role, (2) execute market surveys, sales promotions, and working-capital/BEP control, (3) apply decision-making, personnel management, and motivation theories, and (4) draft bankable DPRs while navigating corporate tax systems.
+
+\par\vspace{3pt}
+\begingroup
+\renewcommand{\arraystretch}{1.12}%
+\setlength{\tabcolsep}{4.5pt}%
+\setlength{\tblavail}{\dimexpr\linewidth - 14\tabcolsep - 8\arrayrulewidth\relax}%
+\setlength{\wA}{0.08\tblavail}%
+\setlength{\wB}{0.37\tblavail}%
+\setlength{\wC}{0.085\tblavail}%
+\setlength{\wD}{0.085\tblavail}%
+\setlength{\wE}{0.085\tblavail}%
+\setlength{\wF}{0.095\tblavail}%
+\newlength{\wG}\setlength{\wG}{0.200\tblavail}%
+\noindent\begin{tabular}{|C{\wA}|L{\wB}|C{\wC}|C{\wD}|C{\wE}|C{\wF}|C{\wG}|}
+\hline
+\rowcolor{tintnavy}
+\multicolumn{1}{|M{\wA}|}{Mod.} &
+\multicolumn{1}{M{\wB}|}{MAKAUT Syllabus Module Title (UNIT I--IV)} &
+\multicolumn{1}{M{\wC}|}{23--24} &
+\multicolumn{1}{M{\wD}|}{24--25} &
+\multicolumn{1}{M{\wE}|}{25--26} &
+\multicolumn{1}{M{\wF}|}{3-Yr Avg} &
+\multicolumn{1}{M{\wG}|}{Rating (out of 5)} \\
+\hline
+\textbf{M1} & Industrial Policy (NIP-91), Entrepreneurship \& SSIs & 33M & 22M & 60M & \textbf{38.3M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline
+\textbf{M2} & Market Survey, Pricing, Channels, Promotion \& Finance & 22M & 21M & 32M & \textbf{25.0M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline
+\textbf{M3} & Financial Mgmt., Working Capital, BEP \& Taxation & 29M & 22M & 0M & \textbf{17.0M} & \stars{4} \newline {\scriptsize\color{booknavy}\textbf{High}} \\
+\hline
+\textbf{M4} & Decision Making, Forecasting, Motivation \& PPR/DPR & 28M & 47M & 20M & \textbf{31.7M} & \stars{5} \newline {\scriptsize\color{bookburgundy}\textbf{Critical}} \\
+\hline\hline
+\textbf{\color{booknavy}Total} & \textbf{\color{booknavy}Full Paper Offered Marks Audit (3 Verified Papers)} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112M} & \textbf{\color{booknavy}112.0M} & {\scriptsize\sffamily\bfseries\color{bookteal}100\% Audited} \\
+\hline
+\end{tabular}
+\endgroup
+
+\par\vspace{4pt}\noindent
+{\scriptsize\color{bookcharcoal}\textbf{Transparent Star Formula (Audit-Verified):} Stars are derived mathematically from the 3-Yr Avg marks above: \stars{5} Critical ($\ge 22\text{M}$), \stars{4} High ($12\text{--}21.9\text{M}$), \stars{3} Medium ($6\text{--}11.9\text{M}$), \stars{2} Selective ($2\text{--}5.9\text{M}$), \stars{1} Rare ($< 2\text{M}$). Every module states verbatim \textbf{Official MAKAUT Syllabus} topics alongside PYQ-tested subtopics, with unasked syllabus topics (NIP-91, Operating Cycle, Double-Entry Bookkeeping, Personnel Mgmt.) secured in \textbf{Part D Reserves}.}
+
+\begin{tcolorbox}[examinertipbox, title={80/20 Exam Strategy for the 2027 Examination}, top=2.5pt, bottom=2.5pt, before skip=4pt, after skip=4pt]
+{\small\begin{itemize}[leftmargin=1.4em, itemsep=0.8pt, topsep=0pt]
+  \item \textbf{High-Yield Core (M1 + M4 + M2):} These three modules together average \textbf{95.0 out of 112 offered marks} ($\approx 84.8\%$); \textit{Forecasting} (M4) appeared in \textbf{all 3 consecutive exams} ($5\text{M} \to 15\text{M} \to 15\text{M}$)!
+  \item \textbf{Module 3 Rebound Alert (0M in 2025--26!):} After yielding $29\text{M}$ (2023--24) and $22\text{M}$ (2024--25), Module 3 dropped to \textbf{0M} in 2025--26---making \textbf{BEP Analysis, Capital Structure, GST/Taxation, Working Capital \& Bookkeeping} top 2027 rebound targets.
+  \item \textbf{Must-Secure 15M Anchors:} (1) SSI incentives \& rural support banks, (2) Sales promotion \& distribution channels, (3) Raising finance \& launching checklist, (4) Capital structure \& BEP numericals, and (5) Forecasting, DPR \& Motivation theories.
+\end{itemize}}
+\end{tcolorbox}
+
+\subsection*{Analyzed University Question Papers Inventory}
+{\footnotesize
+\begin{itemize}[leftmargin=1.4em, itemsep=0.4pt, topsep=0pt, parsep=0pt]
+  \item \textbf{2022--23:} \textit{Not publicly archived online across MAKAUT/student portals (covered seamlessly via 2027 Syllabus Reserves per rolling availability policy).}
+  \item \textbf{2023--24:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7718/2023-2024/I124} (UPID: 007718, Full Marks: 70)
+  \item \textbf{2024--25:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7718/2024-2025/I124} (UPID: 007718)
+  \item \textbf{2025--26:} \texttt{CS/B.TECH(N)/ODD/SEM-7/7718/2025-2026/I124} (UPID: 007718)
+\end{itemize}
+}
+\clearpage

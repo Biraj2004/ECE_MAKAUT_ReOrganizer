@@ -2,7 +2,7 @@
 
 > **Semester:** VII (B.Tech ECE, MAKAUT) · **Edition:** Version 1.0 (2027 Exam Edition)  
 > **Coverage Window:** 4 Available Post-Pandemic Papers (`2022–23` to `2025–26` | Rolling 5-Year Max Rule)  
-> **Output Book:** [PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf](PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf) (`84 pages`, `100% Audited 112M/yr`)
+> **Output Book:** [PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf](PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf) (`85 pages`, `100% Audited 112M/yr`)
 
 ---
 
@@ -49,6 +49,6 @@
 # Compile all 8 standalone modules
 .\scripts\compile_module.ps1 -Subject "PE-EC702B"
 
-# Build the complete 84-page PE-EC702B Question Bank Book (pure XeLaTeX)
+# Build the complete 85-page PE-EC702B Question Bank Book (pure XeLaTeX)
 .\scripts\build_book.ps1 -Subject "PE-EC702B"
 ```
