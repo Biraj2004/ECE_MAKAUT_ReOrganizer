@@ -2,7 +2,7 @@
 
 > **Semester:** VII (B.Tech ECE / ROB Open Elective, MAKAUT) · **Edition:** Version 1.0 (2027 Exam Edition)  
 > **Coverage Window:** All 3 Verified Available Post-Pandemic Papers (`2023–24` to `2025–26` | Rolling 5-Year Max Rule)  
-> **Output Book:** [OE-EC704C_Entrepreneurship_ReOrganizer.pdf](OE-EC704C_Entrepreneurship_ReOrganizer.pdf) (`49 pages`, `100% Audited 112M/yr`)
+> **Output Book:** [Entrepreneurship_OE-EC704C_ReOrganizer.pdf](Entrepreneurship_OE-EC704C_ReOrganizer.pdf) (`49 pages`, `100% Audited 112M/yr`)
 
 ---
 

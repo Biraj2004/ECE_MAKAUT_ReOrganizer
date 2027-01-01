@@ -87,11 +87,12 @@ Legacy university organizers suffer from outdated pre-2019 syllabi, cramped layo
     │   └── <CODE>_Back_Matter.tex      # Personalized 4-Pillar Study Ecosystem & Branded Back Cover
     ├── modules/
     │   └── <CODE>_M<NN>_<Slug>.tex     # Self-contained standalone module (.tex + .pdf)
-    └── <CODE>_<Subject_Name>_ReOrganizer.pdf  # Final Complete Question Bank Book
+    └── <Subject_Name>_<CODE>_ReOrganizer.pdf  # Final Complete Question Bank Book (Name-First)
 ```
 
 ### Naming Standards
-- Module files: zero-padded `M01`..`M08`, e.g., `PE-EC702B_M01_Digital_Image_Fundamentals.tex`.
+- Final Subject Book PDF (Name-First Rule): `<Subject_Name>_<CODE>_ReOrganizer.pdf` (e.g., `Digital_Image_and_Video_Processing_PE-EC702B_ReOrganizer.pdf`).
+- Module files (unchanged): zero-padded `M01`..`M08`, e.g., `PE-EC702B_M01_Digital_Image_Fundamentals.tex`.
 - Asset files: `fig_m<N>_<short_slug>.png`, e.g., `fig_m1_human_eye.png`.
 - Never commit `*_ReOrganizer_Book.tex`, `.aux/.log/.toc/.out`, `.env`, `*.local.md`, or `reference_organizers/`.
 

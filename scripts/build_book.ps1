@@ -65,7 +65,7 @@ foreach ($sdir in $subjectDirs) {
 
     $suffix  = if ($Preview) { "_ReOrganizer_Preview" } else { "_ReOrganizer" }
     $bookTex = Join-Path $sdir.FullName "${code}_${safeName}${suffix}_Book.tex"
-    $bookPdf = Join-Path $sdir.FullName "${code}_${safeName}${suffix}.pdf"
+    $bookPdf = Join-Path $sdir.FullName "${safeName}_${code}${suffix}.pdf"
 
     Write-Head "► Building Book: $code — $subjName ($($modules.Count) module(s))"
 

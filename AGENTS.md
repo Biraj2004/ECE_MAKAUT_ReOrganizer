@@ -53,7 +53,7 @@ ECE_MAKAUT_ReOrganizer/
     │   │   └── module1/ ... module4/
     │   ├── front_back_page/
     │   ├── modules/
-    │   └── HS-HU701_Principles_of_Management_ReOrganizer.pdf
+    │   └── Principles_of_Management_HS-HU701_ReOrganizer.pdf
     ├── 03. PE-EC701B - Satellite Communication/
     │   ├── assets/
     │   │   ├── ATTRIBUTION.md
@@ -61,7 +61,7 @@ ECE_MAKAUT_ReOrganizer/
     │   │   └── module1/ ... module6/
     │   ├── front_back_page/
     │   ├── modules/
-    │   └── PE-EC701B_Satellite_Communication_ReOrganizer.pdf
+    │   └── Satellite_Communication_PE-EC701B_ReOrganizer.pdf
     ├── 06. PE-EC702B - Digital Image and Video Processing/
     │   ├── assets/
     │   │   ├── ATTRIBUTION.md          # Source URLs & licenses for every packed asset
@@ -73,7 +73,7 @@ ECE_MAKAUT_ReOrganizer/
     │   ├── README.md                        # Per-subject guide, PYQ inventory & typo notes
     │   ├── modules/
     │   │   └── PE-EC702B_M01_<Slug>.tex / .pdf ... PE-EC702B_M08_<Slug>.tex / .pdf
-    │   └── PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf
+    │   └── Digital_Image_and_Video_Processing_PE-EC702B_ReOrganizer.pdf
     └── 12. OE-EC704C - Entrepreneurship/
         ├── assets/
         │   ├── ATTRIBUTION.md
@@ -82,7 +82,7 @@ ECE_MAKAUT_ReOrganizer/
         ├── front_back_page/
         ├── modules/
         ├── README.md
-        └── OE-EC704C_Entrepreneurship_ReOrganizer.pdf
+        └── Entrepreneurship_OE-EC704C_ReOrganizer.pdf
 ```
 
 ---
@@ -90,10 +90,10 @@ ECE_MAKAUT_ReOrganizer/
 ## Naming Conventions
 
 - **Subject Folder:** `<NN>. <CODE> - <Subject Name>/` (e.g. `06. PE-EC702B - Digital Image and Video Processing/`)
-- **Module File:** `<CODE>_M<NN>_<Module_Title_Slug>.tex` (zero-padded `M01`..`M08`)
+- **Module File (Unchanged):** `<CODE>_M<NN>_<Module_Title_Slug>.tex` (zero-padded `M01`..`M08`)
 - **Asset Subfolder:** `assets/module<N>/` with filenames `fig_m<N>_<short_slug>.png`
 - **Book Wrapper (auto-generated):** `<CODE>_<Subject_Name>_ReOrganizer_Book.tex` (git-ignored; never hand-edit)
-- **Final Book Output:** `<CODE>_<Subject_Name>_ReOrganizer.pdf`
+- **Final Subject Book Output (Name-First Rule):** `<Subject_Name>_<CODE>_ReOrganizer.pdf` (places subject name first for rapid scanning while keeping module filenames code-first)
 
 ---
 

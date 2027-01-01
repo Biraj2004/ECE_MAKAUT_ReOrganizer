@@ -53,10 +53,10 @@ This repository completes the fourth pillar of an integrated open-source prepara
 
 | Sem | Code | Subject | Modules | Book PDF | Status |
 |---|---|---|---|---|---|
-| 7th SEM | `HS-HU701` | [Principles of Management](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/) | `M01–M04` (4/4) | [HS-HU701 Book PDF](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/HS-HU701_Principles_of_Management_ReOrganizer.pdf) | ✅ Complete (`56p`, v1.0) |
-| 7th SEM | `PE-EC701B` | [Satellite Communication](7th%20SEM/03.%20PE-EC701B%20-%20Satellite%20Communication/) | `M01–M06` (6/6) | [PE-EC701B Book PDF](7th%20SEM/03.%20PE-EC701B%20-%20Satellite%20Communication/PE-EC701B_Satellite_Communication_ReOrganizer.pdf) | ✅ Complete (`63p`, v1.0) |
-| 7th SEM | `PE-EC702B` | [Digital Image and Video Processing](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/) | `M01–M08` (8/8) | [PE-EC702B Book PDF](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/PE-EC702B_Digital_Image_and_Video_Processing_ReOrganizer.pdf) | ✅ Complete (`85p`, v1.0) |
-| 7th SEM | `OE-EC704C` | [Entrepreneurship](7th%20SEM/12.%20OE-EC704C%20-%20Entrepreneurship/) | `M01–M04` (4/4) | [OE-EC704C Book PDF](7th%20SEM/12.%20OE-EC704C%20-%20Entrepreneurship/OE-EC704C_Entrepreneurship_ReOrganizer.pdf) | ✅ Complete (`49p`, v1.0, 3 verified yrs) |
+| 7th SEM | `HS-HU701` | [Principles of Management](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/) | `M01–M04` (4/4) | [HS-HU701 Book PDF](7th%20SEM/01.%20HS-HU701%20-%20Principles%20of%20Management/Principles_of_Management_HS-HU701_ReOrganizer.pdf) | ✅ Complete (`56p`, v1.0) |
+| 7th SEM | `PE-EC701B` | [Satellite Communication](7th%20SEM/03.%20PE-EC701B%20-%20Satellite%20Communication/) | `M01–M06` (6/6) | [PE-EC701B Book PDF](7th%20SEM/03.%20PE-EC701B%20-%20Satellite%20Communication/Satellite_Communication_PE-EC701B_ReOrganizer.pdf) | ✅ Complete (`63p`, v1.0) |
+| 7th SEM | `PE-EC702B` | [Digital Image and Video Processing](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/) | `M01–M08` (8/8) | [PE-EC702B Book PDF](7th%20SEM/06.%20PE-EC702B%20-%20Digital%20Image%20and%20Video%20Processing/Digital_Image_and_Video_Processing_PE-EC702B_ReOrganizer.pdf) | ✅ Complete (`85p`, v1.0) |
+| 7th SEM | `OE-EC704C` | [Entrepreneurship](7th%20SEM/12.%20OE-EC704C%20-%20Entrepreneurship/) | `M01–M04` (4/4) | [OE-EC704C Book PDF](7th%20SEM/12.%20OE-EC704C%20-%20Entrepreneurship/Entrepreneurship_OE-EC704C_ReOrganizer.pdf) | ✅ Complete (`49p`, v1.0, 3 verified yrs) |
 
 ---
 
